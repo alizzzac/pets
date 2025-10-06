@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veterinarian Profile with Windmill Background</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: linear-gradient(to bottom, #6ab7ff, #c0e3ff);
+            position: relative;
+        }
+        
+        /* Windmill animation styles */
+        :root {
+            --sun-color: #FFBB10;
+            --sky-color-1: #FBD788;
+            --sky-color-2: #FFEFC0;
+            --sky-color-3: #E8BF62;
+            --land-color-1: #62B144;
+            --land-color-2: #3D9339;
+            --grass-color-1: #37913B;
+            --grass-color-2: #8BC435;
+            --brick-color-1: #D58256;
+            --brick-color-2: #CD7555;
+            --wood-color-1: #623B39;
+            --wood-color-2: #472A2A;
+            --wood-color-3: #2E1D1D;
+            --wood-color-4: #000000;
+            --window-color-1: #E3E1E1;
+            --window-color-2: #000000;
+            --window-color-3: #FFFFFF;
+            --mill-top-color: #C0C0C0;
+            --mill-bottom-color-1: #8F3C31;
+            --mill-bottom-color-2: #9C4B3D;
+            --dome-color: #FFFFFF;
+            --blade-color-1: #FD903D;
+            --blade-color-2: #BE684F;
+            --window-move-time: 2s;
+            --land-slide-time: 2s;
+            --blades-spin-time: 6s;
+        }
+
+        @keyframes window-move {
+            0% { top: 47%; }
+            100% { top: 53%; }
+        }
+
+        @keyframes window-bottom-move {
+            0% { transform: scale(1); top: 0px; }
+            100% { transform: scale(1.1); top: -10px; }
+        }
+
+        @keyframes blades-spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes land-slide {
+            0% { transform: translateX(-50%) scale(0.95); }
+            100% { transform: translateX(-50%) scale(1.05); }
+        }
+
+        /* Background container */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .window {
+            width: 540px;
+            height: 540px;
+            left: 50%;
+            top: 50%;
+            transform-origin: 50% 50%;
+            transform: translate(-50%, -50%) scale(1.5);
+            border-radius: 50%;
+            background: radial-gradient(farthest-side at 135px 340px, var(--sky-color-2) 135px, transparent 135px), 
+                        radial-gradient(farthest-side at 405px 300px, var(--sky-color-1) 140px, transparent 135px), 
+                        linear-gradient(to bottom, var(--sky-color-1) 320px, var(--sky-color-2) 320px);
+            animation: window-move var(--window-move-time) ease-in-out infinite alternate;
+            position: absolute;
+        }
+
+        .window::before {
+            bottom: 0;
+            left: 0;
+            top: 0;
+            right: 0;
+            background: linear-gradient(to bottom, transparent 490px, var(--sky-color-3) 490px, var(--sky-color-3) 510px, var(--sky-color-1) 510px);
+            border-radius: 50%;
+            animation: window-bottom-move var(--window-move-time) ease-in-out infinite alternate;
+            content: '';
+            position: absolute;
+        }
+
+        .land {
+            width: 460px;
+            height: 40px;
+            background: var(--land-color-1);
+            bottom: 40px;
+            left: 50%;
+            transform-origin: 50% 0%;
+            transform: translateX(-50%) scale(1);
+            border-radius: 20px 20px 5px 5px;
+            border-bottom: 5px solid var(--land-color-2);
+            z-index: 2;
+            animation: land-slide var(--land-slide-time) ease-in-out infinite alternate;
+            position: absolute;
+        }
+
+        .grass {
+            background: transparent;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            position: absolute;
+        }
+
+        .grass-1 {
+            z-index: 1;
+            width: 40px;
+            height: 20px;
+            border-radius: 20px 20px 0 0;
+            box-shadow: -90px 0 0 0 var(--grass-color-1), -130px 4px 0 -4px var(--grass-color-1), -165px 8px 0 -8px var(--grass-color-1), 90px 0 0 0 var(--grass-color-1), 140px 4px 0 -4px var(--grass-color-1), 165px 8px 0 -8px var(--grass-color-1);
+        }
+
+        .grass-2 {
+            z-index: 2;
+            width: 20px;
+            height: 10px;
+            border-radius: 10px 10px 0 0;
+            box-shadow: -90px 0 0 0 var(--grass-color-2), -60px 2px 0 -2px var(--grass-color-2), -35px 5px 0 -5px var(--grass-color-2), 90px 0 0 0 var(--grass-color-2), 60px 2px 0 -2px var(--grass-color-2), 35px 5px 0 -5px var(--grass-color-2);
+        }
+
+        .windmill {
+            width: 180px;
+            height: 280px;
+            left: 50%;
+            bottom: 80px;
+            transform: translateX(-50%);
+            z-index: 2;
+            position: absolute;
+        }
+
+        .windmill::before {
+            top: 0px;
+            background: var(--mill-top-color);
+            left: 50%;
+            transform: translateX(-50%);
+            width: 130px;
+            height: 30px;
+            border-radius: 0 0 20px 20px / 0 0 45px 45px;
+            content: '';
+            position: absolute;
+        }
+
+        .windmill::after {
+            bottom: 0px;
+            background: linear-gradient(to bottom, var(--mill-bottom-color-1) 25px, var(--mill-bottom-color-2) 25px, var(--mill-bottom-color-2) 45px, var(--mill-bottom-color-1) 45px);
+            width: 100%;
+            height: 50px;
+            content: '';
+            position: absolute;
+        }
+
+        .windmill-window {
+            left: 50%;
+            top: 38%;
+            transform: translate(-50%, -50%) scale(0.85, 0.95);
+            width: 8px;
+            height: 8px;
+            background: transparent;
+            box-shadow: 5px 25px 0 0 var(--window-color-2), -5px 25px 0 0 var(--window-color-2), 5px 35px 0 0 var(--window-color-2), -5px 35px 0 0 var(--window-color-2), 0 30px 0 5px var(--window-color-1), 0 30px 0 8px var(--window-color-3), 5px -25px 0 0 var(--window-color-2), -5px -25px 0 0 var(--window-color-2), 5px -35px 0 0 var(--window-color-2), -5px -35px 0 0 var(--window-color-2), 0 -30px 0 5px var(--window-color-1), 0 -30px 0 8px var(--window-color-3);
+            position: absolute;
+        }
+
+        .pillar {
+            background-image: linear-gradient(335deg, var(--brick-color-2) 6px, transparent 6px), linear-gradient(155deg, var(--brick-color-2) 6px, transparent 6px), linear-gradient(335deg, var(--brick-color-2) 6px, transparent 6px), linear-gradient(155deg, var(--brick-color-2) 6px, transparent 6px);
+            background-size: 15px 15px;
+            background-position: 0 0, 2px 9px, 7px 8px, 9px 1px;
+            background-color: var(--brick-color-1);
+            width: 100%;
+            height: 200px;
+            bottom: 50px;
+            clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0 100%);
+            box-shadow: inset 0 4px 0 0 var(--wood-color-1);
+            position: absolute;
+        }
+
+        .dome {
+            width: 110px;
+            height: 65px;
+            border-radius: 55px 55px 0 0;
+            background: var(--dome-color);
+            left: 50%;
+            top: -65px;
+            transform: translateX(-50%);
+            position: absolute;
+        }
+
+        .dome-window {
+            width: 24px;
+            height: 26px;
+            border-radius: 12px 12px 0 0;
+            background: linear-gradient(to right, transparent 8px, var(--window-color-1) 8px, var(--window-color-1) 10px, transparent 10px), linear-gradient(to bottom, transparent 9px, var(--window-color-1) 9px, var(--window-color-1) 11px, transparent 11px), var(--window-color-2);
+            border: 3px solid var(--window-color-1);
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            position: absolute;
+        }
+
+        .dome-window::before {
+            bottom: -4px;
+            width: 32px;
+            height: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--window-color-1);
+            box-shadow: 0 2px 0 0 var(--wood-color-1);
+            content: '';
+            position: absolute;
+        }
+
+        .blades {
+            z-index: -1;
+            left: 50%;
+            top: -30px;
+            transform: translate(-50%, -50%) rotate(40deg);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--wood-color-3);
+            animation: blades-spin var(--blades-spin-time) linear infinite;
+            position: absolute;
+        }
+
+        .blade {
+            height: 60px;
+            width: 200px;
+            background: var(--blade-color-1);
+            box-shadow: 0 5px 0 0 var(--blade-color-2), 0 -5px 0 0 var(--blade-color-2);
+            transform-origin: -50px 15px;
+            top: -5px;
+            left: 60px;
+            transform: rotate(0deg);
+            position: absolute;
+        }
+
+        .blade::before {
+            height: 8px;
+            width: 260px;
+            border-radius: 5px;
+            background: var(--wood-color-2);
+            top: 11px;
+            left: -55px;
+            content: '';
+            position: absolute;
+        }
+
+        .blade::after {
+            height: 75px;
+            width: 4px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 2px;
+            background: var(--wood-color-1);
+            box-shadow: -33px 0 0 0 var(--wood-color-1), -67px 0 0 0 var(--wood-color-1), -100px 0 0 0 var(--wood-color-1), 33px 0 0 0 var(--wood-color-1), 67px 0 0 0 var(--wood-color-1), 100px 0 0 0 var(--wood-color-1);
+            content: '';
+            position: absolute;
+        }
+
+        .blade-1 { transform: rotate(0deg); }
+        .blade-2 { transform: rotate(90deg); }
+        .blade-3 { transform: rotate(180deg); }
+        .blade-4 { transform: rotate(270deg); }
+
+        .ramp {
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 240px;
+            height: 35px;
+            background: linear-gradient(to bottom, transparent 10px, var(--wood-color-4) 10px, var(--wood-color-4) 15px, transparent 15px), linear-gradient(to right, var(--wood-color-1) 32%, var(--wood-color-2) 32%, var(--wood-color-2) 66%, var(--wood-color-3) 66%);
+            z-index: 2;
+            position: absolute;
+        }
+
+        .ramp::before {
+            height: 5px;
+            width: 20px;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: transparent;
+            box-shadow: -115px 0 0 0 var(--sky-color-2), 115px 0 0 0 var(--sky-color-1);
+            content: '';
+            position: absolute;
+        }
+
+        .grill {
+            height: 25px;
+            width: 6px;
+            top: -25px;
+            background: transparent;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px 2px 0 0;
+            box-shadow: -100px 0 0 0 var(--wood-color-1), -60px 0 0 0 var(--wood-color-1), -20px 0 0 0 var(--wood-color-2), 20px 0 0 0 var(--wood-color-2), 60px 0 0 0 var(--wood-color-3), 100px 0 0 0 var(--wood-color-3);
+            position: absolute;
+        }
+
+        .grill::before {
+            width: 240px;
+            height: 6px;
+            top: 6px;
+            background: linear-gradient(to right, var(--wood-color-2) 33%, var(--wood-color-3) 33%, var(--wood-color-3) 66%, var(--wood-color-4) 66%);
+            left: 50%;
+            transform: translateX(-50%);
+            content: '';
+            position: absolute;
+        }
+
+        .hook {
+            width: 8px;
+            height: 24px;
+            bottom: -24px;
+            transform-origin: 0 0;
+            position: absolute;
+        }
+
+        .hook::before {
+            background: var(--mill-bottom-color-1);
+            width: 8px;
+            height: 10px;
+            bottom: 0;
+            transform: skew(-50deg);
+            content: '';
+            position: absolute;
+        }
+
+        .hook::after {
+            background: inherit;
+            width: 8px;
+            height: 10px;
+            bottom: 0;
+            content: '';
+            position: absolute;
+        }
+
+        .hook-1 {
+            background: var(--wood-color-1);
+            left: 32.5%;
+            transform: skew(25deg);
+        }
+
+        .hook-1::before {
+            right: -2.5px;
+            transform: skew(-25deg);
+        }
+
+        .hook-2 {
+            background: var(--wood-color-2);
+            left: 65%;
+            transform: skew(50deg);
+        }
+
+        .hook-2::before {
+            right: -5px;
+            transform: skew(-50deg);
+        }
+
+        .hook-3 {
+            background: var(--wood-color-3);
+            left: -32.5%;
+            transform: skew(-25deg);
+        }
+
+        .hook-3::before {
+            right: 2.5px;
+            transform: skew(25deg);
+        }
+
+        .hook-4 {
+            background: var(--wood-color-4);
+            left: -65%;
+            transform: skew(-50deg);
+        }
+
+        .hook-4::before {
+            right: 5px;
+            transform: skew(50deg);
+        }
+
+        .sun {
+            right: 0;
+            top: 80px;
+            width: 140px;
+            height: 140px;
+            background: var(--sun-color);
+            border-radius: 50%;
+            position: absolute;
+        }
+        
+        /* Content styling */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        header {
+            background: linear-gradient(135deg, rgba(26, 117, 188, 0.85) 0%, rgba(11, 83, 148, 0.85) 100%);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .nav {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .nav li {
+            margin: 0 15px;
+        }
+        
+        .nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: background 0.3s;
+        }
+        
+        .nav a:hover, .nav a.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .content-section {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(8px);
+        }
+        
+        .section-title {
+            color: #1a75bc;
+            border-bottom: 2px solid rgba(230, 242, 255, 0.5);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+        }
+        
+        .profile-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .profile-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .profile-image img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .profile-details {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .detail-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(245, 249, 255, 0.7);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+        }
+        
+        .detail-item h3 {
+            color: #0b5394;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .detail-item h3 i {
+            margin-right: 10px;
+            color: #1a75bc;
+        }
+        
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .time-slot-card {
+            background: rgba(245, 249, 255, 0.7);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+        }
+        
+        .time-slot-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .time-slot-card h3 {
+            color: #0b5394;
+            margin-bottom: 10px;
+        }
+        
+        .time-slot-card p {
+            color: #444;
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #1a75bc;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #0b5394;
+        }
+        
+        .case-studies {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .case-study-card {
+            background: rgba(245, 249, 255, 0.7);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(5px);
+        }
+        
+        .case-study-content {
+            padding: 20px;
+        }
+        
+        .case-study-card h3 {
+            color: #0b5394;
+            margin-bottom: 10px;
+        }
+        
+        .case-study-card p {
+            color: #444;
+            margin-bottom: 15px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            color: #444;
+            border-top: 1px solid rgba(230, 242, 255, 0.5);
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+        }
+        
+        /* Enhanced Chat Bot Styles */
+        .chat-bot-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+        
+        .chat-bot-btn {
+            width: 60px;
+            height: 60px;
+            background: #1a75bc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .chat-bot-btn:hover {
+            background: #0b5394;
+            transform: scale(1.05);
+        }
+        
+        .chat-bot-btn i {
+            color: white;
+            font-size: 24px;
+        }
+        
+        .chat-bot-window {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 380px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        
+        .chat-bot-header {
+            background: linear-gradient(135deg, #1a75bc 0%, #0b5394 100%);
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .chat-bot-header img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            object-fit: cover;
+        }
+        
+        .chat-bot-header h3 {
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        .chat-bot-status {
+            width: 10px;
+            height: 10px;
+            background: #4cd964;
+            border-radius: 50%;
+            margin-left: auto;
+        }
+        
+        .chat-bot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            margin-bottom: 5px;
+            position: relative;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .bot-message {
+            background: rgba(240, 247, 253, 0.8);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+        
+        .user-message {
+            background: #1a75bc;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+        
+        .message-time {
+            font-size: 0.7rem;
+            color: #666;
+            margin-top: 5px;
+            text-align: right;
+        }
+        
+        .voice-note-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 5px;
+            color: #2c7da0;
+            font-size: 0.8rem;
+        }
+        
+        .chat-bot-input {
+            padding: 15px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .chat-bot-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            outline: none;
+            font-size: 14px;
+        }
+        
+        .chat-bot-input button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #1a75bc;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .chat-bot-input button:hover {
+            background: #0b5394;
+        }
+        
+        .voice-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 15px 15px;
+        }
+        
+        .voice-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: #e63946;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+        }
+        
+        .voice-btn.recording {
+            animation: recording 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes recording {
+            0% { box-shadow: 0 0 0 0 rgba(230, 57, 70, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(230, 57, 70, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(230, 57, 70, 0); }
+        }
+        
+        .voice-time {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .voice-wave {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            height: 30px;
+        }
+        
+        .bar {
+            width: 3px;
+            background-color: #2c7da0;
+            border-radius: 3px;
+            height: 10px;
+            animation: wave 1s infinite ease-in-out;
+        }
+        
+        .bar:nth-child(2) { animation-delay: 0.2s; }
+        .bar:nth-child(3) { animation-delay: 0.4s; }
+        .bar:nth-child(4) { animation-delay: 0.6s; }
+        .bar:nth-child(5) { animation-delay: 0.8s; }
+        
+        @keyframes wave {
+            0%, 100% { height: 10px; }
+            50% { height: 20px; }
+        }
+        
+        .quick-replies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .quick-reply {
+            background: rgba(230, 242, 255, 0.8);
+            color: #1a75bc;
+            padding: 8px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .quick-reply:hover {
+            background: rgba(208, 229, 255, 0.8);
+        }
+        
+        /* Read More Styles */
+        .case-study-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .case-study-details.expanded {
+            max-height: 500px;
+        }
+        
+        .case-study-details-content {
+            padding: 15px 0;
+            border-top: 1px solid rgba(230, 242, 255, 0.5);
+            margin-top: 15px;
+        }
+        
+        .case-study-details-content h4 {
+            color: #0b5394;
+            margin-bottom: 10px;
+        }
+        
+        .case-study-details-content p {
+            margin-bottom: 15px;
+        }
+        
+        .read-more-btn {
+            cursor: pointer;
+            display: inline-block;
+            margin-top: 10px;
+            color: #1a75bc;
+            font-weight: 500;
+        }
+        
+        .read-more-btn:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 800px) {
+            .window {
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .window {
+                transform: translate(-50%, -50%) scale(1);
+            }
+            
+            .content-section {
+                padding: 1.5rem;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .profile-container {
+                flex-direction: column;
+            }
+            
+            .profile-image {
+                margin-bottom: 20px;
+            }
+            
+            .nav li {
+                margin: 5px;
+            }
+            
+            .chat-bot-container {
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .chat-bot-window {
+                width: 320px;
+                height: 450px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .chat-bot-window {
+                width: 280px;
+                right: -20px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .window {
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Windmill Background -->
+    <div class="background">
+        <div class="window">
+            <div class="windmill">
+                <div class="pillar"></div>
+                <div class="dome">
+                    <div class="dome-window"></div>
+                </div>
+                <div class="windmill-window"></div>
+                <div class="blades">
+                    <div class="blade blade-1"></div>
+                    <div class="blade blade-2"></div>
+                    <div class="blade blade-3"></div>
+                    <div class="blade blade-4"></div>
+                </div>
+                <div class="ramp">
+                    <div class="grill"></div>
+                    <div class="hook hook-1"></div>
+                    <div class="hook hook-2"></div>
+                    <div class="hook hook-3"></div>
+                    <div class="hook hook-4"></div>
+                </div>
+            </div>
+            <div class="sun"></div>
+            <div class="land"></div>
+            <div class="grass grass-1"></div>
+            <div class="grass grass-2"></div>
+        </div>
+    </div>
+
+    <!-- Veterinarian Profile Content -->
+    <header>
+        <div class="container">
+            <h1 class="page-title">Veterinarian Profile</h1>
+            <p>Comprehensive care for your beloved pets</p>
+            
+            <ul class="nav">
+                <li><a href="#profile" class="active">Profile</a></li>
+                <li><a href="#time-slots">Time Slots</a></li>
+                <li><a href="#case-studies">Case Studies</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#ai-assistant">AI Assistant</a></li>
+            </ul>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section id="profile" class="content-section">
+            <h2 class="section-title"><i class="fas fa-user-md"></i> Veterinarian Profile</h2>
+            
+            <div class="profile-container">
+                <div class="profile-image">
+                    <img src="d.jpg">
+                </div>
+                
+                <div class="profile-details">
+                    <div class="detail-item">
+                        <h3><i class="fas fa-signature"></i> Name</h3>
+                        <p>Dr. Sarah Johnson, DVM</p>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <h3><i class="fas fa-stethoscope"></i> Specialization</h3>
+                        <p>Small Animal Surgery & Internal Medicine</p>
+                        <p>Certified in Emergency and Critical Care</p>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <h3><i class="fas fa-address-card"></i> Contact Info</h3>
+                        <p><i class="fas fa-phone"></i> Phone: (555) 123-4567</p>
+                        <p><i class="fas fa-envelope"></i> Email: dr.johnson@vetcare.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Address: 123 Pet Care Blvd, Anytown, USA</p>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                        <p>Doctor of Veterinary Medicine - Cornell University</p>
+                        <p>Residency in Small Animal Surgery - UC Davis</p>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <h3><i class="fas fa-award"></i> Experience</h3>
+                        <p>12 years of veterinary practice</p>
+                        <p>Board Certified Veterinary Surgeon</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="time-slots" class="content-section">
+            <h2 class="section-title"><i class="fas fa-calendar-alt"></i> Available Time Slots</h2>
+            
+            <div class="time-slots">
+                <div class="time-slot-card">
+                    <h3>Monday</h3>
+                    <p>9:00 AM - 12:00 PM</p>
+                    <p>2:00 PM - 5:00 PM</p>
+                    <a href="#appointment" class="btn">Book Appointment</a>
+                </div>
+                
+                <div class="time-slot-card">
+                    <h3>Tuesday</h3>
+                    <p>10:00 AM - 1:00 PM</p>
+                    <p>3:00 PM - 6:00 PM</p>
+                    <a href="#appointment" class="btn">Book Appointment</a>
+                </div>
+                
+                <div class="time-slot-card">
+                    <h3>Wednesday</h3>
+                    <p>8:00 AM - 12:00 PM</p>
+                    <p>Emergency Hours Only</p>
+                    <a href="#appointment" class="btn">Book Appointment</a>
+                </div>
+                
+                <div class="time-slot-card">
+                    <h3>Thursday</h3>
+                    <p>9:00 AM - 12:00 PM</p>
+                    <p>2:00 PM - 5:00 PM</p>
+                    <a href="#appointment" class="btn">Book Appointment</a>
+                </div>
+                
+                <div class="time-slot-card">
+                    <h3>Friday</h3>
+                    <p>10:00 AM - 1:00 PM</p>
+                    <p>Surgery Day</p>
+                    <a href="#appointment" class="btn">Book Appointment</a>
+                </div>
+                
+                <div class="time-slot-card">
+                    <h3>Saturday</h3>
+                    <p>9:00 AM - 12:00 PM</p>
+                    <p>By Appointment Only</p>
+                    <a href="#appointment" class="btn">Book Appointment</a>
+                </div>
+            </div>
+        </section>
+        
+        <section id="case-studies" class="content-section">
+            <h2 class="section-title"><i class="fas fa-file-medical"></i> Case Studies</h2>
+            
+            <div class="case-studies">
+                <div class="case-study-card">
+                    <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Case Study 1" style="width: 100%; height: 200px; object-fit: cover;">
+                    <div class="case-study-content">
+                        <h3>Feline Orthopedic Surgery</h3>
+                        <p>Successful hip replacement surgery on a 7-year old Maine Coon with congenital hip dysplasia.</p>
+                        
+                        <div class="case-study-details" id="case-study-1">
+                            <div class="case-study-details-content">
+                                <h4>Case Details</h4>
+                                <p>The patient, a 7-year old Maine Coon named Whiskers, was presented with severe lameness in the hind limbs. After diagnostic imaging including X-rays and CT scan, we determined that hip replacement was the best option to restore mobility and quality of life.</p>
+                                
+                                <h4>Treatment</h4>
+                                <p>The surgery was performed using a custom-fitted titanium implant. The procedure took approximately 3 hours and was performed under general anesthesia with continuous monitoring by our anesthesiology team.</p>
+                                
+                                <h4>Recovery</h4>
+                                <p>Whiskers stayed in our care for 5 days post-operation for monitoring and pain management. Physical therapy began after 2 weeks, and after 12 weeks, the cat was able to walk, run, and jump without any signs of pain.</p>
+                                
+                                <h4>Follow-up</h4>
+                                <p>Regular check-ups at 3, 6, and 12 months showed excellent implant integration and full return to normal activity levels. The owners reported complete satisfaction with the outcome.</p>
+                            </div>
+                        </div>
+                        
+                        <span class="read-more-btn" data-target="case-study-1">
+                            <i class="fas fa-chevron-down"></i> Read More
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="case-study-card">
+                    <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Case Study 2" style="width: 100%; height: 200px; object-fit: cover;">
+                    <div class="case-study-content">
+                        <h3>Canine Dental Reconstruction</h3>
+                        <p>Complex dental surgery on a Golden Retriever with severe periodontal disease.</p>
+                        
+                        <div class="case-study-details" id="case-study-2">
+                            <div class="case-study-details-content">
+                                <h4>Case Details</h4>
+                                <p>Max, a 5-year old Golden Retriever, was presented with difficulty eating, bad breath, and visible tartar buildup. Dental examination under anesthesia revealed severe periodontal disease affecting multiple teeth with several loose teeth and bone loss.</p>
+                                
+                                <h4>Treatment</h4>
+                                <p>We performed a comprehensive dental cleaning, extracted non-viable teeth (including several molars and premolars), and performed a root canal on one canine tooth to preserve it. Bone grafting was performed in areas of significant bone loss.</p>
+                                
+                                <h4>Recovery</h4>
+                                <p>Max recovered well from anesthesia and was able to eat soft food the same evening. Pain medication and antibiotics were prescribed for 10 days. The owners were instructed on proper dental care techniques to maintain oral health.</p>
+                                
+                                <h4>Follow-up</h4>
+                                <p>At the 2-week follow-up, the extraction sites had healed well. The owners reported improved appetite and energy levels. Regular dental check-ups every 6 months were recommended.</p>
+                            </div>
+                        </div>
+                        
+                        <span class="read-more-btn" data-target="case-study-2">
+                            <i class="fas fa-chevron-down"></i> Read More
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="case-study-card">
+                    <img src="https://images.unsplash.com/photo-1596272875729-ed2ff7d6d9c5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Case Study 3" style="width: 100%; height: 200px; object-fit: cover;">
+                    <div class="case-study-content">
+                        <h3>Exotic Bird Treatment</h3>
+                        <p>Diagnosis and treatment of a rare condition in an African Grey parrot.</p>
+                        
+                        <div class="case-study-details" id="case-study-3">
+                            <div class="case-study-details-content">
+                                <h4>Case Details</h4>
+                                <p>Kiwi, a 10-year old African Grey parrot, was presented with feather plucking, lethargy, and changes in vocalization. The owners reported that these symptoms had developed over several months despite trying various environmental enrichment strategies.</p>
+                                
+                                <h4>Diagnosis</h4>
+                                <p>After thorough examination including blood tests, radiographs, and fungal cultures, we diagnosed a rare vitamin A deficiency combined with psittacine beak and feather disease (PBFD). The vitamin deficiency was likely due to an imbalanced seed-based diet.</p>
+                                
+                                <h4>Treatment</h4>
+                                <p>We implemented a comprehensive treatment plan including dietary changes to a formulated pellet diet with fresh vegetables, vitamin A supplementation, antifungal medication, and environmental modifications to reduce stress.</p>
+                                
+                                <h4>Recovery</h4>
+                                <p>Within 4 weeks, Kiwi showed significant improvement with reduced feather plucking and increased activity levels. After 12 weeks, new feather growth was observed, and the owners reported a return to normal vocalization patterns.</p>
+                                
+                                <h4>Follow-up</h4>
+                                <p>Regular monitoring continued for 6 months with gradual tapering of supplements. The owners were educated on proper avian nutrition and environmental needs to prevent recurrence.</p>
+                            </div>
+                        </div>
+                        
+                        <span class="read-more-btn" data-target="case-study-3">
+                            <i class="fas fa-chevron-down"></i> Read More
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="contact" class="content-section">
+            <h2 class="section-title"><i class="fas fa-envelope"></i> Contact Dr. Johnson</h2>
+            
+            <div style="text-align: center; padding: 20px;">
+                <p>For appointments or inquiries, please contact our office:</p>
+                <p style="margin: 20px 0;"><i class="fas fa-phone" style="color: #1a75bc;"></i> (555) 123-4567</p>
+                <p style="margin: 20px 0;"><i class="fas fa-envelope" style="color: #1a75bc;"></i> dr.johnson@vetcare.com</p>
+                
+                <a href="#appointment" class="btn" style="margin-top: 20px;">
+                    <i class="fas fa-calendar-check"></i> Request Appointment
+                </a>
+            </div>
+        </section>
+        
+        <section id="ai-assistant" class="content-section">
+            <h2 class="section-title"><i class="fas fa-robot"></i> PetCare AI Assistant</h2>
+            
+            <div style="padding: 20px; text-align: center;">
+                <p style="margin-bottom: 20px;">Our AI assistant is available 24/7 to answer your pet health questions and help you determine if your pet needs immediate care.</p>
+                
+                <div style="background: rgba(245, 249, 255, 0.7); padding: 20px; border-radius: 10px; margin-bottom: 20px; border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); backdrop-filter: blur(5px);">
+                    <h3 style="color: #0b5394; margin-bottom: 15px;">Common Symptoms Guide</h3>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; text-align: left;">
+                        <div>
+                            <h4 style="color: #1a75bc; margin-bottom: 10px;">Digestive Issues</h4>
+                            <ul style="list-style-type: none;">
+                                <li style="padding: 5px 0; cursor: pointer;" onclick="askAboutSymptom('vomiting')">• Vomiting</li>
+                                <li style="padding: 5px 0; cursor: pointer;" onclick="askAboutSymptom('diarrhea')">• Diarrhea</li>
+                                <li style="padding: 5px 0; cursor: pointer;" onclick="askAboutSymptom('loss of appetite')">• Loss of Appetite</li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h4 style="color: #1a75bc; margin-bottom: 10px;">Skin & Coat</h4>
+                            <ul style="list-style-type: none;">
+                                <li style="padding: 5px 0; cursor: pointer;" onclick="askAboutSymptom('itching')">• Itching/Scratching</li>
+                                <li style="padding: 5px 0; cursor: pointer;" onclick="askAboutSymptom('hair loss')">• Hair Loss</li>
+                                <li style="padding: 5px 0; cursor: pointer;" onclick="askAboutSymptom('hot spots')">• Hot Spots</li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h4 style="color: #1a75bc; margin-bottom: 10px;">Respiratory</h4>
+                            <ul style="list-style-type: none;">
+                                <li style="padding: 5px 0; cursor: pointer;" onclick="askAboutSymptom('coughing')">• Coughing</li>
+                                <li style="padding: 5px 0; cursor: pointer;" onclick="askAboutSymptom('sneezing')">• Sneezing</li>
+                                <li style="padding: 5px 0; cursor: pointer;" onclick="askAboutSymptom('wheezing')">• Wheezing</li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h4 style="color: #1a75bc; margin-bottom: 10px;">Behavioral</h4>
+                            <ul style="list-style-type: none;">
+                                <li style="padding: 5px 0; cursor: pointer;" onclick="askAboutSymptom('lethargy')">• Lethargy</li>
+                                <li style="padding: 5px 0; cursor: pointer;" onclick="askAboutSymptom('anxiety')">• Anxiety</li>
+                                <li style="padding: 5px 0; cursor: pointer;" onclick="askAboutSymptom('aggression')">• Aggression</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <p>Click the chat icon in the bottom right corner to start a conversation with our AI assistant!</p>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Enhanced Chat Bot -->
+    <div class="chat-bot-container">
+        <div class="chat-bot-btn" id="chatBotBtn">
+            <i class="fas fa-comment-alt"></i>
+        </div>
+        
+        <div class="chat-bot-window" id="chatBotWindow">
+            <div class="chat-bot-header">
+                <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Vet Assistant">
+                <h3>PetCare AI Assistant</h3>
+                <div class="chat-bot-status"></div>
+            </div>
+            
+            <div class="chat-bot-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <p>Hello! I'm your virtual veterinary assistant. How can I help you and your pet today?</p>
+                    <div class="message-time">Just now</div>
+                    
+                    <div class="quick-replies">
+                        <div class="quick-reply" data-message="Book an appointment">Book an appointment</div>
+                        <div class="quick-reply" data-message="Ask about symptoms">Ask about symptoms</div>
+                        <div class="quick-reply" data-message="Emergency help">Emergency help</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-bot-input">
+                <input type="text" id="chatInput" placeholder="Type your message here...">
+                <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+            </div>
+            
+            <div class="voice-controls">
+                <button class="voice-btn" id="voiceBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                    </svg>
+                </button>
+                <div class="voice-time" id="voiceTime">00:00</div>
+                <div class="voice-wave" id="voiceWave">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>© 2023 VetCare Animal Hospital. All rights reserved.</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">Disclaimer: The AI assistant is for informational purposes only and not a substitute for professional veterinary care.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Chat Bot Functionality
+        const chatBotBtn = document.getElementById('chatBotBtn');
+        const chatBotWindow = document.getElementById('chatBotWindow');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const sendMessageBtn = document.getElementById('sendMessage');
+        const voiceBtn = document.getElementById('voiceBtn');
+        const voiceTime = document.getElementById('voiceTime');
+        const voiceWave = document.getElementById('voiceWave');
+        const quickReplies = document.querySelectorAll('.quick-reply');
+        
+        // Initialize voice recording variables
+        let mediaRecorder;
+        let audioChunks = [];
+        let recording = false;
+        let recordingTime = 0;
+        let recordingInterval;
+        
+        // Initially hide voice wave
+        voiceWave.style.display = 'none';
+        
+        // Comprehensive veterinary knowledge base
+        const knowledgeBase = {
+            // Digestive Issues
+            vomiting: "Vomiting can be caused by various issues from dietary indiscretion to more serious conditions. Withhold food for 4-6 hours but provide small amounts of water. If vomiting continues or your pet seems lethargic, please visit a vet immediately. Possible causes: dietary changes, eating too fast, intestinal parasites, or more serious conditions like pancreatitis.",
+            diarrhea: "Diarrhea can lead to dehydration. Ensure your pet has access to fresh water. You can offer a bland diet (boiled chicken and rice) for 1-2 days. If diarrhea persists beyond 24 hours, contains blood, or is accompanied by vomiting, seek veterinary care. Probiotics may help restore gut health.",
+            constipation: "Constipation can be uncomfortable for your pet. Increase water intake and consider adding canned pumpkin (not pie filling) or a small amount of mineral oil to their food. If your pet hasn't defecated in over 48 hours or seems in pain, consult your veterinarian.",
+            "loss of appetite": "Loss of appetite can indicate various issues. Offer a bland diet or their favorite treat. If your pet hasn't eaten for 24 hours (12 hours for small breeds), or shows other symptoms like vomiting or lethargy, please contact us. Dental problems are a common cause of appetite loss.",
+            "excessive thirst": "Excessive thirst can be a sign of several conditions including diabetes, kidney disease, or Cushing's syndrome. Monitor water intake and urination. Please schedule a vet visit for blood and urine tests to determine the underlying cause.",
+            
+            // Skin & Coat Problems
+            itching: "Itching can be caused by allergies, parasites, or skin infections. Check for fleas and consider an oatmeal bath for temporary relief. Antihistamines may help but only use vet-approved medications. If itching persists, we can perform allergy testing.",
+            "hair loss": "Hair loss can result from allergies, parasites, hormonal imbalances, or stress. Please schedule an appointment for proper diagnosis. Treatment depends on the underlying cause and may include medicated shampoos, supplements, or dietary changes.",
+            "hot spots": "Hot spots are painful, inflamed areas often caused by excessive licking or scratching. Keep the area clean and dry. An Elizabethan collar may prevent further trauma. Medicated sprays or creams can help, but severe cases may require veterinary attention.",
+            "skin rash": "Skin rashes can be caused by allergies, contact irritants, or infections. Try to identify and remove potential allergens. Cool compresses may provide relief. If the rash persists or worsens, please schedule an appointment for proper diagnosis and treatment.",
+            fleas: "Fleas can cause itching, skin irritation, and transmit diseases. Use vet-approved flea prevention products. Treat all pets in the household and thoroughly clean your home. Severe infestations may require professional extermination and medicated baths.",
+            
+            // Respiratory Issues
+            coughing: "Coughing can range from mild irritation to serious conditions like kennel cough or heart disease. Keep your pet in a well-humidified area and avoid irritants like smoke. If coughing is frequent or worsening, veterinary examination is recommended.",
+            sneezing: "Occasional sneezing is normal, but frequent sneezing may indicate allergies, nasal irritation, or infection. If sneezing is persistent or accompanied by nasal discharge, please schedule an appointment. Foreign objects in the nasal passage can also cause sneezing.",
+            wheezing: "Wheezing can be a sign of asthma, allergies, or respiratory obstruction. Keep your pet calm and in a well-ventilated area. If wheezing is severe or accompanied by blue-tinged gums, seek immediate veterinary care as this may indicate a respiratory emergency.",
+            "nasal discharge": "Nasal discharge can be clear (allergies), yellow/green (infection), or bloody (trauma or serious conditions). Please schedule an appointment if discharge is persistent, colored, or accompanied by other symptoms like sneezing or lethargy.",
+            
+            // Behavioral Changes
+            lethargy: "Lethargy can indicate various issues from minor ailments to serious conditions. Ensure your pet is eating and drinking normally. If lethargy persists for more than 24 hours or is accompanied by other symptoms, please schedule an appointment for examination.",
+            aggression: "Sudden aggression can be caused by pain, fear, or medical issues. Avoid punishing your pet and consult a veterinarian to rule out medical causes. A veterinary behaviorist can help address behavioral aggression with training and possibly medication.",
+            anxiety: "Anxiety can manifest as pacing, trembling, destructive behavior, or excessive vocalization. Create a safe space for your pet and consider calming supplements or pheromone diffusers. For severe anxiety, consult your vet about behavior modification techniques or medication.",
+            "excessive barking": "Excessive barking/meowing can indicate boredom, anxiety, or medical issues. Ensure your pet gets enough exercise and mental stimulation. Rule out medical causes by scheduling a vet visit. Training and environmental enrichment can help reduce vocalization.",
+            
+            // Other common issues
+            limping: "If your pet is limping, check for visible injuries or swelling. Restrict activity and avoid exercise. If the limp persists for more than 24 hours or if your pet cannot bear weight on the leg, please schedule an appointment. Possible causes include sprains, fractures, or joint disease.",
+            "ear infection": "Ear infections can cause head shaking, scratching, odor, and discharge. Gently clean ears with a vet-approved solution. Do not use cotton swabs deep in the ear canal. Most ear infections require prescription medication, so please schedule an appointment.",
+            "dental problems": "Dental issues can cause pain, difficulty eating, and systemic health problems. Look for signs like bad breath, discolored teeth, or swollen gums. Regular dental chews and brushing can help prevent problems. Severe issues may require professional dental cleaning.",
+            "eye discharge": "Eye discharge can range from normal 'sleep' to signs of infection or injury. Gently wipe away discharge with a damp cloth. If discharge is excessive, colored, or accompanied by redness or squinting, please schedule an appointment as soon as possible.",
+            
+            // Emergency situations
+            emergency: "For emergencies like difficulty breathing, seizures, trauma, or toxin ingestion, please proceed to the nearest emergency veterinary clinic immediately. Don't wait for a response to this message.",
+            poison: "If you suspect poisoning, contact Animal Poison Control immediately at (888) 426-4435. Do not induce vomiting unless instructed by a professional. Bring the toxin container with you to the vet if possible.",
+            
+            // General questions
+            vaccine: "Core vaccines are typically given in a series for puppies/kittens, then annually or every 3 years for adults. Please bring your pet's vaccination records to your appointment so we can determine what's needed.",
+            nutrition: "Proper nutrition is essential for your pet's health. Choose high-quality food appropriate for your pet's age, size, and health status. Avoid feeding human foods that can be toxic to pets. Consult your vet for specific dietary recommendations.",
+            grooming: "Regular grooming helps maintain skin and coat health. Brushing frequency depends on coat type. Most dogs need bathing every 4-6 weeks. Regularly check and clean ears, trim nails, and brush teeth for overall health maintenance.",
+        };
+        
+        // Common responses
+        const greetings = [
+            "Hello! How can I help you and your pet today?",
+            "Hi there! What seems to be bothering your furry friend?",
+            "Welcome to PetCare AI! How can I assist you today?"
+        ];
+        
+        // Toggle chat window
+        chatBotBtn.addEventListener('click', function() {
+            chatBotWindow.style.display = chatBotWindow.style.display === 'flex' ? 'none' : 'flex';
+        });
+        
+        // Get current time for message timestamp
+        function getCurrentTime() {
+            const now = new Date();
+            return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+        
+        // Format time for voice recording
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        // Add message to chat
+        function addMessage(message, isUser, isVoice = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message');
+            messageDiv.classList.add(isUser ? 'user-message' : 'bot-message');
+            
+            const messageText = document.createElement('p');
+            messageText.textContent = message;
+            messageDiv.appendChild(messageText);
+            
+            if (isVoice && isUser) {
+                const voiceIndicator = document.createElement('div');
+                voiceIndicator.classList.add('voice-note-indicator');
+                voiceIndicator.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                    </svg>
+                    Voice message
+                `;
+                messageDiv.appendChild(voiceIndicator);
+            }
+            
+            const timeDiv = document.createElement('div');
+            timeDiv.classList.add('message-time');
+            timeDiv.textContent = getCurrentTime();
+            messageDiv.appendChild(timeDiv);
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        // Generate response based on input
+        function generateResponse(input) {
+            input = input.toLowerCase();
+            
+            // Check for greetings
+            if (input.includes('hello') || input.includes('hi') || input.includes('hey')) {
+                return greetings[Math.floor(Math.random() * greetings.length)];
+            }
+            
+            // Check for thank you
+            if (input.includes('thank')) {
+                return "You're welcome! Let me know if you have any other questions about your pet's health.";
+            }
+            
+            // Check for specific symptoms or questions
+            for (const keyword in knowledgeBase) {
+                if (input.includes(keyword)) {
+                    return knowledgeBase[keyword];
+                }
+            }
+            
+            // Default response if no keywords matched
+            return "I understand you're concerned about your pet. Could you provide more specific symptoms or details so I can assist you better? You can also click on any symptom from the list on the right for more information.";
+        }
+        
+        // Send message function
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (message === '') return;
+            
+            // Add user message
+            addMessage(message, true);
+            chatInput.value = '';
+            
+            // Bot response (simulated)
+            setTimeout(() => {
+                const response = generateResponse(message);
+                addMessage(response, false);
+            }, 1000);
+        }
+        
+        // Send message on button click
+        sendMessageBtn.addEventListener('click', sendMessage);
+        
+        // Send message on Enter key
+        chatInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        // Quick replies functionality
+        quickReplies.forEach(reply => {
+            reply.addEventListener('click', function() {
+                const message = this.getAttribute('data-message');
+                addMessage(message, true);
+                
+                // Bot response
+                setTimeout(() => {
+                    const response = generateResponse(message);
+                    addMessage(response, false);
+                }, 1000);
+            });
+        });
+        
+        // Handle voice recording
+        voiceBtn.addEventListener('click', function() {
+            if (!recording) {
+                startRecording();
+            } else {
+                stopRecording();
+            }
+        });
+        
+        // Start voice recording
+        function startRecording() {
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                navigator.mediaDevices.getUserMedia({ audio: true })
+                    .then(function(stream) {
+                        mediaRecorder = new MediaRecorder(stream);
+                        audioChunks = [];
+                        
+                        mediaRecorder.ondataavailable = function(event) {
+                            audioChunks.push(event.data);
+                        };
+                        
+                        mediaRecorder.start();
+                        recording = true;
+                        voiceBtn.classList.add('recording');
+                        voiceWave.style.display = 'flex';
+                        
+                        // Start timer
+                        recordingTime = 0;
+                        recordingInterval = setInterval(function() {
+                            recordingTime++;
+                            voiceTime.textContent = formatTime(recordingTime);
+                        }, 1000);
+                    })
+                    .catch(function(error) {
+                        console.error("Error accessing microphone:", error);
+                        addMessage("Unable to access microphone. Please check your permissions.", false);
+                    });
+            } else {
+                addMessage("Your browser doesn't support audio recording. Please use a modern browser like Chrome or Firefox.", false);
+            }
+        }
+        
+        // Stop voice recording
+        function stopRecording() {
+            if (mediaRecorder && recording) {
+                mediaRecorder.stop();
+                recording = false;
+                voiceBtn.classList.remove('recording');
+                voiceWave.style.display = 'none';
+                clearInterval(recordingInterval);
+                
+                mediaRecorder.onstop = function() {
+                    // In a real application, you would send this blob to a server for processing
+                    // For this demo, we'll simulate sending a voice message
+                    addMessage("Voice message: My pet has been vomiting since morning", true, true);
+                    
+                    // Reset timer
+                    voiceTime.textContent = "00:00";
+                    
+                    // Simulate response after a delay
+                    setTimeout(() => {
+                        const response = generateResponse("vomiting");
+                        addMessage(response, false);
+                    }, 2000);
+                };
+            }
+        }
+        
+        // Read More Functionality
+        const readMoreButtons = document.querySelectorAll('.read-more-btn');
+        
+        readMoreButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const targetId = this.getAttribute('data-target');
+                const detailsSection = document.getElementById(targetId);
+                
+                // Toggle the expanded class
+                detailsSection.classList.toggle('expanded');
+                
+                // Change the button text and icon
+                if (detailsSection.classList.contains('expanded')) {
+                    this.innerHTML = '<i class="fas fa-chevron-up"></i> Read Less';
+                } else {
+                    this.innerHTML = '<i class="fas fa-chevron-down"></i> Read More';
+                }
+            });
+        });
+        
+        // Make this function available globally for the symptom list
+        window.askAboutSymptom = function(symptom) {
+            // Open chat if it's closed
+            if (chatBotWindow.style.display !== 'flex') {
+                chatBotBtn.click();
+            }
+            
+            // Add message and generate response
+            addMessage(`I'd like to ask about ${symptom}`, true);
+            
+            setTimeout(() => {
+                const response = generateResponse(symptom);
+                addMessage(response, false);
+            }, 1000);
+        };
+    </script>
+</body>
+</html>

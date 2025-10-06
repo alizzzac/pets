@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCare - Feedback Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Navbar Styles */
+        .navbar {
+            background: linear-gradient(135deg, #4AB272 0%, #92F37F 100%);
+            border-radius: 0 0 12px 12px;
+            padding: 15px 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            font-size: 24px;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .nav-item {
+            margin: 0 15px;
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link i {
+            margin-right: 8px;
+            font-size: 18px;
+        }
+        
+        .nav-link:hover {
+            color: #ffdd59;
+            transform: translateY(-2px);
+        }
+        
+        .nav-link:hover::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: #ffdd59;
+            border-radius: 2px;
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            color: white;
+            font-size: 24px;
+        }
+        
+        @media screen and (max-width: 1024px) {
+            .nav-menu {
+                gap: 15px;
+                justify-content: center;
+            }
+            
+            .nav-item {
+                margin: 0 10px;
+            }
+        }
+        
+        @media screen and (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                margin-top: 20px;
+            }
+            
+            .nav-menu.active {
+                display: flex;
+            }
+            
+            .nav-item {
+                margin: 10px 0;
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: url('https://images.unsplash.com/photo-1420593248178-d88870618ca0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+            background-size: cover;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            margin: 20px auto;
+        }
+
+        .animation-section {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            background: linear-gradient(to bottom, #4AB272, #92F37F);
+            position: relative;
+        }
+
+        .form-section {
+            flex: 1;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-container {
+            max-width: 450px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        h2 {
+            color: #2E7D32;
+            margin-bottom: 15px;
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 16px;
+            text-align: center;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: #333;
+            font-size: 15px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 16px 18px;
+            border: 2px solid #e1e1e1;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: #f9f9f9;
+            font-weight: 400;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #4AB272;
+            box-shadow: 0 0 0 4px rgba(74, 178, 114, 0.2);
+            background: #fff;
+        }
+
+        textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        button {
+            background: linear-gradient(to right, #2E7D32, #4CAF50);
+            color: white;
+            border: none;
+            padding: 18px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
+            margin-top: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(46, 125, 50, 0.6);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .animation-container {
+            position: relative;
+            width: 380px;
+            height: 380px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #wheel,
+        #wheel-lines {
+            transform-origin: center;
+            transform-box: fill-box;
+            animation: 2.1s wheel infinite linear;
+        }
+
+        #hamster {
+            transform-origin: center;
+            transform-box: fill-box;
+            animation: hamster-run 0.5s ease-in-out infinite;
+        }
+
+        @keyframes hamster-run {
+            0%, 100% {
+                transform: translateY(0) rotate(0);
+            }
+            25% {
+                transform: translateY(-5px) rotate(2deg);
+            }
+            50% {
+                transform: translateY(0) rotate(0);
+            }
+            75% {
+                transform: translateY(3px) rotate(-2deg);
+            }
+        }
+
+        @keyframes wheel {
+            0% { transform: rotate(0); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .sparkle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            z-index: 3;
+        }
+
+        .sparkle-1 {
+            width: 5px;
+            height: 5px;
+            top: 180px;
+            left: 240px;
+            animation: sparkle 1.5s infinite;
+        }
+
+        .sparkle-2 {
+            width: 3px;
+            height: 3px;
+            top: 200px;
+            left: 220px;
+            animation: sparkle 2s infinite 0.5s;
+        }
+
+        .sparkle-3 {
+            width: 4px;
+            height: 4px;
+            top: 160px;
+            left: 260px;
+            animation: sparkle 1.8s infinite 0.8s;
+        }
+
+        @keyframes sparkle {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-20px) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-40px) scale(0.5);
+            }
+        }
+
+        .form-header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        /* New styles for additional form elements */
+        .rating-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .rating-option {
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 10px;
+            border-radius: 10px;
+            flex: 1;
+            margin: 0 5px;
+        }
+
+        .rating-option:hover {
+            background-color: rgba(74, 178, 114, 0.1);
+        }
+
+        .rating-option input {
+            display: none;
+        }
+
+        .rating-option label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            font-weight: normal;
+        }
+
+        .rating-option i {
+            font-size: 22px;
+            margin-bottom: 5px;
+            color: #ccc;
+            transition: color 0.3s ease;
+        }
+
+        .rating-option input:checked + label i {
+            color: #FFD700;
+        }
+
+        .rating-option input:checked + label {
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .checkbox-group input {
+            width: auto;
+            margin-right: 10px;
+        }
+
+        .checkbox-group label {
+            margin-bottom: 0;
+            font-weight: normal;
+        }
+
+        .additional-info {
+            display: none;
+            margin-top: 15px;
+        }
+
+        .form-section-header {
+            display: flex;
+            align-items: center;
+            margin: 30px 0 20px;
+            color: #2E7D32;
+        }
+
+        .form-section-header h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .form-section-header i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background-color: #e1e1e1;
+            border-radius: 3px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #2E7D32, #4CAF50);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .animation-section {
+                padding: 30px;
+            }
+            
+            .animation-container {
+                width: 320px;
+                height: 320px;
+            }
+            
+            .form-section {
+                padding: 40px 30px;
+            }
+            
+            h2 {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                margin-top: 20px;
+            }
+            
+            .nav-menu.active {
+                display: flex;
+            }
+            
+            .nav-item {
+                margin: 10px 0;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .animation-container {
+                width: 280px;
+                height: 280px;
+            }
+            
+            h2 {
+                font-size: 24px;
+            }
+            
+            .subtitle {
+                font-size: 14px;
+            }
+            
+            .rating-container {
+                flex-wrap: wrap;
+            }
+            
+            .rating-option {
+                flex: 0 0 33.33%;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-paw"></i>
+                <span>PetCare</span>
+            </div>
+            
+           
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="about .html" class="nav-link">
+                    <i class="fas fa-info-circle"></i>
+                    About Us
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="care.html" class="nav-link">
+                    <i class="fas fa-heart"></i>
+                    Pet Care Sections
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="product.html" class="nav-link">
+                    <i class="fas fa-shopping-bag"></i>
+                    Pet Product Showcase
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="emergency.html" class="nav-link">
+                    <i class="fas fa-ambulance"></i>
+                    Emergency & Vet
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="feedback.html" class="nav-link">
+                    <i class="fas fa-comment-dots"></i>
+                    Feedback Page
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="contact us.html" class="nav-link">
+                    <i class="fas fa-phone"></i>
+                    Contact Us
+                </a>
+            </li>
+        </ul>
+        
+            
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="animation-section">
+            <div class="animation-container">
+                <svg width="481" height="481" viewBox="0 0 481 481" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="481" height="481" fill="none" />
+                    <g id="hamster 1" clip-path="url(#clip0)">
+                        <g id="hamster-wheel">
+                            <path id="Vector" d="M390.443 438.658H90.5572L127.597 380.139H353.403L390.443 438.658Z" fill="url(#paint0_linear)" />
+                            <path id="Vector_2" d="M412.025 481H68.9754C60.7861 481 54.6822 473.447 56.4015 465.44C60.5758 445.996 77.7626 432.109 97.6487 432.109H383.35C403.237 432.109 420.423 445.996 424.598 465.44C426.318 473.447 420.214 481 412.025 481V481Z" fill="url(#paint1_linear)" />
+                            <path id="Vector_3" d="M412.021 481H223.61L125.718 383.108L127.593 380.139H353.408L386.368 432.225C404.961 433.547 420.642 446.992 424.6 465.442C426.322 473.445 420.213 481 412.021 481V481Z" fill="url(#paint2_linear)" />
+                            <g id="wheel-lines">
+                                <g id="Group">
+                                    <path id="Vector_4" d="M229.902 33.786H251.098V383.611H229.902V33.786Z" fill="#005A01" />
+                                    <path id="Vector_5" d="M65.5876 219.296V198.1H415.412V219.296H65.5876Z" fill="#005A01" />
+                                </g>
+                                <g id="Group_2">
+                                    <path id="Vector_6" d="M124.312 339.874L109.325 324.886L356.688 77.5231L371.675 92.5114L124.312 339.874Z" fill="#005A01" />
+                                    <path id="Vector_7" d="M109.325 92.5114L124.312 77.5231L371.675 324.886L356.688 339.874L109.325 92.5114Z" fill="#005A01" />
+                                </g>
+                            </g>
+                            <g id="hamster">
+                                <g id="Group_3">
+                                    <path id="Vector_8" d="M306.399 263.893C316.963 263.893 325.527 255.329 325.527 244.765C325.527 234.201 316.963 225.637 306.399 225.637C295.835 225.637 287.271 234.201 287.271 244.765C287.271 255.329 295.835 263.893 306.399 263.893Z" fill="#FFCD3E" />
+                                    <path id="Vector_9" d="M309.654 253.428C316.236 253.428 321.571 248.092 321.571 241.51C321.571 234.928 316.236 229.593 309.654 229.593C303.072 229.593 297.736 234.928 297.736 241.51C297.736 248.092 303.072 253.428 309.654 253.428Z" fill="#FE7396" />
+                                </g>
+                                <path id="Vector_10" d="M225.989 338.827C233.74 338.827 240.024 332.543 240.024 324.792C240.024 317.041 233.740 310.757 225.989 310.757C218.238 310.757 211.954 317.041 211.954 324.792C211.954 332.543 218.238 338.827 225.989 338.827Z" fill="#FFCD3E" />
+                                <path id="Vector_11" d="M229.902 329.316V343.826C229.902 365.723 247.647 383.526 269.545 383.493C269.971 383.492 270.398 383.489 270.826 383.484C330.611 382.814 380.068 342.431 394.511 287.395C395.430 283.889 396.076 276.931 396.451 268.823C397.569 244.6 378.226 224.342 353.977 224.342C339.826 224.342 326.666 231.428 318.709 243.13C303.504 265.489 281.483 282.836 255.633 292.187C240.088 297.81 229.902 312.787 229.902 329.316Z" fill="#FFDECF" />
+                                <path id="Vector_12" d="M392.71 249.32C386.044 234.638 371.26 224.343 353.976 224.343C339.825 224.343 326.665 231.429 318.708 243.131C315.561 247.76 312.105 252.16 308.399 256.332C316.405 270.44 331.55 279.965 348.929 279.965C369.057 279.965 386.202 267.197 392.71 249.32Z" fill="#FFCD3E" />
+                                <g id="Group_4">
+                                    <path id="Vector_13" d="M362.472 245.393C362.472 251.974 357.137 257.31 350.555 257.31C343.973 257.31 338.638 251.975 338.638 245.393C338.638 238.811 343.973 233.476 350.555 233.476C357.136 233.476 362.472 238.812 362.472 245.393Z" fill="#6E566E" />
+                                </g>
+                                <path id="Vector_14" d="M323.282 361.771C323.282 326.299 292.241 297.544 253.949 297.544C250.908 297.544 247.918 297.745 244.979 298.096C235.602 305.459 229.902 316.953 229.902 329.315V343.825C229.902 365.722 247.647 383.525 269.545 383.492C269.971 383.491 270.398 383.488 270.826 383.483C289.213 383.277 306.621 379.309 322.336 372.319C322.948 368.886 323.282 365.366 323.282 361.771V361.771Z" fill="#FFCD3E" />
+                                <g id="Group_5">
+                                    <g id="Group_6">
+                                        <path id="Vector_15" d="M362.732 286.979C361.206 286.2 360.6 284.331 361.38 282.805L366.497 272.786C367.276 271.260 369.145 270.655 370.671 271.435C372.197 272.214 372.802 274.083 372.022 275.609L366.906 285.627C366.126 287.153 364.257 287.759 362.732 286.979Z" fill="#6E566E" />
+                                    </g>
+                                    <g id="Group_7">
+                                        <path id="Vector_16" d="M347.063 268.659C346.535 267.03 347.429 265.28 349.059 264.752L359.762 261.286C361.391 260.758 363.141 261.652 363.669 263.282C364.197 264.911 363.303 266.661 361.673 267.189L350.972 270.655C349.340 271.183 347.591 270.289 347.063 268.659Z" fill="#6E566E" />
+                                    </g>
+                                    <g id="Group_8">
+                                        <path id="Vector_17" d="M381.487 269.252C383.116 268.724 384.866 269.618 385.394 271.248L388.86 281.950C389.388 283.580 388.494 285.329 386.864 285.857C385.235 286.386 383.485 285.491 382.957 283.862L379.491 273.160C378.963 271.529 379.856 269.780 381.487 269.252Z" fill="#6E566E" />
+                                    </g>
+                                </g>
+                                <path id="Vector_18" d="M385.56 242.189C385.56 240.915 386.593 239.882 387.867 239.882H390.616C393.217 239.882 395.324 241.99 395.324 244.59V247.34C395.324 248.614 394.292 249.647 393.018 249.647C388.899 249.647 385.56 246.308 385.56 242.189V242.189Z" fill="#FE7396" />
+                            </g>
+                            <path id="Vector_19" d="M240.5 0C125.235 0 31.8016 93.4338 31.8016 208.698C31.8016 323.963 125.235 417.397 240.5 417.397C355.765 417.397 449.198 323.963 449.198 208.698C449.198 93.4338 355.765 0 240.5 0ZM240.5 380.756C145.472 380.756 68.4425 303.726 68.4425 208.698C68.4425 113.671 145.472 36.6409 240.5 36.6409C335.528 36.6409 412.558 113.671 412.558 208.698C412.558 303.726 335.528 380.756 240.5 380.756V380.756Z" fill="#92F37F" />
+                            <path id="Vector_20" d="M240.5 395.82C343.838 395.82 427.62 312.037 427.62 208.699C427.62 105.362 343.838 21.578 240.5 21.578C137.162 21.578 53.3797 105.361 53.3797 208.698C53.3797 312.036 137.162 395.82 240.5 395.82ZM240.5 36.6409C335.529 36.6409 412.557 113.671 412.557 208.698C412.557 303.726 335.529 380.756 240.5 380.756C145.471 380.756 68.4425 303.727 68.4425 208.698C68.4425 113.67 145.472 36.6409 240.5 36.6409V36.6409Z" fill="#4AB272" />
+                            <path id="Vector_21" d="M240.5 253.291C265.128 253.291 285.092 233.326 285.092 208.698C285.092 184.071 265.128 164.106 240.5 164.106C215.872 164.106 195.908 184.071 195.908 208.698C195.908 233.326 215.872 253.291 240.5 253.291Z" fill="#92F37F" />
+                            <path id="Vector_22" d="M240.5 238.871C257.164 238.871 270.673 225.362 270.673 208.698C270.673 192.034 257.164 178.526 240.5 178.526C223.836 178.526 210.327 192.034 210.327 208.698C210.327 225.362 223.836 238.871 240.5 238.871Z" fill="#4AB272" />
+                        </g>
+                    </g>
+                    <defs>
+                        <linearGradient id="paint0_linear" x1="240.5" y1="395.363" x2="240.5" y2="452.486" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#FCB37E" />
+                            <stop offset="1" stop-color="#8C6239" />
+                        </linearGradient>
+                        <linearGradient id="paint1_linear" x1="240.5" y1="433.926" x2="240.5" y2="488.484" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#FCB37E" />
+                            <stop offset="1" stop-color="#8C6239" />
+                        </linearGradient>
+                        <linearGradient id="paint2_linear" x1="284.462" y1="475.755" x2="266.7" y2="377.432" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#8C6239" stop-opacity="0" />
+                            <stop offset="1" stop-color="#8C6239" />
+                        </linearGradient>
+                        <clipPath id="clip0">
+                            <rect width="481" height="481" fill="white" />
+                        </clipPath>
+                    </defs>
+                </svg>
+
+                <div class="sparkle sparkle-1"></div>
+                <div class="sparkle sparkle-2"></div>
+                <div class="sparkle sparkle-3"></div>
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2>Send Us Feedback</h2>
+                    <p class="subtitle">We value your input to help us improve our services and customer experience</p>
+                </div>
+                
+                <div class="progress-bar">
+                    <div class="progress" id="formProgress"></div>
+                </div>
+                
+                <form id="feedbackForm">
+                    <div class="form-section-header">
+                        <i class="fas fa-user"></i>
+                        <h3>Personal Information</h3>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Enter your email address" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number (Optional)</label>
+                        <input type="tel" id="phone" placeholder="Enter your phone number">
+                    </div>
+                    
+                    <div class="form-section-header">
+                        <i class="fas fa-star"></i>
+                        <h3>Rating & Feedback</h3>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>How would you rate our service?</label>
+                        <div class="rating-container">
+                            <div class="rating-option">
+                                <input type="radio" id="rating-1" name="rating" value="1">
+                                <label for="rating-1">
+                                    <i class="fas fa-frown"></i>
+                                    <span>Poor</span>
+                                </label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" id="rating-2" name="rating" value="2">
+                                <label for="rating-2">
+                                    <i class="fas fa-meh"></i>
+                                    <span>Fair</span>
+                                </label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" id="rating-3" name="rating" value="3">
+                                <label for="rating-3">
+                                    <i class="fas fa-smile"></i>
+                                    <span>Good</span>
+                                </label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" id="rating-4" name="rating" value="4">
+                                <label for="rating-4">
+                                    <i class="fas fa-thumbs-up"></i>
+                                    <span>Very Good</span>
+                                </label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" id="rating-5" name="rating" value="5">
+                                <label for="rating-5">
+                                    <i class="fas fa-grin-stars"></i>
+                                    <span>Excellent</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="category">Feedback Category</label>
+                        <select id="category" required>
+                            <option value="" disabled selected>Select a category</option>
+                            <option value="suggestion">Suggestion</option>
+                            <option value="complaint">Complaint</option>
+                            <option value="bug">Bug Report</option>
+                            <option value="praise">Praise</option>
+                            <option value="question">Question</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="feedback">Your Feedback</label>
+                        <textarea id="feedback" placeholder="Please share your detailed feedback with us..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="improvement">How can we improve? (Optional)</label>
+                        <textarea id="improvement" placeholder="Your suggestions for improvement..."></textarea>
+                    </div>
+                    
+                    <div class="form-section-header">
+                        <i class="fas fa-cog"></i>
+                        <h3>Additional Information</h3>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="contact-permission">
+                            <label for="contact-permission">I give permission to be contacted for follow-up</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="newsletter">
+                            <label for="newsletter">Subscribe to our newsletter</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="frequency">How often do you use our service?</label>
+                        <select id="frequency">
+                            <option value="" disabled selected>Select frequency</option>
+                            <option value="daily">Daily</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="monthly">Monthly</option>
+                            <option value="rarely">Rarely</option>
+                            <option value="first">First time</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit">Submit Feedback</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Form submission handling
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simple form validation
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const category = document.getElementById('category').value;
+            const feedback = document.getElementById('feedback').value;
+            const rating = document.querySelector('input[name="rating"]:checked');
+            
+            if (!name || !email || !category || !feedback || !rating) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            // Show success message with details
+            const ratingText = {
+                '1': 'Poor',
+                '2': 'Fair',
+                '3': 'Good',
+                '4': 'Very Good',
+                '5': 'Excellent'
+            };
+            
+            alert(`Thank you for your feedback, ${name}!\n\nYou rated us: ${ratingText[rating.value]}\nCategory: ${category.charAt(0).toUpperCase() + category.slice(1)}\n\nWe appreciate your input and will review your comments carefully.`);
+            
+            this.reset();
+            updateProgressBar();
+        });
+        
+        // Update progress bar based on form completion
+        function updateProgressBar() {
+            const inputs = document.querySelectorAll('input, textarea, select');
+            let filledCount = 0;
+            
+            inputs.forEach(input => {
+                if (input.type !== 'radio' && input.type !== 'checkbox') {
+                    if (input.value) filledCount++;
+                } else if (input.type === 'radio' && input.checked) {
+                    filledCount++;
+                } else if (input.type === 'checkbox') {
+                    // Don't count checkboxes for progress
+                }
+            });
+            
+            const progress = (filledCount / (inputs.length - 3)) * 100; // Subtract checkbox count
+            document.getElementById('formProgress').style.width = Math.min(progress, 100) + '%';
+        }
+        
+        // Add event listeners to update progress
+        document.querySelectorAll('input, textarea, select').forEach(input => {
+            input.addEventListener('input', updateProgressBar);
+            if (input.type === 'radio') {
+                input.addEventListener('change', updateProgressBar);
+            }
+        });
+        
+        // Initialize progress bar
+        updateProgressBar();
+        
+        // Animation for form sections when they come into view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        // Observe form sections
+        document.querySelectorAll('.form-group, .form-section-header').forEach(el => {
+            el.style.opacity = 0;
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

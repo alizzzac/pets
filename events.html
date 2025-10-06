@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Events & Activities</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow-x: hidden;
+            color: #2a6b5f;
+            background: linear-gradient(to bottom, #9AF4EF 0%, #36B294 100%);
+            min-height: 100vh;
+        }
+        
+        /* Background container */
+        #landscape-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.7;
+        }
+        
+        /* Header styles */
+        header {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2a6b5f;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin-left: 25px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #2a6b5f;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #36B294;
+        }
+        
+        /* Main content */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            color: #2a6b5f;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #2a6b5f;
+            color: white;
+            padding: 14px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .cta-button:hover {
+            background: #36B294;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Events section */
+        .events-section {
+            margin: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 32px;
+            color: #2a6b5f;
+        }
+        
+        .event-filters {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .filter-btn {
+            background: #e0f2ef;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .filter-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #2a6b5f;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: #2a6b5f;
+            color: white;
+        }
+        
+        .filter-btn.active::after, .filter-btn:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .event-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        
+        .event-card.hidden {
+            opacity: 0;
+            transform: translateY(20px) scale(0.95);
+            position: absolute;
+            pointer-events: none;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .event-image {
+            height: 200px;
+            background-color: #e0f2ef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2a6b5f;
+            font-weight: bold;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .event-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .event-card:hover .event-image img {
+            transform: scale(1.1);
+        }
+        
+        .event-date {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #2a6b5f;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .event-info {
+            padding: 20px;
+        }
+        
+        .event-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .event-details {
+            display: flex;
+            margin-bottom: 15px;
+            font-size: 14px;
+            flex-wrap: wrap;
+        }
+        
+        .event-details span {
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        
+        .event-details i {
+            margin-right: 5px;
+        }
+        
+        .event-description {
+            margin-bottom: 20px;
+            line-height: 1.5;
+            color: #555;
+        }
+        
+        .register-btn {
+            width: 100%;
+            background: #2a6b5f;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .register-btn:hover {
+            background: #36B294;
+        }
+        
+        .no-events-message {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            background: #e0f2ef;
+            border-radius: 12px;
+            font-size: 18px;
+            color: #2a6b5f;
+            display: none;
+        }
+        
+        .no-events-message.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        /* Upcoming events banner */
+        .upcoming-events {
+            background: #e0f2ef;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+        }
+        
+        .upcoming-events h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2a6b5f;
+        }
+        
+        .event-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .event-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            width: 280px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .event-item h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #2a6b5f;
+        }
+        
+        .event-item p {
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            margin: 0 15px;
+            color: #2a6b5f;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes shuffle {
+            0% { transform: translateX(0) rotate(0); }
+            50% { transform: translateX(20px) rotate(5deg); }
+            100% { transform: translateX(0) rotate(0); }
+        }
+        
+        .shuffle {
+            animation: shuffle 0.5s ease-in-out;
+        }
+        
+        /* Loading animation for filters */
+        .filter-loading {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .filter-loading::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: loading 1s infinite;
+        }
+        
+        @keyframes loading {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.show {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: #2a6b5f;
+        }
+        
+        .modal-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2a6b5f;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 16px;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            background: #2a6b5f;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background: #36B294;
+        }
+        
+        .success-message {
+            text-align: center;
+            padding: 30px;
+            display: none;
+        }
+        
+        .success-message i {
+            font-size: 50px;
+            color: #36B294;
+            margin-bottom: 20px;
+        }
+        
+        .success-message h3 {
+            margin-bottom: 15px;
+            color: #2a6b5f;
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            nav li {
+                margin: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .events-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .event-filters {
+                gap: 5px;
+            }
+            
+            .filter-btn {
+                padding: 8px 12px;
+                font-size: 14px;
+            }
+            
+            .event-list {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .event-item {
+                width: 100%;
+                max-width: 350px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated background -->
+    <div id="landscape-background">
+        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+            <!-- Background elements -->
+            <circle style="fill:#9AF4EF;" cx="256" cy="256" r="256"/>
+            
+            <g style="opacity:0.3;">
+                <path style="fill:#FFFFF4;" d="M407.376,49.583C294.06,79.836,210.577,183.148,210.577,306c0,80.664,36.031,152.869,92.82,201.548    C422.126,485.311,512,381.182,512,256C512,171.264,470.804,96.177,407.376,49.583z"/>
+            </g>
+            
+            <!-- Hills -->
+            <path style="fill:#36B294;" d="M215,214.034c-11.248-9.305-27.5-1.034-36.25-8.534c-11.695-10.024-14.351-12.646-25.031-15.384    c-9.75-2.5-18.578,3.156-27.969-9.366c-6.75-9-13.117-8.089-21.263-6.089s-10.649-0.214-21.612-9.286    c-7.25-6-13.875-8.125-28.875-7.625c-12.651,0.422-22.601-2.382-31.849-5.894c-8.893,19.938-15.340,41.198-18.894,63.438    c36.23,3.803,47.12,2.150,61.243,6.706c15.5,5,166.167,35.5,168.834,34c2.667-1.5,4.436-25.304,4.436-25.304    C222.639,227.962,222.433,220.183,215,214.034z"/>
+            
+            <g style="opacity:0.4;">
+                <path style="fill:#FFFFF4;" d="M358.667,306c0,56.513,39.963,103.67,93.165,114.815C489.354,376.277,512,318.795,512,256    c0-22.041-2.789-43.43-8.027-63.837c-8.98-2.201-18.314-3.496-27.973-3.496C411.199,188.667,358.667,241.198,358.667,306z"/>
+            </g>
+            
+            <!-- Trees -->
+            <g class="tree">
+                <g>
+                    <path style="fill:#43AB5F;" d="M454.336,212.935c0,17.581-14.252,31.833-31.833,31.833c-17.581,0-31.833-14.252-31.833-31.833      s14.252-71.625,31.833-71.625C440.084,141.311,454.336,195.354,454.336,212.935z"/>
+                </g>
+                <g>
+                    <path style="fill:#71BE63;" d="M422.503,141.31c-4.413,0-8.616,3.411-12.437,8.791h0.001c16.091,0,29.135,49.464,29.135,65.555      c0,13.997-9.878,25.667-23.038,28.473c2.049,0.414,4.167,0.639,6.338,0.639c17.581,0,31.833-14.252,31.833-31.833      C454.336,195.354,440.083,141.31,422.503,141.31z"/>
+                </g>
+            </g>
+            
+            <!-- Clouds -->
+            <g style="opacity:0.6;" class="cloud">
+                <path style="fill:#FFFFFF;" d="M166.646,141.623c0-10.575,8.573-19.149,19.149-19.149c1.596,0,3.122,0.252,4.604,0.62    c4.997-5.396,12.081-8.827,20.015-8.827c15.108,0,27.355,12.247,27.355,27.355H166.646z"/>
+            </g>
+            <g style="opacity:0.6;" class="cloud">
+                <path style="fill:#FFFFFF;" d="M164.295,65c0-9.442,7.654-17.096,17.096-17.096c1.425,0,2.788,0.225,4.111,0.554    c4.461-4.818,10.786-7.881,17.870-7.881c13.488,0,24.423,10.935,24.423,24.423H164.295z"/>
+            </g>
+            <g style="opacity:0.6;" class="cloud">
+                <path style="fill:#FFFFFF;" d="M400,84.615c0-7.583-6.148-13.731-13.731-13.731c-1.145,0-2.239,0.181-3.302,0.445    c-3.583-3.869-8.663-6.330-14.352-6.330C357.782,65,349,73.782,349,84.615H400z"/>
+            </g>
+            
+            <!-- Ground -->
+            <path style="fill:#00A07D;" d="M263.878,248c-6.73,0-7.852-6.655-8.512-8c-7.366-15-16.283-8-30.913-8    c-11.438,0-13.776-16.667-20.160-16c-6.384,0.667-16.669,11.333-25.536,8c-12.724-4.784-13.123-12-25.537-16    c-10.954-3.530-20.216-1-25.537-8c-10.359-13.630-17.822,1.25-34.049-8c-16.503-9.408-21.635,8-34.048,8    c-13.041,0-8.513-16-25.537-16c-9.644,0-15.328,11.760-27.526,15.085C2.303,217.397,0,236.428,0,256    c0,10.092,0.658,20.027,1.810,29.813c3.915,3.633,8.148,6.828,12.393,8.651C29.422,301,349,306.615,349,306.615V280    c-23.409,0-23.409-16-42.561-16C280.636,264,283.030,248,263.878,248z"/>
+            
+            <!-- Grass -->
+            <path style="fill:#94D75B;" d="M107,433.548l237-126.934l-6-12.948c-57.385,0-156.966-58.334-338-37.667    c0,63.767,23.368,122.040,61.938,166.856C86.164,428.642,107,433.548,107,433.548z"/>
+            <path style="fill:#B0EB81;" d="M338,293.667c-52.623,0-140.781-49.009-294.643-41.213    c136.795,0.118,220.685,61.353,263.643,61.353l12-4.476l19.357-14.892L338,293.667z"/>
+            
+            <!-- More Clouds -->
+            <g class="cloud">
+                <path style="fill:#FFFFFF;" d="M180.261,119.675c-2.303,0-4.479,0.453-6.565,1.111c-6.607-9.498-17.568-15.743-30.014-15.743    s-23.407,6.245-30.014,15.743c-2.086-0.658-4.262-1.111-6.565-1.111c-12.121,0-21.948,9.826-21.948,21.948h117.054    C202.208,129.502,192.382,119.675,180.261,119.675z"/>
+            </g>
+            <g class="cloud">
+                <path style="fill:#FFFFFF;" d="M352,99.333c-2.518,0-4.898,0.496-7.179,1.215c-7.225-10.386-19.210-17.215-32.821-17.215    s-25.596,6.829-32.821,17.215c-2.281-0.719-4.661-1.215-7.179-1.215c-13.255,0-24,10.745-24,24h128    C376,110.078,365.255,99.333,352,99.333z"/>
+            </g>
+            <g class="cloud">
+                <path style="fill:#FFFFFF;" d="M184.705,83.333c0-14.175,11.491-25.667-25.667-25.667c2.139,0-4.185,0.338-6.172,0.832    c6.697-7.233,16.193-11.832,26.828-11.832c20.250,0,36.667,16.416,36.667,36.667H184.705z"/>
+            </g>
+            
+            <!-- Background Hill -->
+            <path style="fill:#71BE63;" d="M22.667,361.284C62.823,450.136,152.158,512,256,512c141.385,0,256-114.615,256-256    c0-2.672-0.120-5.314-0.201-7.966C353.492,248.760,281.706,360,22.667,360V361.284z"/>
+            
+            <!-- Dots -->
+            <g class="dot-blk">
+                <circle style="fill:#B0EB81;" cx="195.541" cy="448.667" r="6.667"/>
+                <circle style="fill:#94D75B;" cx="226.667" cy="370.266" r="6.667"/>
+                <circle style="fill:#94D75B;" cx="407.066" cy="282.71" r="6.667"/>
+                <circle style="fill:#71BE63;" cx="295.765" cy="459.333" r="6.667"/>
+                <circle style="fill:#B0EB81;" cx="331.691" cy="418" r="6.667"/>
+                <circle style="fill:#71BE63;" cx="256" cy="427.482" r="6.667"/>
+                <circle style="fill:#71BE63;" cx="144" cy="455.333" r="6.667"/>
+                <circle style="fill:#B0EB81;" cx="150.667" cy="399.047" r="6.667"/>
+                <circle style="fill:#B0EB81;" cx="262.667" cy="345.333" r="6.667"/>
+                <circle style="fill:#94D75B;" cx="95.980" cy="395.713" r="6.667"/>
+                <circle style="fill:#B0EB81;" cx="378.457" cy="389.047" r="6.667"/>
+                <circle style="fill:#B0EB81;" cx="443.002" cy="370.266" r="6.667"/>
+                <circle style="fill:#71BE63;" cx="319.543" cy="382.38" r="6.667"/>
+                <circle style="fill:#71BE63;" cx="378.457" cy="433.548" r="6.667"/>
+                <circle style="fill:#71BE63;" cx="398.667" cy="352" r="6.667"/>
+                <circle style="fill:#71BE63;" cx="443.002" cy="313.281" r="6.667"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- Page content -->
+    <header>
+        <div class="header-content">
+            <div class="logo">Paws &amp; Claws Events</div>
+            <nav>
+                <ul>
+                <li>    <li><a href="shelter.html">adoption</a></li>
+                    <li><a href="gallrey.htm">Gallery</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="story.html">stories</a></li>
+                    <li><a href="adoptcontact.html">Contact</a></li>
+
+                </ul>
+            </nav>
+        </div>
+    </header>
+  
+    <main>
+        <div class="container">
+            <section class="hero">
+                <h1>Join Our Pet Community Events</h1>
+                <p>At Paws &amp; Claws, we host fun and educational events for pet lovers. From training workshops to adoption fairs, there's always something exciting happening!</p>
+                <a href="#events" class="cta-button">View Upcoming Events</a>
+            </section>
+
+            <div class="upcoming-events">
+                <h2>Don't Miss These Events</h2>
+                <div class="event-list">
+                    <div class="event-item">
+                        <h3>Pet Adoption Fair</h3>
+                        <p><i class="fas fa-calendar"></i> Saturday, June 12</p>
+                        <p><i class="fas fa-clock"></i> 10:00 AM - 4:00 PM</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Central Park</p>
+                    </div>
+                    <div class="event-item">
+                        <h3>Puppy Training Workshop</h3>
+                        <p><i class="fas fa-calendar"></i> Sunday, June 20</p>
+                        <p><i class="fas fa-clock"></i> 1:00 PM - 3:00 PM</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Community Center</p>
+                    </div>
+                    <div class="event-item">
+                        <h3>Kitten Care Seminar</h3>
+                        <p><i class="fas fa-calendar"></i> Wednesday, June 23</p>
+                        <p><i class="fas fa-clock"></i> 6:00 PM - 8:00 PM</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Pet Wellness Center</p>
+                    </div>
+                </div>
+            </div>
+
+            <section class="events-section" id="events">
+                <h2 class="section-title">Pet Events & Activities</h2>
+                
+                <div class="event-filters">
+                    <button class="filter-btn active" data-filter="all">All Events</button>
+                    <button class="filter-btn" data-filter="training">Training</button>
+                    <button class="filter-btn" data-filter="adoption">Adoption</button>
+                    <button class="filter-btn" data-filter="workshop">Workshops</button>
+                    <button class="filter-btn" data-filter="social">Social Events</button>
+                </div>
+                
+                <div class="events-grid">
+                    <!-- Event 1 -->
+                    <div class="event-card" data-event-type="training">
+                        <div class="event-image">
+                            <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Dog Training Class">
+                            <div class="event-date">JUN 15</div>
+                        </div>
+                        <div class="event-info">
+                            <h3>Basic Obedience Training</h3>
+                            <div class="event-details">
+                                <span><i class="fas fa-clock"></i> 10:00 AM - 12:00 PM</span>
+                                <span><i class="fas fa-map-marker-alt"></i> Dog Training Center</span>
+                            </div>
+                            <p class="event-description">Learn essential commands and techniques to train your dog. Perfect for puppies and newly adopted dogs.</p>
+                            <button class="register-btn">Register Now</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Event 2 -->
+                    <div class="event-card" data-event-type="adoption">
+                        <div class="event-image">
+                            <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Pet Adoption Day">
+                            <div class="event-date">JUN 18</div>
+                        </div>
+                        <div class="event-info">
+                            <h3>Summer Adoption Fair</h3>
+                            <div class="event-details">
+                                <span><i class="fas fa-clock"></i> 11:00 AM - 4:00 PM</span>
+                                <span><i class="fas fa-map-marker-alt"></i> City Park Pavilion</span>
+                            </div>
+                            <p class="event-description">Meet adorable pets looking for their forever homes. Multiple rescue organizations will be present.</p>
+                            <button class="register-btn">Learn More</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Event 3 -->
+                    <div class="event-card" data-event-type="workshop">
+                        <div class="event-image">
+                            <img src="https://images.unsplash.com/photo-1535930749574-1399327ce78f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Pet Grooming Workshop">
+                            <div class="event-date">JUN 22</div>
+                        </div>
+                        <div class="event-info">
+                            <h3>Pet Grooming Workshop</h3>
+                            <div class="event-details">
+                                <span><i class="fas fa-clock"></i> 2:00 PM - 4:00 PM</span>
+                                <span><i class="fas fa-map-marker-alt"></i> Pet Care Academy</span>
+                            </div>
+                            <p class="event-description">Learn professional grooming techniques to keep your pet looking and feeling their best.</p>
+                            <button class="register-btn">Register Now</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Event 4 -->
+                    <div class="event-card" data-event-type="social">
+                        <div class="event-image">
+                            <img src="https://images.unsplash.com/photo-1551144608-9b034ccdf98d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Dog Playdate">
+                            <div class="event-date">JUN 25</div>
+                        </div>
+                        <div class="event-info">
+                            <h3>Yappy Hour Social</h3>
+                            <div class="event-details">
+                                <span><i class="fas fa-clock"></i> 5:00 PM - 7:00 PM</span>
+                                <span><i class="fas fa-map-marker-alt"></i> Brews & Barks Pub</span>
+                            </div>
+                            <p class="event-description">Bring your furry friend for a social evening with other dog lovers. Special dog-friendly menu available!</p>
+                            <button class="register-btn">RSVP</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Event 5 -->
+                    <div class="event-card" data-event-type="training">
+                        <div class="event-image">
+                            <img src="https://images.unsplash.com/photo-1596363505721-441c5fbe56b0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Agility Training">
+                            <div class="event-date">JUN 29</div>
+                        </div>
+                        <div class="event-info">
+                            <h3>Introduction to Agility</h3>
+                            <div class="event-details">
+                                <span><i class="fas fa-clock"></i> 9:00 AM - 11:00 AM</span>
+                                <span><i class="fas fa-map-marker-alt"></i> Canine Sports Complex</span>
+                            </div>
+                            <p class="event-description">Discover the fun world of dog agility. No experience needed - just bring enthusiasm and treats!</p>
+                            <button class="register-btn">Register Now</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Event 6 -->
+                    <div class="event-card" data-event-type="workshop">
+                        <div class="event-image">
+                            <img src="https://images.unsplash.com/photo-1596272875729-ed2ff7d6d9c5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Pet First Aid">
+                            <div class="event-date">JUL 2</div>
+                        </div>
+                        <div class="event-info">
+                            <h3>Pet First Aid & CPR</h3>
+                            <div class="event-details">
+                                <span><i class="fas fa-clock"></i> 1:00 PM - 4:00 PM</span>
+                                <span><i class="fas fa-map-marker-alt"></i> Community Health Center</span>
+                            </div>
+                            <p class="event-description">Learn life-saving techniques for pets. Certification available upon completion.</p>
+                            <button class="register-btn">Register Now</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="no-events-message">
+                    <p>No events match your selected filter. Please try another category.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Registration Modal -->
+    <div class="modal" id="registration-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-modal">&times;</span>
+            
+            <div id="registration-form">
+                <h2 class="modal-title">Register for Event</h2>
+                <form id="event-registration-form">
+                    <div class="form-group">
+                        <label for="event-name">Event</label>
+                        <input type="text" id="event-name" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="Enter your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="pet-type">Pet Type (if applicable)</label>
+                        <select id="pet-type">
+                            <option value="">Select pet type</option>
+                            <option value="dog">Dog</option>
+                            <option value="cat">Cat</option>
+                            <option value="bird">Bird</option>
+                            <option value="other">Other</option>
+                            <option value="none">No pet</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Questions or Comments</label>
+                        <textarea id="message" placeholder="Any special requirements or questions?"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Complete Registration</button>
+                </form>
+            </div>
+            
+            <div class="success-message" id="success-message">
+                <i class="fas fa-check-circle"></i>
+                <h3>Registration Successful!</h3>
+                <p>Thank you for registering. We've sent a confirmation email with event details.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>© 2023 Paws &amp; Claws Events. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="#">Event Calendar</a>
+                <a href="#">Volunteer</a>
+                <a href="#">Sponsor an Event</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Wait for DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cloud animation
+            gsap.utils.toArray('.cloud').forEach(cloud => {
+                gsap.set(cloud, {x: -100});
+                gsap.to(cloud, {
+                    x: 600,
+                    duration: 30 + (Math.random() * 20),
+                    repeat: -1,
+                    ease: "none"
+                });
+            });
+            
+            // Tree animation
+            gsap.utils.toArray('.tree').forEach(tree => {
+                gsap.to(tree, {
+                    rotation: 2,
+                    duration: 2 + (Math.random() * 2),
+                    transformOrigin: "center bottom",
+                    yoyo: true,
+                    repeat: -1,
+                    ease: "sine.inOut"
+                });
+            });
+            
+            // Dot animation
+            gsap.utils.toArray('.dot-blk circle').forEach(dot => {
+                gsap.to(dot, {
+                    opacity: 0,
+                    duration: 1 + (Math.random() * 2),
+                    yoyo: true,
+                    repeat: -1,
+                    ease: "sine.inOut"
+                });
+            });
+            
+            // Animate event cards on page load
+            const eventCards = document.querySelectorAll('.event-card');
+            gsap.set(eventCards, { opacity: 0, y: 50 });
+            
+            gsap.to(eventCards, {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                stagger: 0.15,
+                ease: "back.out(1.7)",
+                delay: 0.5
+            });
+            
+            // Filter functionality
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const noEventsMessage = document.querySelector('.no-events-message');
+            let isFiltering = false;
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    if (isFiltering) return;
+                    
+                    const filter = button.getAttribute('data-filter');
+                    
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    // Add loading effect to button
+                    button.classList.add('filter-loading');
+                    isFiltering = true;
+                    
+                    // Filter events with smooth animation
+                    filterEvents(filter).then(() => {
+                        // Remove loading effect
+                        button.classList.remove('filter-loading');
+                        isFiltering = false;
+                    });
+                });
+            });
+            
+            async function filterEvents(filter) {
+                // Animate filter change
+                gsap.to(eventCards, {
+                    opacity: 0,
+                    y: 20,
+                    scale: 0.95,
+                    duration: 0.4,
+                    stagger: 0.05,
+                    onComplete: function() {
+                        // Filter logic
+                        let hasVisibleEvents = false;
+                        
+                        eventCards.forEach(card => {
+                            const eventType = card.getAttribute('data-event-type');
+                            
+                            if (filter === 'all' || eventType === filter) {
+                                card.classList.remove('hidden');
+                                hasVisibleEvents = true;
+                            } else {
+                                card.classList.add('hidden');
+                            }
+                        });
+                        
+                        // Show message if no events match the filter
+                        if (hasVisibleEvents) {
+                            noEventsMessage.classList.remove('show');
+                        } else {
+                            noEventsMessage.classList.add('show');
+                        }
+                        
+                        // Animate the visible cards
+                        const visibleCards = document.querySelectorAll('.event-card:not(.hidden)');
+                        gsap.fromTo(visibleCards, 
+                            { opacity: 0, y: 20, scale: 0.95 },
+                            {
+                                opacity: 1,
+                                y: 0,
+                                scale: 1,
+                                duration: 0.5,
+                                stagger: 0.1,
+                                ease: "back.out(1.7)"
+                            }
+                        );
+                    }
+                });
+                
+                // Return a promise that resolves when the animation is complete
+                return new Promise(resolve => {
+                    setTimeout(resolve, 900); // Match the animation duration
+                });
+            }
+            
+            // Registration modal functionality
+            const modal = document.getElementById('registration-modal');
+            const closeModal = document.getElementById('close-modal');
+            const eventNameField = document.getElementById('event-name');
+            const registrationForm = document.getElementById('event-registration-form');
+            const successMessage = document.getElementById('success-message');
+            
+            // Register buttons
+            const registerButtons = document.querySelectorAll('.register-btn');
+            registerButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const eventCard = button.closest('.event-card');
+                    const eventName = button.parentElement.querySelector('h3').textContent;
+                    
+                    // Set event name in form
+                    eventNameField.value = eventName;
+                    
+                    // Show modal
+                    modal.classList.add('show');
+                    
+                    // Reset form
+                    registrationForm.reset();
+                    registrationForm.style.display = 'block';
+                    successMessage.style.display = 'none';
+                });
+            });
+            
+            // Close modal
+            closeModal.addEventListener('click', () => {
+                modal.classList.remove('show');
+            });
+            
+            // Close modal when clicking outside
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('show');
+                }
+            });
+            
+            // Form submission
+            registrationForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Simulate form submission
+                setTimeout(() => {
+                    // Show success message
+                    registrationForm.style.display = 'none';
+                    successMessage.style.display = 'block';
+                    
+                    // Close modal after 2 seconds
+                    setTimeout(() => {
+                        modal.classList.remove('show');
+                    }, 2000);
+                }, 1000);
+            });
+            
+            // Add hover animations for event cards
+            eventCards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    if (!card.classList.contains('hidden')) {
+                        gsap.to(card, {
+                            scale: 1.03,
+                            duration: 0.3,
+                            boxShadow: "0 10px 25px rgba(0, 0, 0, 0.15)"
+                        });
+                    }
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    if (!card.classList.contains('hidden')) {
+                        gsap.to(card, {
+                            scale: 1,
+                            duration: 0.3,
+                            boxShadow: "0 5px 15px rgba(0, 0, 0, 0.08)"
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

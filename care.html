@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purr-fect Cat Care Companion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary: #FFD166;  /* Soft yellow */
+            --secondary: #06D6A0; /* Mint green */
+            --accent: #118AB2;   /* Ocean blue */
+            --dark: #073B4C;     /* Navy blue */
+            --light: #EF476F;    /* Coral pink */
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom right, #F8F9FA, #E9ECEF);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, var(--dark), var(--accent));
+            color: white;
+            padding: 20px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .logo i {
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 8px 15px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Mobile menu styles */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 30px;
+            height: 25px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            height: 3px;
+            width: 100%;
+            background-color: white;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(7, 59, 76, 0.8), rgba(17, 138, 178, 0.8)), url('https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--light);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Walking Animation Section */
+        .walking-animation {
+            background: linear-gradient(to right, var(--accent), var(--secondary));
+            padding: 60px 0;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .walking-container {
+            height: 200px;
+            position: relative;
+            margin: 0 auto;
+            max-width: 1200px;
+        }
+
+        .walking-cat {
+            position: absolute;
+            bottom: 20px;
+            left: -100px;
+            animation: walk 15s linear infinite;
+        }
+
+        .walking-cat img {
+            height: 120px;
+            filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.5));
+        }
+
+        @keyframes walk {
+            0% {
+                left: -100px;
+            }
+            100% {
+                left: calc(100% + 100px);
+            }
+        }
+
+        .walking-text {
+            margin-top: 30px;
+            color: white;
+        }
+
+        /* Cat Gallery Styles */
+        .gallery-section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--dark);
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--light);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        .cats {
+            display: grid;
+            grid-auto-flow: dense;
+            overflow: hidden;
+            width: 100%;
+            max-width: 1200px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+        }
+
+        .cat {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cat:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 2;
+        }
+
+        .cat img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .cat:hover img {
+            transform: scale(1.05);
+        }
+
+        .cat-label {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background-color: rgba(7, 59, 76, 0.85);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* Colors for each cat */
+        .cat--1 { background-color: var(--primary); }
+        .cat--2 { background-color: var(--secondary); }
+        .cat--3 { background-color: var(--accent); }
+        .cat--4 { background-color: var(--light); }
+        .cat--5 { background-color: var(--dark); }
+
+        /* Desktop layout (min-width: 45em) */
+        @media screen and (min-width: 720px) {
+            .cats {
+                height: 70vh;
+                grid-template-columns: 29% 29% 42%;
+                grid-template-rows: 50% 16% 34%;
+            }
+            
+            .cat--1 {
+                grid-column-start: 1;
+                grid-column-end: 3;
+                grid-row-start: 1;
+                grid-row-end: 1;
+            }
+            
+            .cat--2 {
+                grid-column-start: 1;
+                grid-column-end: 2;
+                grid-row-start: 3;
+                grid-row-end: 4;
+            }
+            
+            .cat--3 {
+                grid-column-start: 2;
+                grid-column-end: 3;
+                grid-row-start: 3;
+                grid-row-end: 4;
+            }
+            
+            .cat--4 {
+                grid-column-start: 3;
+                grid-column-end: 4;
+                grid-row-start: 1;
+                grid-row-end: 2;
+            }
+            
+            .cat--5 {
+                grid-column-start: 3;
+                grid-column-end: 4;
+                grid-row-start: 2;
+                grid-row-end: 4;
+            }
+        }
+
+        /* Tablet layout (between 25em and 45em) */
+        @media screen and (max-width: 719px) and (min-width: 400px) {
+            .cats {
+                grid-template-columns: repeat(2, 50vw);
+                grid-template-rows: repeat(3, 1fr);
+            }
+            
+            .cat--1 {
+                grid-column-start: 1;
+                grid-column-end: 3;
+                grid-row-start: 1;
+                grid-row-end: 2;
+            }
+            
+            .cat--2 {
+                grid-column-start: 1;
+                grid-column-end: 2;
+                grid-row-start: 2;
+                grid-row-end: 3;
+            }
+            
+            .cat--3 {
+                grid-column-start: 2;
+                grid-column-end: 3;
+                grid-row-start: 2;
+                grid-row-end: 3;
+            }
+            
+            .cat--4 {
+                grid-column-start: 1;
+                grid-column-end: 2;
+                grid-row-start: 3;
+                grid-row-end: 4;
+            }
+            
+            .cat--5 {
+                grid-column-start: 2;
+                grid-column-end: 3;
+                grid-row-start: 3;
+                grid-row-end: 4;
+            }
+        }
+
+        /* Mobile layout (max-width: 25em) */
+        @media screen and (max-width: 399px) {
+            .cats {
+                grid-template-columns: 100vw;
+                grid-template-rows: repeat(5, 1fr);
+            }
+            
+            .cat--1 {
+                grid-column-start: 1;
+                grid-column-end: 2;
+                grid-row-start: 1;
+                grid-row-end: 2;
+            }
+            
+            .cat--2 {
+                grid-column-start: 1;
+                grid-column-end: 2;
+                grid-row-start: 2;
+                grid-row-end: 3;
+            }
+            
+            .cat--3 {
+                grid-column-start: 1;
+                grid-column-end: 2;
+                grid-row-start: 3;
+                grid-row-end: 4;
+            }
+            
+            .cat--4 {
+                grid-column-start: 1;
+                grid-column-end: 2;
+                grid-row-start: 4;
+                grid-row-end: 5;
+            }
+            
+            .cat--5 {
+                grid-column-start: 1;
+                grid-column-end: 2;
+                grid-row-start: 5;
+                grid-row-end: 6;
+            }
+            
+            .walking-cat img {
+                height: 80px;
+            }
+        }
+
+        /* Pet Care Sections */
+        .pet-care-section {
+            padding: 60px 0;
+        }
+
+        .pet-profile {
+            background-color: var(--primary);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .profile-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Feeding Guide */
+        .feeding-guide {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .feeding-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--secondary);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-img {
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .card:hover .card-img img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card h3 {
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        /* Grooming Videos */
+        .grooming-videos {
+            background-color: var(--accent);
+            padding: 60px 0;
+            color: white;
+        }
+
+        .video-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .video-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-info {
+            padding: 15px;
+        }
+
+        /* Health Tips */
+        .health-tips {
+            background-color: white;
+            padding: 60px 0;
+        }
+
+        .accordion {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .accordion-item {
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .accordion-header {
+            background-color: var(--primary);
+            padding: 18px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .accordion-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background-color: #f9f9f9;
+        }
+
+        .accordion-content.active {
+            max-height: 300px;
+            padding: 20px;
+        }
+
+        /* Training Tips */
+        .training-tips {
+            background-color: var(--secondary);
+            padding: 60px 0;
+        }
+
+        .training-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .step {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: var(--light);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Mobile Navigation */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+                display: none;
+                width: 100%;
+                text-align: center;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            .menu-toggle {
+                display: flex;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .profile-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .feeding-cards,
+            .video-gallery,
+            .training-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 50px 20px;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-paw"></i>
+                    <span>Purrfect Care</span>
+                </div>
+                <div class="menu-toggle" id="mobile-menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <nav>
+                    <ul id="nav-menu">
+                        <li class="nav-item">
+                            <a href="about .html" class="nav-link">
+                                <i class="fas fa-info-circle"></i>
+                                About Us
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="care.html" class="nav-link">
+                                <i class="fas fa-heart"></i>
+                                Pet Care
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="product.html" class="nav-link">
+                                <i class="fas fa-shopping-bag"></i>
+                                Products
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="emergency.html" class="nav-link">
+                                <i class="fas fa-ambulance"></i>
+                                Emergency
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="feedback.html" class="nav-link">
+                                <i class="fas fa-comment-dots"></i>
+                                Feedback
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="contact.html" class="nav-link">
+                                <i class="fas fa-phone"></i>
+                                Contact Us
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Complete Cat Care Companion</h1>
+            <p>Everything you need to keep your feline friend healthy, happy, and well-groomed in one place.</p>
+            <a href="#profile" class="btn">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Cat Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <h2 class="section-title">Cat Gallery</h2>
+            <div class="cats">
+                <div class="cat cat--1">
+                    <span class="cat-label">Sleeping Beauty</span>
+                    <img src="https://cdn.dribbble.com/users/218750/screenshots/2090988/sleeping_beauty.gif" alt="Sleeping cat">
+                </div>
+                <div class="cat cat--2">
+                    <span class="cat-label">Purring</span>
+                    <img src="https://cdn.dribbble.com/users/6191/screenshots/1192777/catpurr.gif" alt="Purring cat">
+                </div>
+                <div class="cat cat--3">
+                    <span class="cat-label">Meal Time</span>
+                    <img src="https://cdn.dribbble.com/users/6191/screenshots/2211315/meal.gif" alt="Cat eating">
+                </div>
+                <div class="cat cat--4">
+                    <span class="cat-label">Walking</span>
+                    <img src="https://cdn.dribbble.com/users/6191/screenshots/1189704/walkingcat.gif" alt="Walking cat">
+                </div>
+                <div class="cat cat--5">
+                    <span class="cat-label">Deep Sleep</span>
+                    <img src="https://cdn.dribbble.com/users/6191/screenshots/3661586/cat_sleep_dribbble.gif" alt="Deep sleeping cat">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Walking Animation Section -->
+    <section id="walking" class="walking-animation">
+        <div class="container">
+            <h2 class="section-title">Walking Cat Animation</h2>
+            <div class="walking-container">
+                <div class="walking-cat">
+                    <img src="https://cdn.dribbble.com/users/6191/screenshots/1189704/walkingcat.gif" alt="Walking Cat">
+                </div>
+            </div>
+            <div class="walking-text">
+                <p>Watch our feline friend stroll across the screen!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Pet Profile Section -->
+        <section id="profile" class="pet-care-section">
+            <h2 class="section-title">Pet Profile</h2>
+            <div class="pet-profile">
+                <form class="profile-form">
+                    <div class="form-group">
+                        <label for="pet-name">Pet Name</label>
+                        <input type="text" id="pet-name" placeholder="Enter your pet's name">
+                    </div>
+                    <div class="form-group">
+                        <label for="pet-type">Pet Type</label>
+                        <select id="pet-type">
+                            <option value="">Select pet type</option>
+                            <option value="cat">Cat</option>
+                            <option value="dog">Dog</option>
+                            <option value="bird">Bird</option>
+                            <option value="rabbit">Rabbit</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="pet-breed">Breed</label>
+                        <input type="text" id="pet-breed" placeholder="Enter breed">
+                    </div>
+                    <div class="form-group">
+                        <label for="pet-age">Age</label>
+                        <input type="number" id="pet-age" placeholder="Enter age">
+                    </div>
+                    <div class="form-group">
+                        <label for="pet-weight">Weight (kg)</label>
+                        <input type="number" id="pet-weight" placeholder="Enter weight">
+                    </div>
+                    <div class="form-group">
+                        <label for="pet-birthday">Birthday</label>
+                        <input type="date" id="pet-birthday">
+                    </div>
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label for="pet-notes">Additional Notes</label>
+                        <textarea id="pet-notes" placeholder="Any important information about your pet..."></textarea>
+                    </div>
+                    <div class="form-group" style="grid-column: span 2;">
+                        <button type="submit" class="btn">Save Profile</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Feeding Guide Section -->
+        <section id="feeding" class="pet-care-section">
+            <h2 class="section-title">Feeding Guide</h2>
+            <div class="feeding-guide">
+                <div class="feeding-cards">
+                    <div class="card">
+                        <div class="card-img">
+                            <img src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Kitten Feeding">
+                        </div>
+                        <div class="card-content">
+                            <h3>Kitten Feeding Guide</h3>
+                            <p>Kittens need specially formulated food that supports their rapid growth and development. Feed them 3-4 times daily.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-img">
+                            <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Adult Cat Feeding">
+                        </div>
+                        <div class="card-content">
+                            <h3>Adult Cat Nutrition</h3>
+                            <p>Adult cats need a balanced diet with the right mix of proteins, fats, and carbohydrates. Feed twice daily.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-img">
+                            <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Senior Cat Feeding">
+                        </div>
+                        <div class="card-content">
+                            <h3>Senior Cat Care</h3>
+                            <p>Senior cats may need special diets to support joint health and manage weight. Consult your vet for specific recommendations.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Grooming Videos Section -->
+    <section id="grooming" class="grooming-videos">
+        <div class="container">
+            <h2 class="section-title">Grooming Videos</h2>
+            <div class="video-gallery">
+                <div class="video-card">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/6Nl3T7PVp5M" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>How to Brush Your Cat</h3>
+                        <p>Learn the proper technique for brushing your cat's coat.</p>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/IdejM6wCkxA" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>Bathing Your Cat Safely</h3>
+                        <p>Tips for making bath time less stressful for your feline friend.</p>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/Wl6aqY9NslU" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>Nail Trimming Guide</h3>
+                        <p>Step-by-step instructions for safe nail trimming.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Health Tips Section -->
+    <section id="health" class="health-tips">
+        <div class="container">
+            <h2 class="section-title">Health Tips</h2>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span>Regular Vet Check-ups</span>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Annual vet visits are crucial for preventive care. Your vet can detect early signs of illness and keep vaccinations up to date.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span>Vaccination Schedule</span>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Keep track of your pet's vaccination schedule. Core vaccines for cats include rabies, feline distemper, calicivirus, and herpesvirus.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span>Dental Care</span>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Dental health is often overlooked. Brush your cat's teeth regularly and provide dental treats to prevent periodontal disease.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span>Parasite Prevention</span>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Use veterinarian-recommended flea, tick, and worm prevention treatments year-round to keep your pet healthy.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Training Tips Section -->
+    <section id="training" class="training-tips">
+        <div class="container">
+            <h2 class="section-title">Training Tips</h2>
+            <div class="training-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Positive Reinforcement</h3>
+                    <p>Use treats, praise, and play to reward good behavior. Cats respond best to positive reinforcement.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Litter Box Training</h3>
+                    <p>Keep the litter box clean and in a quiet location. Most cats instinctively use a litter box.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Scratching Posts</h3>
+                    <p>Provide appropriate scratching surfaces and redirect scratching behavior from furniture to these posts.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Socialization</h3>
+                    <p>Expose your cat to different people, environments, and experiences while they're young to build confidence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>Purrfect Care is dedicated to providing expert pet care advice to help you keep your furry friends healthy and happy.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p>Email: info@purrfectcare.com</p>
+                    <p>Phone: (555) 123-4567</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="#gallery">Cat Gallery</a></p>
+                    <p><a href="#walking">Walking Cat</a></p>
+                    <p><a href="#profile">Pet Profile</a></p>
+                    <p><a href="#feeding">Feeding Guide</a></p>
+                    <p><a href="#grooming">Grooming Videos</a></p>
+                    <p><a href="#health">Health Tips</a></p>
+                    <p><a href="#training">Training Tips</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Purrfect Care. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Accordion functionality
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const content = header.nextElementSibling;
+                content.classList.toggle('active');
+                
+                const icon = header.querySelector('i');
+                if (content.classList.contains('active')) {
+                    icon.classList.remove('fa-plus');
+                    icon.classList.add('fa-minus');
+                } else {
+                    icon.classList.remove('fa-minus');
+                    icon.classList.add('fa-plus');
+                }
+            });
+        });
+
+        // Simple form validation
+        document.querySelector('.profile-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Profile saved successfully!');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a, .footer-section a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.getElementById('nav-menu').classList.remove('active');
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu').addEventListener('click', function() {
+            document.getElementById('nav-menu').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

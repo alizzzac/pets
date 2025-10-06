@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Tails: Pet Adoption Success Stories</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/MotionPathPlugin.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .background-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.25;
+        }
+        
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .floating-element {
+            position: absolute;
+            opacity: 0.3;
+        }
+        
+        .paw-print {
+            font-size: 24px;
+            color: #4e89ae;
+        }
+        
+        .heart {
+            font-size: 20px;
+            color: #ff6b6b;
+        }
+        
+        .circle {
+            border-radius: 50%;
+            background: rgba(255, 203, 105, 0.3);
+        }
+        
+        header {
+            background-color: rgba(78, 137, 174, 0.9);
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: #ffcb69;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #ffcb69;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(78, 137, 174, 0.8), rgba(78, 137, 174, 0.8)), url('https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 5rem 1rem;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #ff6b6b;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #ff5252;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #4e89ae;
+            font-size: 2.2rem;
+        }
+        
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .story-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .story-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .story-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .story-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .story-card:hover .story-img img {
+            transform: scale(1.05);
+        }
+        
+        .story-content {
+            padding: 1.5rem;
+        }
+        
+        .story-content h3 {
+            color: #4e89ae;
+            margin-bottom: 0.5rem;
+        }
+        
+        .story-meta {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .story-content p {
+            margin-bottom: 1rem;
+        }
+        
+        .cta-section {
+            background-color: #ffcb69;
+            text-align: center;
+            padding: 4rem 1rem;
+            margin-top: 2rem;
+            position: relative;
+        }
+        
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .social-links {
+            margin: 1rem 0;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 0.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: #ffcb69;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .stories-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Enhanced Background Container -->
+    <div class="background-container">
+        <svg class="background-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" preserveAspectRatio="xMidYMid slice">
+            <!-- Background elements with increased visibility -->
+            <circle style="fill:#9AF4EF;" cx="256" cy="256" r="256"/>
+            
+            <g style="opacity:0.3;">
+                <path style="fill:#FFFFF4;" d="M407.376,49.583C294.06,79.836,210.577,183.148,210.577,306c0,80.664,36.031,152.869,92.82,201.548    C422.126,485.311,512,381.182,512,256C512,171.264,470.804,96.177,407.376,49.583z"/>
+            </g>
+            
+            <!-- Hills -->
+            <path style="fill:#36B294;" d="M215,214.034c-11.248-9.305-27.5-1.034-36.25-8.534c-11.695-10.024-14.351-12.646-25.031-15.384    c-9.75-2.5-18.578,3.156-27.969-9.366c-6.75-9-13.117-8.089-21.263-6.089s-10.649-0.214-21.612-9.286    c-7.25-6-13.875-8.125-28.875-7.625c-12.651,0.422-22.601-2.382-31.849-5.894c-8.893,19.938-15.34,41.198-18.894,63.438    c36.23,3.803,47.12,2.150,61.243,6.706c15.5,5,166.167,35.5,168.834,34c2.667-1.5,4.436-25.304,4.436-25.304    C222.639,227.962,222.433,220.183,215,214.034z"/>
+            
+            <g style="opacity:0.4;">
+                <path style="fill:#FFFFF4;" d="M358.667,306c0,56.513,39.963,103.67,93.165,114.815C489.354,376.277,512,318.795,512,256    c0-22.041-2.789-43.43-8.027-63.837c-8.98-2.201-18.314-3.496-27.973-3.496C411.199,188.667,358.667,241.198,358.667,306z"/>
+            </g>
+            
+            <!-- Trees -->
+            <g class="tree">
+                <g>
+                    <path style="fill:#43AB5F;" d="M454.336,212.935c0,17.581-14.252,31.833-31.833,31.833c-17.581,0-31.833-14.252-31.833-31.833      s14.252-71.625,31.833-71.625C440.084,141.311,454.336,195.354,454.336,212.935z"/>
+                </g>
+                <g>
+                    <path style="fill:#71BE63;" d="M422.503,141.31c-4.413,0-8.616,3.411-12.437,8.791h0.001c16.091,0,29.135,49.464,29.135,65.555      c0,13.997-9.878,25.667-23.038,28.473c2.049,0.414,4.167,0.639,6.338,0.639c17.581,0,31.833-14.252,31.833-31.833      C454.336,195.354,440.083,141.31,422.503,141.31z"/>
+                </g>
+            </g>
+            
+            <!-- Clouds -->
+            <g style="opacity:0.6;" class="cloud">
+                <path style="fill:#FFFFFF;" d="M166.646,141.623c0-10.575,8.573-19.149,19.149-19.149c1.596,0,3.122,0.252,4.604,0.62    c4.997-5.396,12.081-8.827,20.015-8.827c15.108,0,27.355,12.247,27.355,27.355H166.646z"/>
+            </g>
+            <g style="opacity:0.6;" class="cloud">
+                <path style="fill:#FFFFFF;" d="M164.295,65c0-9.442,7.654-17.096,17.096-17.096c1.425,0,2.788,0.225,4.111,0.554    c4.461-4.818,10.786-7.881,17.870-7.881c13.488,0,24.423,10.935,24.423,24.423H164.295z"/>
+            </g>
+            <g style="opacity:0.6;" class="cloud">
+                <path style="fill:#FFFFFF;" d="M400,84.615c0-7.583-6.148-13.731-13.731-13.731c-1.145,0-2.239,0.181-3.302,0.445    c-3.583-3.869-8.663-6.33-14.352-6.33C357.782,65,349,73.782,349,84.615H400z"/>
+            </g>
+            
+            <!-- Ground -->
+            <path style="fill:#00A07D;" d="M263.878,248c-6.73,0-7.852-6.655-8.512-8c-7.366-15-16.283-8-30.913-8    c-11.438,0-13.776-16.667-20.160-16c-6.384,0.667-16.669,11.333-25.536,8c-12.724-4.784-13.123-12-25.537-16    c-10.954-3.530-20.216-1-25.537-8c-10.359-13.630-17.822,1.25-34.049-8c-16.503-9.408-21.635,8-34.048,8    c-13.041,0-8.513-16-25.537-16c-9.644,0-15.328,11.760-27.526,15.085C2.303,217.397,0,236.428,0,256    c0,10.092,0.658,20.027,1.810,29.813c3.915,3.633,8.148,6.828,12.393,8.651C29.422,301,349,306.615,349,306.615V280    c-23.409,0-23.409-16-42.561-16C280.636,264,283.030,248,263.878,248z"/>
+            
+            <!-- Grass -->
+            <path style="fill:#94D75B;" d="M107,433.548l237-126.934l-6-12.948c-57.385,0-156.966-58.334-338-37.667    c0,63.767,23.368,122.040,61.938,166.856C86.164,428.642,107,433.548,107,433.548z"/>
+            <path style="fill:#B0EB81;" d="M338,293.667c-52.623,0-140.781-49.009-294.643-41.213    c136.795,0.118,220.685,61.353,263.643,61.353l12-4.476l19.357-14.892L338,293.667z"/>
+            
+            <!-- More Clouds -->
+            <g class="cloud">
+                <path style="fill:#FFFFFF;" d="M180.261,119.675c-2.303,0-4.479,0.453-6.565,1.111c-6.607-9.498-17.568-15.743-30.014-15.743    s-23.407,6.245-30.014,15.743c-2.086-0.658-4.262-1.111-6.565-1.111c-12.121,0-21.948,9.826-21.948,21.948h117.054    C202.208,129.502,192.382,119.675,180.261,119.675z"/>
+            </g>
+            <g class="cloud">
+                <path style="fill:#FFFFFF;" d="M352,99.333c-2.518,0-4.898,0.496-7.179,1.215c-7.225-10.386-19.210-17.215-32.821-17.215    s-25.596,6.829-32.821,17.215c-2.281-0.719-4.661-1.215-7.179-1.215c-13.255,0-24,10.745-24,24h128    C376,110.078,365.255,99.333,352,99.333z"/>
+            </g>
+            <g class="cloud">
+                <path style="fill:#FFFFFF;" d="M184.705,83.333c0-14.175,11.491-25.667,25.667-25.667c2.139,0,4.185,0.338,6.172,0.832    c6.697-7.233,16.193-11.832,26.828-11.832c20.250,0,36.667,16.416,36.667,36.667H184.705z"/>
+            </g>
+            
+            <!-- Background Hill -->
+            <path style="fill:#71BE63;" d="M22.667,361.284C62.823,450.136,152.158,512,256,512c141.385,0,256-114.615,256-256    c0-2.672-0.120-5.314-0.201-7.966C353.492,248.760,281.706,360,22.667,360V361.284z"/>
+            
+            <!-- Dots -->
+            <g class="dot-blk">
+                <circle style="fill:#B0EB81;" cx="195.541" cy="448.667" r="6.667"/>
+                <circle style="fill:#94D75B;" cx="226.667" cy="370.266" r="6.667"/>
+                <circle style="fill:#94D75B;" cx="407.066" cy="282.71" r="6.667"/>
+                <circle style="fill:#71BE63;" cx="295.765" cy="459.333" r="6.667"/>
+                <circle style="fill:#B0EB81;" cx="331.691" cy="418" r="6.667"/>
+                <circle style="fill:#71BE63;" cx="256" cy="427.482" r="6.667"/>
+                <circle style="fill:#71BE63;" cx="144" cy="455.333" r="6.667"/>
+                <circle style="fill:#B0EB81;" cx="150.667" cy="399.047" r="6.667"/>
+                <circle style="fill:#B0EB81;" cx="262.667" cy="345.333" r="6.667"/>
+                <circle style="fill:#94D75B;" cx="95.98" cy="395.713" r="6.667"/>
+                <circle style="fill:#B0EB81;" cx="378.457" cy="389.047" r="6.667"/>
+                <circle style="fill:#B0EB81;" cx="443.002" cy="370.266" r="6.667"/>
+                <circle style="fill:#71BE63;" cx="319.543" cy="382.38" r="6.667"/>
+                <circle style="fill:#71BE63;" cx="378.457" cy="433.548" r="6.667"/>
+                <circle style="fill:#71BE63;" cx="398.667" cy="352" r="6.667"/>
+                <circle style="fill:#71BE63;" cx="443.002" cy="313.281" r="6.667"/>
+            </g>
+        </svg>
+        
+        <!-- Additional floating elements -->
+        <div class="floating-elements">
+            <!-- These will be populated by JS -->
+        </div>
+    </div>
+    
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-paw"></i>
+                <span>Happy Tails</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Success Stories</a></li>
+                <li><a href="#">Adoption Process</a></li>
+                <li><a href="#">Available Pets</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Every Pet Deserves a Loving Home</h1>
+            <p>Read heartwarming stories of pets who found their forever families and changed lives forever.</p>
+            <a href="#" class="btn">Share Your Story</a>
+        </div>
+    </section>
+    
+    <section class="container">
+        <h2 class="section-title">Success Stories</h2>
+        
+        <div class="stories-grid">
+            <div class="story-card">
+                <div class="story-img">
+                    <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Max the Dog">
+                </div>
+                <div class="story-content">
+                    <h3>Max</h3>
+                    <div class="story-meta">Adopted by the Johnson family • June 2022</div>
+                    <p>Max was found as a stray with matted fur and fear in his eyes. Today, he's the most loving companion who enjoys long walks and cuddles on the couch.</p>
+                    <a href="#" class="btn">Read More</a>
+                </div>
+            </div>
+            
+            <div class="story-card">
+                <div class="story-img">
+                    <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Luna the Cat">
+                </div>
+                <div class="story-content">
+                    <h3>Luna</h3>
+                    <div class="story-meta">Adopted by Sarah • March 2023</div>
+                    <p>Luna was a shy rescue cat who hid for weeks after adoption. With patience and love, she's now the queen of the household and follows Sarah everywhere.</p>
+                    <a href="#" class="btn">Read More</a>
+                </div>
+            </div>
+            
+            <div class="story-card">
+                <div class="story-img">
+                    <img src="https://images.unsplash.com/photo-1593134257782-e89567b7718a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Buddy the Rabbit">
+                </div>
+                <div class="story-content">
+                    <h3>Buddy</h3>
+                    <div class="story-meta">Adopted by the Miller family • January 2023</div>
+                    <p>Buddy was surrendered to the shelter when his previous owners moved. Now he has a large enclosure and brings joy to the children every day.</p>
+                    <a href="#" class="btn">Read More</a>
+                </div>
+            </div>
+            
+            <div class="story-card">
+                <div class="story-img">
+                    <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Bella the Dog">
+                </div>
+                <div class="story-content">
+                    <h3>Bella</h3>
+                    <div class="story-meta">Adopted by Mark • August 2022</div>
+                    <p>Bella was a senior dog overlooked by many adopters. Mark saw her wisdom and grace and gave her the best golden years filled with love and comfort.</p>
+                    <a href="#" class="btn">Read More</a>
+                </div>
+            </div>
+            
+            <div class="story-card">
+                <div class="story-img">
+                    <img src="https://images.unsplash.com/photo-1574235664854-92e1d9c8fdfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Simba the Cat">
+                </div>
+                <div class="story-content">
+                    <h3>Simba</h3>
+                    <div class="story-meta">Adopted by the Garcia family • November 2022</div>
+                    <p>Simba was rescued from a hoarding situation with 50 other cats. He's now thriving in his new home and has helped the children learn responsibility.</p>
+                    <a href="#" class="btn">Read More</a>
+                </div>
+            </div>
+            
+            <div class="story-card">
+                <div class="story-img">
+                    <img src="https://images.unsplash.com/photo-1583512603805-3cc6b41f3edb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Rocky the Dog">
+                </div>
+                <div class="story-content">
+                    <h3>Rocky</h3>
+                    <div class="story-meta">Adopted by Emily • February 2023</div>
+                    <p>Rocky had mobility issues and needed special care. Emily, a physical therapist, provided him with the perfect home where he gets daily therapy and love.</p>
+                    <a href="#" class="btn">Read More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to Make Your Own Success Story?</h2>
+            <p>Thousands of pets are waiting for their forever homes. Adoption saves lives and brings joy to families.</p>
+            <a href="#" class="btn">Adopt a Pet Today</a>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="logo">
+                <i class="fas fa-paw"></i>
+                <span>Happy Tails</span>
+            </div>
+            <p>Celebrating the joy of pet adoption one story at a time.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p>&copy; 2023 Happy Tails. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Wait for DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cloud animation
+            gsap.utils.toArray('.background-svg .cloud').forEach(cloud => {
+                gsap.set(cloud, {x: -100});
+                gsap.to(cloud, {
+                    x: 600,
+                    duration: 30 + (Math.random() * 20),
+                    repeat: -1,
+                    ease: "none"
+                });
+            });
+            
+            // Tree animation
+            gsap.utils.toArray('.background-svg .tree').forEach(tree => {
+                gsap.to(tree, {
+                    rotation: 2,
+                    duration: 2 + (Math.random() * 2),
+                    transformOrigin: "center bottom",
+                    yoyo: true,
+                    repeat: -1,
+                    ease: "sine.inOut"
+                });
+            });
+            
+            // Dot animation
+            gsap.utils.toArray('.background-svg .dot-blk circle').forEach(dot => {
+                gsap.to(dot, {
+                    opacity: 0,
+                    duration: 1 + (Math.random() * 2),
+                    yoyo: true,
+                    repeat: -1,
+                    ease: "sine.inOut"
+                });
+            });
+            
+            // Add floating elements
+            const floatingContainer = document.querySelector('.floating-elements');
+            const elementTypes = ['paw-print', 'heart', 'circle'];
+            
+            for (let i = 0; i < 20; i++) {
+                const type = elementTypes[Math.floor(Math.random() * elementTypes.length)];
+                const element = document.createElement('div');
+                element.classList.add('floating-element', type);
+                
+                // Set random position
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                
+                gsap.set(element, {
+                    x: `${posX}%`,
+                    y: `${posY}%`,
+                });
+                
+                if (type === 'circle') {
+                    const size = 5 + Math.random() * 15;
+                    gsap.set(element, {
+                        width: `${size}px`,
+                        height: `${size}px`
+                    });
+                } else {
+                    gsap.set(element, {
+                        fontSize: `${10 + Math.random() * 20}px`
+                    });
+                }
+                
+                // Add animation
+                gsap.to(element, {
+                    y: `+=${20 + Math.random() * 30}`,
+                    x: `+=${Math.random() * 20 - 10}`,
+                    rotation: Math.random() * 360,
+                    duration: 5 + Math.random() * 10,
+                    yoyo: true,
+                    repeat: -1,
+                    ease: "sine.inOut"
+                });
+                
+                if (type === 'paw-print') {
+                    element.innerHTML = '<i class="fas fa-paw"></i>';
+                } else if (type === 'heart') {
+                    element.innerHTML = '<i class="fas fa-heart"></i>';
+                }
+                
+                floatingContainer.appendChild(element);
+            }
+            
+            // Hero content animation
+            gsap.from('.hero-content', {
+                duration: 1,
+                y: 50,
+                opacity: 0,
+                ease: "power3.out"
+            });
+            
+            // Story cards animation
+            gsap.utils.toArray('.story-card').forEach((card, i) => {
+                gsap.from(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: "top 85%",
+                        toggleActions: "play none none none"
+                    },
+                    duration: 0.8,
+                    y: 30,
+                    opacity: 0,
+                    delay: i * 0.1,
+                    ease: "power2.out"
+                });
+            });
+        });
+    </script>
+</body>
+</html>

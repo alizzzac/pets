@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hope Animal Shelter - Find Your Perfect Companion</title>
+    <meta name="description" content="Hope Animal Shelter helps dogs and cats find loving homes. Browse available pets, upcoming events, and read success stories from happy families.">
+    <link rel="canonical" href="https://hopeanimalshelter.com">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: 27 94% 57%;
+            --shelter-blue: 214 84% 56%;
+            --shelter-green: 147 64% 57%;
+            --shelter-orange: 25 95% 63%;
+            --shelter-warm: 45 93% 73%;
+            --background: 0 0% 100%;
+            --foreground: 222.2 84% 4.9%;
+            --muted: 210 40% 96%;
+            --muted-foreground: 215.4 16.3% 46.9%;
+            --card: 0 0% 100%;
+            --card-foreground: 222.2 84% 4.9%;
+            --border: 214.3 31.8% 91.4%;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-card: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-hover: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: hsl(var(--foreground));
+            background: hsl(var(--background));
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid hsl(var(--border));
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: hsl(var(--shelter-blue));
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: hsl(var(--foreground));
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: hsl(var(--shelter-blue));
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%2393c5fd" width="1200" height="800"/><circle fill="%2360a5fa" cx="300" cy="200" r="100"/><circle fill="%233b82f6" cx="900" cy="600" r="150"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, hsl(var(--shelter-blue)), hsl(var(--shelter-green)));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: hsl(var(--shelter-blue));
+            border: 2px solid hsl(var(--shelter-blue));
+        }
+
+        .btn-secondary:hover {
+            background: hsl(var(--shelter-blue));
+            color: white;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: hsl(var(--muted-foreground));
+        }
+
+        .btn-ghost.active {
+            background: hsl(var(--shelter-blue));
+            color: white;
+        }
+
+        /* Sections */
+        .section {
+            padding: 4rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: hsl(var(--foreground));
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: hsl(var(--muted-foreground));
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Cards */
+        .card {
+            background: hsl(var(--card));
+            border-radius: 0.75rem;
+            border: 1px solid hsl(var(--border));
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            padding: 1.5rem;
+        }
+
+        .card-content {
+            padding: 0 1.5rem 1.5rem;
+        }
+
+        .card-footer {
+            padding: 0 1.5rem 1.5rem;
+        }
+
+        /* Grid layouts */
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+        @media (min-width: 768px) {
+            .md\\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .md\\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+
+        @media (min-width: 1024px) {
+            .lg\\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .lg\\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
+
+        /* Pet Cards */
+        .pet-image {
+            aspect-ratio: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .pet-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .card:hover .pet-image img {
+            transform: scale(1.05);
+        }
+
+        .favorite-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            width: 2rem;
+            height: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .favorite-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        .heart-icon {
+            width: 1rem;
+            height: 1rem;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+        }
+
+        .heart-icon.favorited {
+            fill: #ef4444;
+            stroke: #ef4444;
+        }
+
+        /* Filter */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .filter-pills {
+            background: white;
+            padding: 0.5rem;
+            border-radius: 0.75rem;
+            box-shadow: var(--shadow-card);
+            border: 1px solid hsl(var(--border));
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 9999px;
+            text-transform: capitalize;
+        }
+
+        .badge-secondary {
+            background: hsl(var(--muted));
+            color: hsl(var(--muted-foreground));
+        }
+
+        .badge-adoption { background: hsl(var(--shelter-blue)); color: white; }
+        .badge-volunteer { background: hsl(var(--shelter-green)); color: white; }
+        .badge-workshop { background: hsl(var(--shelter-orange)); color: white; }
+        .badge-fundraiser { background: #a855f7; color: white; }
+
+        /* Event details */
+        .event-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .event-detail {
+            display: flex;
+            align-items: center;
+            font-size: 0.875rem;
+            color: hsl(var(--muted-foreground));
+        }
+
+        .event-icon {
+            width: 1rem;
+            height: 1rem;
+            margin-right: 0.5rem;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        /* Success Stories */
+        .story-quote {
+            position: relative;
+            padding-left: 1.5rem;
+            font-style: italic;
+        }
+
+        .quote-icon {
+            position: absolute;
+            top: -0.5rem;
+            left: -0.5rem;
+            width: 2rem;
+            height: 2rem;
+            opacity: 0.2;
+            color: hsl(var(--shelter-blue));
+        }
+
+        .rating {
+            display: flex;
+            color: #fbbf24;
+        }
+
+        .star {
+            width: 1rem;
+            height: 1rem;
+            fill: currentColor;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 2rem;
+            background: hsl(var(--muted));
+            border-radius: 1rem;
+        }
+
+        .contact-icon {
+            width: 3rem;
+            height: 3rem;
+            margin: 0 auto 1rem;
+            color: hsl(var(--shelter-blue));
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Background gradients */
+        .bg-gradient-pets {
+            background: linear-gradient(to bottom, hsl(var(--background)), hsl(var(--muted) / 0.3));
+        }
+
+        .bg-gradient-stories {
+            background: linear-gradient(to bottom, hsl(var(--shelter-warm) / 0.2), hsl(var(--background)));
+        }
+
+        .bg-gradient-events {
+            background: linear-gradient(to bottom, hsl(var(--background)), hsl(var(--muted) / 0.3));
+        }
+
+        /* Utility classes */
+        .hidden { display: none; }
+        .flex { display: flex; }
+        .justify-between { justify-content: space-between; }
+        .items-center { align-items: center; }
+        .text-center { text-align: center; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mt-4 { margin-top: 1rem; }
+        .w-full { width: 100%; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">Hope Animal Shelter</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#pets">Pets</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#stories">Stories</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Find Your Perfect Companion</h1>
+            <p>Every animal deserves a loving home. Browse our available pets and discover the joy of adoption today.</p>
+            <a href="#pets" class="btn btn-primary">Browse Pets</a>
+            <a href="#contact" class="btn btn-secondary" style="margin-left: 1rem;">Contact Us</a>
+        </div>
+    </section>
+
+    <!-- Pet Listing Section -->
+    <section id="pets" class="section bg-gradient-pets">
+        <div class="container">
+            <div class="section-header">
+                <h2>Meet Our Animals</h2>
+                <p>Browse through our available pets and find your perfect companion</p>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="filter-container">
+                <div class="filter-pills">
+                    <svg class="event-icon" viewBox="0 0 24 24">
+                        <polygon points="22,3 2,3 10,12.46 10,19 14,21 14,12.46 22,3"/>
+                    </svg>
+                    <button class="btn btn-ghost active" onclick="filterPets('all')">All Pets</button>
+                    <button class="btn btn-ghost" onclick="filterPets('dog')">Dogs</button>
+                    <button class="btn btn-ghost" onclick="filterPets('cat')">Cats</button>
+                </div>
+            </div>
+
+            <!-- Pet Grid -->
+            <div id="pet-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4"></div>
+        </div>
+    </section>
+
+    <!-- Success Stories Section -->
+    <section id="stories" class="section bg-gradient-stories">
+        <div class="container">
+            <div class="section-header">
+                <h2>Success Stories</h2>
+                <p>Read heartwarming stories from families who found their perfect companions</p>
+            </div>
+
+            <div id="stories-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3"></div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="section bg-gradient-events">
+        <div class="container">
+            <div class="section-header">
+                <h2>Upcoming Events</h2>
+                <p>Join us for adoption drives, workshops, and community events</p>
+            </div>
+
+            <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2"></div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Contact Us</h2>
+                <p>Get in touch to learn more about adoption, volunteering, or supporting our mission</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <svg class="contact-icon" viewBox="0 0 24 24">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    <h3>Visit Us</h3>
+                    <p>123 Hope Street<br>Animal City, AC 12345</p>
+                </div>
+                
+                <div class="contact-item">
+                    <svg class="contact-icon" viewBox="0 0 24 24">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                    <h3>Call Us</h3>
+                    <p>(555) 123-PETS<br>Mon-Fri 9AM-6PM</p>
+                </div>
+                
+                <div class="contact-item">
+                    <svg class="contact-icon" viewBox="0 0 24 24">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                        <polyline points="22,6 12,13 2,6"/>
+                    </svg>
+                    <h3>Email Us</h3>
+                    <p>info@hopeanimalshelter.com<br>adoptions@hopeanimalshelter.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Pet data
+        const pets = [
+            { id: "1", name: "Buddy", age: "2 years", breed: "Golden Retriever", type: "dog", description: "Friendly and energetic, loves playing fetch and long walks.", image: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect fill='%23fbbf24' width='400' height='400'/><circle fill='%23f59e0b' cx='200' cy='180' r='80'/><circle fill='%23000' cx='170' cy='160' r='10'/><circle fill='%23000' cx='230' cy='160' r='10'/><path fill='%23000' d='M200,200 Q190,220 200,230 Q210,220 200,200'/></svg>" },
+            { id: "2", name: "Whiskers", age: "3 years", breed: "Tabby", type: "cat", description: "Calm and affectionate, perfect lap cat who loves cuddles.", image: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect fill='%23ef4444' width='400' height='400'/><circle fill='%23dc2626' cx='200' cy='180' r='80'/><circle fill='%23000' cx='170' cy='160' r='8'/><circle fill='%23000' cx='230' cy='160' r='8'/><path fill='%23000' d='M200,190 L190,210 L200,220 L210,210 Z'/></svg>" },
+            { id: "3", name: "Max", age: "4 years", breed: "Border Collie", type: "dog", description: "Intelligent and loyal, great with kids and other pets.", image: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect fill='%2322c55e' width='400' height='400'/><circle fill='%2316a34a' cx='200' cy='180' r='80'/><circle fill='%23000' cx='170' cy='160' r='10'/><circle fill='%23000' cx='230' cy='160' r='10'/><path fill='%23000' d='M200,200 Q190,220 200,230 Q210,220 200,200'/></svg>" },
+            { id: "4", name: "Luna", age: "1 year", breed: "Orange Tabby", type: "cat", description: "Playful kitten with lots of energy and curiosity.", image: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect fill='%233b82f6' width='400' height='400'/><circle fill='%232563eb' cx='200' cy='180' r='80'/><circle fill='%23000' cx='170' cy='160' r='8'/><circle fill='%23000' cx='230' cy='160' r='8'/><path fill='%23000' d='M200,190 L190,210 L200,220 L210,210 Z'/></svg>" },
+            { id: "5", name: "Bella", age: "3 years", breed: "Labrador Mix", type: "dog", description: "Sweet and gentle, perfect family dog who loves children.", image: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect fill='%23a855f7' width='400' height='400'/><circle fill='%239333ea' cx='200' cy='180' r='80'/><circle fill='%23000' cx='170' cy='160' r='10'/><circle fill='%23000' cx='230' cy='160' r='10'/><path fill='%23000' d='M200,200 Q190,220 200,230 Q210,220 200,200'/></svg>" },
+            { id: "6", name: "Shadow", age: "5 years", breed: "Black Cat", type: "cat", description: "Mysterious and independent, but very loving once he trusts you.", image: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect fill='%2334d399' width='400' height='400'/><circle fill='%2310b981' cx='200' cy='180' r='80'/><circle fill='%23000' cx='170' cy='160' r='8'/><circle fill='%23000' cx='230' cy='160' r='8'/><path fill='%23000' d='M200,190 L190,210 L200,220 L210,210 Z'/></svg>" },
+            { id: "7", name: "Rocky", age: "6 years", breed: "German Shepherd", type: "dog", description: "Protective and loyal, excellent guard dog with a gentle heart.", image: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect fill='%23f97316' width='400' height='400'/><circle fill='%23ea580c' cx='200' cy='180' r='80'/><circle fill='%23000' cx='170' cy='160' r='10'/><circle fill='%23000' cx='230' cy='160' r='10'/><path fill='%23000' d='M200,200 Q190,220 200,230 Q210,220 200,200'/></svg>" },
+            { id: "8", name: "Mittens", age: "2 years", breed: "Persian", type: "cat", description: "Fluffy and regal, loves being pampered and quiet environments.", image: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect fill='%23ec4899' width='400' height='400'/><circle fill='%23db2777' cx='200' cy='180' r='80'/><circle fill='%23000' cx='170' cy='160' r='8'/><circle fill='%23000' cx='230' cy='160' r='8'/><path fill='%23000' d='M200,190 L190,210 L200,220 L210,210 Z'/></svg>" },
+            { id: "9", name: "Charlie", age: "1 year", breed: "Beagle", type: "dog", description: "Curious and playful puppy, loves exploring and making friends.", image: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect fill='%236366f1' width='400' height='400'/><circle fill='%234f46e5' cx='200' cy='180' r='80'/><circle fill='%23000' cx='170' cy='160' r='10'/><circle fill='%23000' cx='230' cy='160' r='10'/><path fill='%23000' d='M200,200 Q190,220 200,230 Q210,220 200,200'/></svg>" },
+            { id: "10", name: "Princess", age: "4 years", breed: "Siamese", type: "cat", description: "Vocal and intelligent, forms strong bonds with her favorite humans.", image: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect fill='%2314b8a6' width='400' height='400'/><circle fill='%230d9488' cx='200' cy='180' r='80'/><circle fill='%23000' cx='170' cy='160' r='8'/><circle fill='%23000' cx='230' cy='160' r='8'/><path fill='%23000' d='M200,190 L190,210 L200,220 L210,210 Z'/></svg>" },
+            { id: "11", name: "Duke", age: "7 years", breed: "Bulldog", type: "dog", description: "Calm and relaxed, perfect couch companion who loves short walks.", image: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect fill='%23f59e0b' width='400' height='400'/><circle fill='%23d97706' cx='200' cy='180' r='80'/><circle fill='%23000' cx='170' cy='160' r='10'/><circle fill='%23000' cx='230' cy='160' r='10'/><path fill='%23000' d='M200,200 Q190,220 200,230 Q210,220 200,200'/></svg>" },
+            { id: "12", name: "Ginger", age: "3 years", breed: "Maine Coon", type: "cat", description: "Large and fluffy, very social and gets along with everyone.", image: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect fill='%23ef4444' width='400' height='400'/><circle fill='%23dc2626' cx='200' cy='180' r='80'/><circle fill='%23000' cx='170' cy='160' r='8'/><circle fill='%23000' cx='230' cy='160' r='8'/><path fill='%23000' d='M200,190 L190,210 L200,220 L210,210 Z'/></svg>" }
+        ];
+
+        // Success stories data
+        const successStories = [
+            { id: "1", petName: "Charlie", ownerName: "Sarah Johnson", story: "Charlie has brought so much joy to our family. He's the perfect companion for our kids and has been incredibly well-behaved since day one.", rating: 5, adoptionDate: "6 months ago" },
+            { id: "2", petName: "Mittens", ownerName: "David & Emma Lee", story: "We couldn't imagine our home without Mittens. She's such a loving cat and has helped our older cat come out of his shell.", rating: 5, adoptionDate: "8 months ago" },
+            { id: "3", petName: "Rocky", ownerName: "Mike Thompson", story: "Rocky is the best running partner I could ask for. The shelter did an amazing job caring for him before we met.", rating: 5, adoptionDate: "1 year ago" },
+            { id: "4", petName: "Bella", ownerName: "Jennifer Martinez", story: "Bella is the sweetest dog ever. She's so gentle with my elderly mother and has become her constant companion.", rating: 5, adoptionDate: "4 months ago" },
+            { id: "5", petName: "Whiskers", ownerName: "Tom & Lisa Chen", story: "Whiskers fit right into our family. Our kids adore him and he's taught them so much about responsibility and caring.", rating: 5, adoptionDate: "10 months ago" },
+            { id: "6", petName: "Max", ownerName: "Robert Williams", story: "Max has been an incredible addition to our farm. He's protective of our livestock and so intelligent.", rating: 5, adoptionDate: "2 years ago" },
+            { id: "7", petName: "Luna", ownerName: "Amy & Jake Davis", story: "Luna brought light back into our home after losing our previous cat. She's playful yet respectful of our grief process.", rating: 5, adoptionDate: "3 months ago" },
+            { id: "8", petName: "Shadow", ownerName: "Patricia Brown", story: "Shadow was shy at first, but now he's the most affectionate cat. He seems to know when I need comfort.", rating: 5, adoptionDate: "1.5 years ago" },
+            { id: "9", petName: "Duke", ownerName: "Kevin & Maria Garcia", story: "Duke is perfect for our apartment lifestyle. He's calm, well-trained, and loves our daily neighborhood walks.", rating: 5, adoptionDate: "7 months ago" }
+        ];
+
+        // Events data
+        const events = [
+            { id: "1", title: "Monthly Adoption Drive", date: "2024-01-15", time: "10:00 AM - 4:00 PM", location: "Main Shelter Campus", description: "Join us for our monthly adoption event where you can meet all our available pets in a relaxed environment.", type: "adoption", capacity: "50 families" },
+            { id: "2", title: "Volunteer Training Session", date: "2024-01-20", time: "2:00 PM - 5:00 PM", location: "Community Center", description: "Learn how to help at our shelter! Training covers pet care, adoption processes, and volunteer opportunities.", type: "volunteer", capacity: "20 volunteers" },
+            { id: "3", title: "Pet Care Workshop", date: "2024-01-25", time: "6:00 PM - 8:00 PM", location: "Online Event", description: "Free workshop covering basic pet care, training tips, and preparing your home for a new pet.", type: "workshop", capacity: "100 attendees" },
+            { id: "4", title: "Fundraising Gala", date: "2024-02-01", time: "7:00 PM - 11:00 PM", location: "Grand Hotel Ballroom", description: "Annual fundraising gala to support our shelter operations and expansion plans.", type: "fundraiser", capacity: "200 guests" },
+            { id: "5", title: "Weekend Adoption Fair", date: "2024-02-08", time: "9:00 AM - 3:00 PM", location: "City Park Pavilion", description: "Special weekend adoption event in partnership with local businesses. Food trucks and activities for the whole family.", type: "adoption", capacity: "75 families" },
+            { id: "6", title: "Dog Training Basics", date: "2024-02-12", time: "6:30 PM - 8:30 PM", location: "Shelter Training Room", description: "Learn essential dog training techniques from professional trainers. Perfect for new pet owners.", type: "workshop", capacity: "25 participants" },
+            { id: "7", title: "Spay & Neuter Clinic", date: "2024-02-15", time: "8:00 AM - 4:00 PM", location: "Mobile Vet Unit", description: "Low-cost spay and neuter services for community pets. Appointments required.", type: "workshop", capacity: "40 pets" },
+            { id: "8", title: "Youth Volunteer Program", date: "2024-02-18", time: "10:00 AM - 2:00 PM", location: "Main Shelter Campus", description: "Special program for teens to learn about animal care and volunteer opportunities.", type: "volunteer", capacity: "15 teens" },
+            { id: "9", title: "Senior Pet Adoption Day", date: "2024-02-22", time: "11:00 AM - 5:00 PM", location: "Main Shelter Campus", description: "Special focus on finding homes for our senior pets (7+ years). Reduced adoption fees.", type: "adoption", capacity: "30 families" },
+            { id: "10", title: "Pet Photography Workshop", date: "2024-02-25", time: "1:00 PM - 4:00 PM", location: "Shelter Photography Studio", description: "Learn to take amazing photos of your pets with professional photographer tips and techniques.", type: "workshop", capacity: "20 participants" },
+            { id: "11", title: "Corporate Volunteer Day", date: "2024-03-01", time: "9:00 AM - 1:00 PM", location: "Main Shelter Campus", description: "Companies can bring teams to help with shelter maintenance, pet socialization, and administrative tasks.", type: "volunteer", capacity: "50 volunteers" },
+            { id: "12", title: "Spring Charity Walk", date: "2024-03-05", time: "8:00 AM - 12:00 PM", location: "Riverside Trail", description: "Annual charity walk to raise funds for shelter improvements. Bring your pets for a fun morning walk!", type: "fundraiser", capacity: "300 participants" }
+        ];
+
+        // State
+        let currentFilter = 'all';
+        let favorites = new Set();
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderPets();
+            renderSuccessStories();
+            renderEvents();
+        });
+
+        // Pet filtering
+        function filterPets(type) {
+            currentFilter = type;
+            
+            // Update button states
+            document.querySelectorAll('.filter-pills button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            renderPets();
+        }
+
+        // Render pets
+        function renderPets() {
+            const filteredPets = currentFilter === 'all' ? pets : pets.filter(pet => pet.type === currentFilter);
+            const grid = document.getElementById('pet-grid');
+            
+            grid.innerHTML = filteredPets.map(pet => `
+                <div class="card">
+                    <div class="pet-image">
+                        <img src="${pet.image}" alt="${pet.name}">
+                        <button class="favorite-btn" onclick="toggleFavorite('${pet.id}')">
+                            <svg class="heart-icon ${favorites.has(pet.id) ? 'favorited' : ''}" viewBox="0 0 24 24">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="card-content">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 style="font-size: 1.25rem; font-weight: 600;">${pet.name}</h3>
+                            <span class="badge badge-secondary">${pet.type}</span>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <p style="font-size: 0.875rem; color: hsl(var(--muted-foreground)); margin-bottom: 0.25rem;">
+                                <strong>Age:</strong> ${pet.age}
+                            </p>
+                            <p style="font-size: 0.875rem; color: hsl(var(--muted-foreground));">
+                                <strong>Breed:</strong> ${pet.breed}
+                            </p>
+                        </div>
+                        <p style="font-size: 0.875rem;">${pet.description}</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-primary w-full">Learn More</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Toggle favorite
+        function toggleFavorite(petId) {
+            if (favorites.has(petId)) {
+                favorites.delete(petId);
+            } else {
+                favorites.add(petId);
+            }
+            renderPets();
+        }
+
+        // Render success stories
+        function renderSuccessStories() {
+            const grid = document.getElementById('stories-grid');
+            
+            grid.innerHTML = successStories.map(story => `
+                <div class="card">
+                    <div class="card-header">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 style="font-size: 1.25rem; font-weight: 600;">${story.petName}</h3>
+                            <div class="rating">
+                                ${Array(story.rating).fill().map(() => `
+                                    <svg class="star" viewBox="0 0 24 24">
+                                        <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                                    </svg>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <p style="font-size: 0.875rem; color: hsl(var(--muted-foreground));">
+                            Adopted by ${story.ownerName} • ${story.adoptionDate}
+                        </p>
+                    </div>
+                    <div class="card-content">
+                        <div class="story-quote">
+                            <svg class="quote-icon" viewBox="0 0 24 24">
+                                <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/>
+                            </svg>
+                            <p>"${story.story}"</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render events
+        function renderEvents() {
+            const grid = document.getElementById('events-grid');
+            
+            grid.innerHTML = events.map(event => `
+                <div class="card">
+                    <div class="card-header">
+                        <div class="flex justify-between items-center">
+                            <h3 style="font-size: 1.25rem; font-weight: 600;">${event.title}</h3>
+                            <span class="badge badge-${event.type}">${event.type}</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p style="margin-bottom: 1rem;">${event.description}</p>
+                        
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <svg class="event-icon" viewBox="0 0 24 24">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                    <line x1="16" y1="2" x2="16" y2="6"/>
+                                    <line x1="8" y1="2" x2="8" y2="6"/>
+                                    <line x1="3" y1="10" x2="21" y2="10"/>
+                                </svg>
+                                ${new Date(event.date).toLocaleDateString('en-US', { 
+                                    weekday: 'long', 
+                                    year: 'numeric', 
+                                    month: 'long', 
+                                    day: 'numeric' 
+                                })}
+                            </div>
+                            
+                            <div class="event-detail">
+                                <svg class="event-icon" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <polyline points="12,6 12,12 16,14"/>
+                                </svg>
+                                ${event.time}
+                            </div>
+                            
+                            <div class="event-detail">
+                                <svg class="event-icon" viewBox="0 0 24 24">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                                ${event.location}
+                            </div>
+                            
+                            <div class="event-detail">
+                                <svg class="event-icon" viewBox="0 0 24 24">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="9" cy="7" r="4"/>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                </svg>
+                                ${event.capacity}
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary w-full mt-4">Register for Event</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

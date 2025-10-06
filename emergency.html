@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pets Conservation - Detailed Information</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #4CAF8E;
+            --primary-dark: #3A8C6F;
+            --primary-light: #7DC8AD;
+            --secondary: #FF9F43;
+            --accent: #FF6B6B;
+            --text-dark: #2C3E36;
+            --text-medium: #44534D;
+            --text-light: #5A8E7A;
+            --background: #F7FDF9;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            width: 100vw;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            overflow-y: auto;
+            font-family: 'Poppins', sans-serif;
+            padding: 0 0 40px 0;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        /* Enhanced Full-width Navbar */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 15px 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            border-radius: 0;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 26px;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 28px;
+            color: var(--secondary);
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .nav-item {
+            margin: 0 15px;
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-link i {
+            margin-right: 8px;
+            font-size: 18px;
+        }
+        
+        .nav-link:hover {
+            color: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        .nav-link:hover::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--secondary);
+            border-radius: 2px;
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            color: white;
+            font-size: 24px;
+        }
+        
+        /* New Text Header Section */
+        .text-header {
+            width: 100%;
+            padding: 40px 20px;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(200, 230, 201, 0.9), rgba(165, 214, 167, 0.7));
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .text-header h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+            text-shadow: 1px 1px 3px rgba(255,255,255,0.8);
+        }
+        
+        .text-header p {
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--text-medium);
+            line-height: 1.6;
+        }
+        
+        /* Enhanced Scene with Turtle - FIXED POSITIONING */
+        .scene {
+            width: 100%;
+            height: 40vh;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 30px;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #C8E6C9, #A5D6A7);
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+        
+        .ground {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 60px;
+            background-color: var(--primary-dark);
+            border-radius: 50% 50% 0 0;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* FIXED TURTLE POSITIONING */
+        .turtle {
+            width: 240px;
+            height: 240px;
+            animation: walking-turtle-03 2s ease-in-out infinite alternate;
+            position: absolute;
+            top: 65%;
+            left: 50%;
+            transform: translate3d(-50%, -50%, 0);
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2));
+        }
+        
+        .turtle__head {
+            width: 45px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary-light);
+            position: relative;
+            top: 22%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            border: 2px solid var(--primary-dark);
+        }
+        
+        .turtle__head::before, .turtle__head::after {
+            top: 12px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background-color: var(--text-dark);
+            content: '';
+            position: absolute;
+        }
+        
+        .turtle__head::before {
+            left: 7px;
+        }
+        
+        .turtle__head::after {
+            right: 7px;
+        }
+        
+        .turtle__shell {
+            width: 130px;
+            height: 145px;
+            background-color: var(--primary-dark);
+            border-radius: 50%;
+            overflow: hidden;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            border: 3px solid var(--text-dark);
+        }
+        
+        .turtle__shell::before, .turtle__shell::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+        }
+
+        .turtle__shell::before {
+            width: 120px;
+            height: 137px;
+            background-color: var(--text-medium);
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+        }
+        
+        .turtle__shell::after {
+            width: 50%;
+            height: 100%;
+            background-color: white;
+            opacity: 0.15;
+            top: 0;
+        }
+
+        .turtle__shell div {
+            width: 70px;
+            height: 47px;
+            background: var(--text-medium);
+            position: relative;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .turtle__shell div::before, .turtle__shell div::after {
+            content: '';
+            position: absolute;
+            left: 0;
+        }
+        
+        .turtle__shell div::before {
+            top: -17px;
+            border-left: 35px solid transparent;
+            border-right: 35px solid transparent;
+            border-bottom: 17px solid var(--text-medium);
+        }
+        
+        .turtle__shell div::after {
+            bottom: -17px;
+            left: 0;
+            border-left: 35px solid transparent;
+            border-right: 35px solid transparent;
+            border-top: 17px solid var(--text-medium);
+        }
+        
+        .turtle__tail {
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 20px solid var(--primary-light);
+            position: absolute;
+            bottom: 18%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 4;
+        }
+        
+        .turtle__legs {
+            width: 17px;
+            height: 170px;
+            border-radius: 20%;
+            background-color: var(--primary-light);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            z-index: 2;
+            border: 2px solid var(--primary-dark);
+        }
+        
+        .turtle__legs.-left {
+            transform: translate(-50%, -50%) rotate(-45deg);
+            animation: walking-turtle-01 2s ease-in-out infinite alternate;
+        }
+        
+        .turtle__legs.-right {
+            transform: translate(-50%, -50%) rotate(45deg);
+            animation: walking-turtle-02 2s ease-in-out infinite alternate;
+        }
+        
+        .foot {
+            position: absolute;
+            width: 22px;
+            height: 12px;
+            background-color: var(--primary-light);
+            border-radius: 10px;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 2px solid var(--primary-dark);
+        }
+
+        @keyframes walking-turtle-01 {
+            0% 	 {transform: translate(-50%, -50%) rotate(-40deg)}
+            25%  {transform: translate(-50%, -50%) rotate(-45deg)}
+            50%  {transform: translate(-50%, -50%) rotate(-30deg)}
+            75%  {transform: translate(-50%, -50%) rotate(-45deg)}
+            100% {transform: translate(-50%, -50%) rotate(-40deg)}
+        }
+
+        @keyframes walking-turtle-02 {
+            0% 	 {transform: translate(-50%, -50%) rotate(40deg)}
+           25%  {transform: translate(-50%, -50%) rotate(45deg)}
+            50%  {transform: translate(-50%, -50%) rotate(35deg)}
+            75%  {transform: translate(-50%, -50%) rotate(45deg)}
+            100% {transform: translate(-50%, -50%) rotate(30deg)}
+        }
+
+        @keyframes walking-turtle-03 {
+            0% 	 {transform: translate(-50%, -50%) rotate(0deg)}
+            25%  {transform: translate(-50%, -50%) rotate(3deg)}
+            50%  {transform: translate(-50%, -50%) rotate(-1deg)}
+            75%  {transform: translate(-50%, -50%) rotate(2deg)}
+            100% {transform: translate(-50%, -50%) rotate(-1deg)}
+        }
+        
+        /* Enhanced Bubbles */
+        .bubbles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: rise 15s infinite ease-in;
+        }
+        
+        /* Enhanced bubble styles with more bubbles and varied animations */
+        .bubble:nth-child(1) {
+            width: 20px;
+            height: 20px;
+            left: 10%;
+            animation-duration: 12s;
+            animation-delay: 0s;
+        }
+        
+        .bubble:nth-child(2) {
+            width: 30px;
+            height: 30px;
+            left: 30%;
+            animation-duration: 18s;
+            animation-delay: 1s;
+        }
+        
+        .bubble:nth-child(3) {
+            width: 25px;
+            height: 25px;
+            left: 50%;
+            animation-duration: 15s;
+            animation-delay: 2s;
+        }
+        
+        .bubble:nth-child(4) {
+            width: 35px;
+            height: 35px;
+            left: 70%;
+            animation-duration: 16s;
+            animation-delay: 0.5s;
+        }
+        
+        .bubble:nth-child(5) {
+            width: 15px;
+            height: 15px;
+            left: 90%;
+            animation-duration: 14s;
+            animation-delay: 3s;
+        }
+        
+        /* Additional bubbles */
+        .bubble:nth-child(6) {
+            width: 22px;
+            height: 22px;
+            left: 20%;
+            animation-duration: 17s;
+            animation-delay: 4s;
+        }
+        
+        .bubble:nth-child(7) {
+            width: 18px;
+            height: 18px;
+            left: 40%;
+            animation-duration: 13s;
+            animation-delay: 2.5s;
+        }
+        
+        .bubble:nth-child(8) {
+            width: 28px;
+            height: 28px;
+            left: 60%;
+            animation-duration: 19s;
+            animation-delay: 1.5s;
+        }
+        
+        .bubble:nth-child(9) {
+            width: 32px;
+            height: 32px;
+            left: 80%;
+            animation-duration: 11s;
+            animation-delay: 0.8s;
+        }
+        
+        .bubble:nth-child(10) {
+            width: 12px;
+            height: 12px;
+            left: 95%;
+            animation-duration: 20s;
+            animation-delay: 5s;
+        }
+        
+        @keyframes rise {
+            0% {
+                bottom: -100px;
+                transform: translateX(0) scale(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                bottom: 1080px;
+                transform: translateX(100px) scale(1.5);
+                opacity: 0;
+            }
+        }
+        
+        /* Content container for scrolling */
+        .content-container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        /* Enhanced Emergency Contacts Section */
+        .emergency-section {
+            position: relative;
+            z-index: 2;
+            width: 85%;
+            max-width: 1100px;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: var(--transition);
+        }
+        
+        .emergency-section:hover {
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .emergency-section h2 {
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 32px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .emergency-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+        
+        .emergency-info {
+            text-align: center;
+            color: var(--text-medium);
+            margin-bottom: 30px;
+            line-height: 1.7;
+            font-size: 17px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .emergency-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .emergency-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .emergency-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        
+        .emergency-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+        }
+        
+        .emergency-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .emergency-card h3 {
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            font-size: 20px;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .emergency-card p {
+            color: var(--primary-dark);
+            font-size: 20px;
+            font-weight: 700;
+            margin: 10px 0;
+            background: rgba(76, 175, 142, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+        
+        .emergency-card .description {
+            font-size: 14px;
+            font-weight: normal;
+            margin-top: 10px;
+            color: var(--text-medium);
+            line-height: 1.6;
+        }
+        
+        /* Enhanced Info boxes */
+        .info-box {
+            background: rgba(76, 175, 142, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 4px solid var(--primary);
+            width: 100%;
+        }
+        
+        .info-box p {
+            color: var(--text-dark);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        
+        /* Enhanced Transparent Form */
+        .transparent-form {
+            position: relative;
+            z-index: 2;
+            width: 85%;
+            max-width: 1100px;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: var(--transition);
+        }
+        
+        .transparent-form:hover {
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .transparent-form h2 {
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 32px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .transparent-form h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(122, 184, 147, 0.2);
+        }
+        
+        .form-section-title {
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            font-size: 22px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+        
+        .form-section-title::before {
+            content: '';
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 50%;
+            margin-right: 12px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            flex: 1;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 16px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid rgba(122, 184, 147, 0.3);
+            border-radius: 10px;
+            background: white;
+            color: var(--text-dark);
+            font-size: 16px;
+            transition: var(--transition);
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(76, 175, 142, 0.2);
+        }
+        
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-light);
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(76, 175, 142, 0.08);
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+        
+        .checkbox-item:hover {
+            background: rgba(76, 175, 142, 0.15);
+        }
+        
+        .checkbox-item input {
+            width: auto;
+        }
+        
+        .checkbox-item label {
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 5px 15px rgba(76, 175, 142, 0.3);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--text-dark);
+            border: 1px solid var(--primary);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-primary:hover {
+            box-shadow: 0 8px 20px rgba(76, 175, 142, 0.4);
+        }
+        
+        .form-note {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-medium);
+            font-size: 14px;
+        }
+        
+        /* Enhanced Emergency Modal Popup */
+        .emergency-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .emergency-modal-content {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+            border-top: 5px solid var(--primary);
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .emergency-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(122, 184, 147, 0.3);
+        }
+        
+        .emergency-modal-title {
+            color: var(--text-dark);
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        .emergency-modal-close {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: var(--text-medium);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .emergency-modal-close:hover {
+            transform: rotate(90deg);
+            color: var(--accent);
+        }
+        
+        .emergency-modal-body {
+            margin-bottom: 25px;
+        }
+        
+        .emergency-modal-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-dark);
+            text-align: center;
+            margin: 15px 0;
+            padding: 15px;
+            background-color: rgba(76, 175, 142, 0.1);
+            border-radius: 10px;
+            border: 2px dashed var(--primary);
+        }
+        
+        .emergency-modal-description {
+            color: var(--text-medium);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .emergency-modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .emergency-modal-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .emergency-modal-call {
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: white;
+        }
+        
+        .emergency-modal-copy {
+            background: white;
+            color: var(--text-dark);
+            border: 1px solid var(--primary);
+        }
+        
+        .emergency-modal-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Footer */
+        .footer {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--text-dark) 100%);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 40px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 1024px) {
+            .nav-menu {
+                gap: 15px;
+                justify-content: center;
+            }
+            
+            .nav-item {
+                margin: 0 10px;
+            }
+            
+            .emergency-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .form-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .transparent-form, .emergency-section {
+                width: 90%;
+                padding: 30px;
+            }
+            
+            /* FIXED TURTLE RESPONSIVE POSITIONING */
+            .turtle {
+                transform: translate3d(-50%, -50%, 0) scale(0.9);
+            }
+            
+            .text-header h1 {
+                font-size: 36px;
+            }
+            
+            .text-header p {
+                font-size: 18px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                margin-top: 20px;
+            }
+            
+            .nav-menu.active {
+                display: flex;
+            }
+            
+            .nav-item {
+                margin: 10px 0;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .nav-container {
+                padding: 0 15px;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            /* FIXED TURTLE RESPONSIVE POSITIONING */
+            .turtle {
+                transform: translate3d(-50%, -50%, 0) scale(0.75);
+            }
+            
+            .text-header {
+                padding: 30px 15px;
+            }
+            
+            .text-header h1 {
+                font-size: 32px;
+            }
+            
+            .text-header p {
+                font-size: 16px;
+            }
+            
+            .checkbox-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .emergency-modal-actions {
+                flex-direction: column;
+            }
+            
+            .scene {
+                height: 35vh;
+            }
+            
+            .footer-section {
+                min-width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .transparent-form, .emergency-section {
+                width: 95%;
+                padding: 20px;
+            }
+            
+            .text-header h1 {
+                font-size: 28px;
+            }
+            
+            .text-header p {
+                font-size: 15px;
+            }
+            
+            .emergency-section h2, .transparent-form h2 {
+                font-size: 26px;
+            }
+            
+            /* FIXED TURTLE RESPONSIVE POSITIONING */
+            .turtle {
+                transform: translate3d(-50%, -50%, 0) scale(0.6);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Full-width Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-paw"></i>
+                <span>PetCare</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">
+                        <i class="fas fa-info-circle"></i>
+                        About Us
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="care.html" class="nav-link">
+                        <i class="fas fa-heart"></i>
+                        Pet Care Sections
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="product.html" class="nav-link">
+                        <i class="fas fa-shopping-bag"></i>
+                        Pet Product Showcase
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="emergency.html" class="nav-link">
+                        <i class="fas fa-ambulance"></i>
+                        Emergency 
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="feedback.html" class="nav-link">
+                        <i class="fas fa-comment-dots"></i>
+                        Feedback Page
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact us.html" class="nav-link">
+                        <i class="fas fa-phone"></i>
+                        Contact Us
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- New Text Header Section -->
+    <div class="text-header">
+        <h1>Pets Conservation</h1>
+        <p>Join our mission to protect and care for pets and wildlife through education and community action</p>
+    </div>
+
+    <!-- Turtle Animation Scene -->
+    <div class="scene">
+        <div class="ground"></div>
+        <div class="bubbles">
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <!-- Additional bubbles -->
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+        </div>
+        <main class="turtle">  
+            <div class="turtle__head"></div>
+            <div class="turtle__legs -left">
+                <div class="foot"></div>
+            </div>
+            <div class="turtle__legs -right">
+                <div class="foot"></div>
+            </div>
+            <div class="turtle__tail"></div>
+            
+            <section class="turtle__shell">
+                <div></div>
+            </section>
+        </main>
+    </div>
+    
+    <div class="content-container">
+        <!-- Emergency Contacts Section -->
+        <div class="emergency-section">
+            <h2>Emergency and Veterinary Help Contacts</h2>
+            
+            <div class="emergency-info">
+                <p>In case of pet emergencies, wildlife encounters, or need for veterinary assistance, use these contacts for immediate help. Many services are available 24/7 to assist with pet health and conservation emergencies.</p>
+            </div>
+            
+            <div class="emergency-grid">
+                <div class="emergency-card" data-title="General Pet Emergency Hotline" data-number="1-800-PET-HELP" data-desc="24/7 emergency assistance for all types of pets. Trained professionals can guide you through emergency procedures and direct you to local resources.">
+                    <h3>General Pet Emergency Hotline</h3>
+                    <p>1-800-PET-HELP</p>
+                    <div class="description">24/7 emergency assistance for all types of pets. Trained professionals can guide you through emergency procedures and direct you to local resources.</div>
+                </div>
+                
+                <div class="emergency-card" data-title="Animal Poison Control Center" data-number="1-888-426-4435" data-desc="Available 24/7 for potential poisonings. $65 consultation fee may apply. Have your credit card ready and be prepared to provide information about your pet and the substance involved.">
+                    <h3>Animal Poison Control Center</h3>
+                    <p>1-888-426-4435</p>
+                    <div class="description">Available 24/7 for potential poisonings. $65 consultation fee may apply. Have your credit card ready and be prepared to provide information about your pet and the substance involved.</div>
+                </div>
+                
+                <div class="emergency-card" data-title="Wildlife Rescue & Rehabilitation" data-number="1-800-WILD-HELP" data-desc="For injured wildlife, turtles, and non-domesticated animals. Specialists can provide guidance on safe handling and direct you to licensed wildlife rehabilitators.">
+                    <h3>Wildlife Rescue & Rehabilitation</h3>
+                    <p>1-800-WILD-HELP</p>
+                    <div class="description">For injured wildlife, turtles, and non-domesticated animals. Specialists can provide guidance on safe handling and direct you to licensed wildlife rehabilitators.</div>
+                </div>
+                
+                <div class="emergency-card" data-title="Veterinary Telemedicine Service" data-number="1-555-VET-CHAT" data-desc="Online vet consultations available 24/7. Get professional advice for non-emergency situations or preliminary guidance before visiting a clinic.">
+                    <h3>Veterinary Telemedicine Service</h3>
+                    <p>1-555-VET-CHAT</p>
+                    <div class="description">Online vet consultations available 24/7. Get professional advice for non-emergency situations or preliminary guidance before visiting a clinic.</div>
+                </div>
+                
+                <div class="emergency-card" data-title="Pet Travel Emergency Line" data-number="1-800-PET-TRIP" data-desc="Assistance while traveling with pets domestically or internationally. Help with documentation, finding local vets, and emergency transport.">
+                    <h3>Pet Travel Emergency Line</h3>
+                    <p>1-800-PET-TRIP</p>
+                    <div class="description">Assistance while traveling with pets domestically or internationally. Help with documentation, finding local vets, and emergency transport.</div>
+                </div>
+                
+                <div class="emergency-card" data-title="Lost Pet Recovery Network" data-number="1-800-LOST-PET" data-desc="Report lost pets and search found animal databases. Network of shelters and volunteers across the country working to reunite pets with owners.">
+                    <h3>Lost Pet Recovery Network</h3>
+                    <p>1-800-LOST-PET</p>
+                    <div class="description">Report lost pets and search found animal databases. Network of shelters and volunteers across the country working to reunite pets with owners.</div>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <p><strong>Important:</strong> In case of serious emergencies, always contact your local veterinarian or emergency animal hospital first. For wildlife encounters, avoid handling animals without professional guidance.</p>
+            </div>
+        </div>
+        
+        <!-- Transparent Form -->
+        <form class="transparent-form">
+            <h2>Pets Conservation Sign-up</h2>
+            
+            <div class="info-box">
+                <p>Join our community dedicated to pet conservation and welfare. Your information helps us tailor our programs to your interests and keep you updated on important initiatives.</p>
+            </div>
+            
+            <div class="form-section">
+                <div class="form-section-title">Personal Information</div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" placeholder="Your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" placeholder="Your email address" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="Your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" placeholder="Your street address">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" placeholder="Your city">
+                    </div>
+                    <div class="form-group">
+                        <label for="zipcode">ZIP Code</label>
+                        <input type="text" id="zipcode" placeholder="Your ZIP code">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <div class="form-section-title">Pet Information</div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="pet-type">Primary Pet Type</label>
+                        <select id="pet-type">
+                            <option value="">Select your pet type</option>
+                            <option value="turtle">Turtle/Tortoise</option>
+                            <option value="dog">Dog</option>
+                            <option value="cat">Cat</option>
+                            <option value="bird">Bird</option>
+                            <option value="fish">Fish</option>
+                            <option value="reptile">Reptile</option>
+                            <option value="small">Small Animal</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="pet-count">Number of Pets</label>
+                        <select id="pet-count">
+                            <option value="">Select number</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5+">5 or more</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Pet Conservation Interests (select all that apply)</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="interest-conservation">
+                            <label for="interest-conservation">Habitat Conservation</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="interest-rescue">
+                            <label for="interest-rescue">Rescue Operations</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="interest-education">
+                            <label for="interest-education">Educational Programs</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="interest-adoption">
+                            <label for="interest-adoption">Adoption Services</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="interest-veterinary">
+                            <label for="interest-veterinary">Veterinary Care</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <div class="form-section-title">Additional Information</div>
+                
+                <div class="form-group">
+                    <label for="experience">Previous Conservation Experience</label>
+                    <select id="experience">
+                        <option value="">Select experience level</option>
+                        <option value="none">None</option>
+                        <option value="beginner">Beginner (1-2 years)</option>
+                        <option value="intermediate">Intermediate (3-5 years)</option>
+                        <option value="advanced">Advanced (5+ years)</option>
+                        <option value="professional">Professional</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="availability">Time Availability</label>
+                    <select id="availability">
+                        <option value="">Select availability</option>
+                        <option value="weekdays">Weekdays</option>
+                        <option value="weekends">Weekends</option>
+                        <option value="both">Both weekdays and weekends</option>
+                        <option value="variable">Variable schedule</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Why are you interested in pet conservation? *</label>
+                    <textarea id="message" placeholder="Tell us about your passion for pets and what motivates you to get involved..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="suggestions">Suggestions or Questions</label>
+                    <textarea id="suggestions" placeholder="Do you have any suggestions for our conservation efforts or questions about our programs?"></textarea>
+                </div>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-leaf"></i>
+                    Join Conservation Efforts
+                </button>
+                <button type="reset" class="btn btn-secondary">
+                    <i class="fas fa-redo"></i>
+                    Clear Form
+                </button>
+            </div>
+            
+            <p class="form-note">We respect your privacy and will never share your information with third parties. Fields marked with * are required.</p>
+        </form>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About PetCare</h3>
+                <p>We are dedicated to the conservation and welfare of pets and wildlife through education, community action, and emergency services.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="care.html">Pet Care</a></li>
+                    <li><a href="product.html">Products</a></li>
+                    <li><a href="emergency.html">Emergency</a></li>
+                    <li><a href="contact us.html">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Conservation Way, Eco City</li>
+                    <li><i class="fas fa-phone"></i> 1-800-PET-CARE</li>
+                    <li><i class="fas fa-envelope"></i> info@petcare.org</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 PetCare Conservation. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <!-- Emergency Modal Popup -->
+    <div class="emergency-modal" id="emergencyModal">
+        <div class="emergency-modal-content">
+            <div class="emergency-modal-header">
+                <h2 class="emergency-modal-title" id="modalTitle">Emergency Contact</h2>
+                <button class="emergency-modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="emergency-modal-body">
+                <div class="emergency-modal-number" id="modalNumber">1-800-HELP-PET</div>
+                <p class="emergency-modal-description" id="modalDescription">Contact description will appear here.</p>
+            </div>
+            <div class="emergency-modal-actions">
+                <button class="emergency-modal-btn emergency-modal-call" id="modalCall">
+                    <i class="fas fa-phone"></i>
+                    Call Now
+                </button>
+                <button class="emergency-modal-btn emergency-modal-copy" id="modalCopy">
+                    <i class="fas fa-copy"></i>
+                    Copy Number
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Simple form validation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            if(name && email && message) {
+                alert('Thank you for joining our pet conservation efforts! We will be in touch soon with more information.');
+                this.reset();
+            } else {
+                alert('Please fill in all required fields (marked with *).');
+            }
+        });
+        
+        // Emergency Modal functionality
+        const emergencyModal = document.getElementById('emergencyModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalNumber = document.getElementById('modalNumber');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalClose = document.getElementById('modalClose');
+        const modalCall = document.getElementById('modalCall');
+        const modalCopy = document.getElementById('modalCopy');
+        
+        // Add interaction to emergency cards
+        document.querySelectorAll('.emergency-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const title = this.getAttribute('data-title');
+                const number = this.getAttribute('data-number');
+                const description = this.getAttribute('data-desc');
+                
+                // Set modal content
+                modalTitle.textContent = title;
+                modalNumber.textContent = number;
+                modalDescription.textContent = description;
+                
+                // Set call button functionality
+                modalCall.onclick = function() {
+                    alert(`Calling ${number}...\n\nNote: This is a demonstration. In a real application, this would initiate a phone call.`);
+                };
+                
+                // Set copy button functionality
+                modalCopy.onclick = function() {
+                    navigator.clipboard.writeText(number)
+                        .then(() => {
+                            alert(`Copied ${number} to clipboard!`);
+                        })
+                        .catch(err => {
+                            alert('Failed to copy number: ' + err);
+                        });
+                };
+                
+                // Show the modal
+                emergencyModal.style.display = 'flex';
+            });
+        });
+        
+        // Close modal when clicking close button
+        modalClose.addEventListener('click', function() {
+            emergencyModal.style.display = 'none';
+        });
+        
+        // Close modal when clicking outside the content
+        emergencyModal.addEventListener('click', function(e) {
+            if (e.target === emergencyModal) {
+                emergencyModal.style.display = 'none';
+            }
+        });
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && emergencyModal.style.display === 'flex') {
+                emergencyModal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

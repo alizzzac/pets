@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive Pet Care Portal - Your One-Stop Pet Solution</title>
+    <meta name="description" content="Complete pet care portal with veterinary services, pet adoption, training, grooming, and emergency care">
+    <style>
+        :root {
+            --primary: hsl(280, 100%, 70%);
+            --primary-dark: hsl(280, 100%, 50%);
+            --secondary: hsl(200, 100%, 60%);
+            --accent: hsl(45, 100%, 70%);
+            --success: hsl(120, 70%, 50%);
+            --warning: hsl(35, 100%, 60%);
+            --danger: hsl(0, 85%, 60%);
+            --bg-primary: hsl(240, 20%, 98%);
+            --bg-secondary: hsl(240, 15%, 95%);
+            --text-primary: hsl(240, 30%, 15%);
+            --text-secondary: hsl(240, 15%, 40%);
+            --border: hsl(240, 15%, 85%);
+            --shadow: hsla(240, 30%, 15%, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px var(--shadow);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="white" opacity="0.1"/><circle cx="80" cy="30" r="1.5" fill="white" opacity="0.1"/><circle cx="40" cy="70" r="2.5" fill="white" opacity="0.1"/><circle cx="90" cy="80" r="1" fill="white" opacity="0.1"/></svg>');
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: slideInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            animation: slideInUp 1s ease 0.2s both;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: var(--text-primary);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        /* Service Categories */
+        .service-category {
+            padding: 1.5rem;
+            border: 2px solid var(--border);
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .service-category:hover {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(280, 100%, 70%, 0.1);
+        }
+
+        /* Tabs */
+        .tab-container {
+            margin: 2rem 0;
+        }
+
+        .tab-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--border);
+            background: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            color: var(--text-secondary);
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: var(--danger);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            z-index: 3000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success { background: var(--success); }
+        .notification.warning { background: var(--warning); }
+        .notification.error { background: var(--danger); }
+
+        /* Emergency Banner */
+        .emergency-banner {
+            background: linear-gradient(135deg, var(--danger), #ff6b6b);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        /* Pet Gallery */
+        .pet-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .pet-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .pet-item:hover {
+            transform: scale(1.05);
+        }
+
+        .pet-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .pet-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .pet-item:hover .pet-info {
+            transform: translateY(0);
+        }
+
+        /* Chat Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1500;
+        }
+
+        .chat-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .chat-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-window {
+            display: none;
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 300px;
+            height: 400px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .chat-messages {
+            height: 250px;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .chat-input-container {
+            padding: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .chat-input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            outline: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                background: linear-gradient(135deg, var(--primary), var(--secondary));
+                padding: 1rem;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tab-buttons {
+                flex-direction: column;
+            }
+
+            .pet-gallery {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .mt-2 { margin-top: 1rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .hidden { display: none !important; }
+        .flex { display: flex; }
+        .justify-between { justify-content: space-between; }
+        .items-center { align-items: center; }
+        .gap-1 { gap: 1rem; }
+    </style>
+</head>
+<body>
+    <!-- Emergency Banner -->
+    <div class="emergency-banner hidden" id="emergencyBanner">
+        🚨 EMERGENCY PET CARE HOTLINE: <a href="tel:911" style="color: white;">Call 911</a> | 24/7 Vet Emergency: <a href="tel:1-800-PET-HELP" style="color: white;">1-800-PET-HELP</a>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                🐾 PetCare Plus+
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#adoption">Adoption</a></li>
+                <li><a href="#veterinary">Veterinary</a></li>
+                <li><a href="#training">Training</a></li>
+                <li><a href="#grooming">Grooming</a></li>
+                <li><a href="#emergency">Emergency</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>Complete Pet Care Solutions</h1>
+            <p>Your trusted partner for all pet needs - from health care to training, adoption to emergency services</p>
+            <div>
+                <a href="#services" class="btn btn-primary">Explore Services</a>
+                <a href="#adoption" class="btn btn-secondary">Adopt a Pet</a>
+                <button class="btn btn-accent" onclick="showEmergencyBanner()">Emergency Care</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Overview -->
+    <section id="services" class="container" style="padding: 4rem 0;">
+        <h2 class="text-center" style="margin-bottom: 3rem; font-size: 2.5rem;">Comprehensive Pet Services</h2>
+        
+        <div class="card-grid">
+            <div class="service-category" onclick="openModal('veterinaryModal')">
+                <div class="service-icon">🏥</div>
+                <h3>Veterinary Care</h3>
+                <p>24/7 medical services, health checkups, vaccinations, and specialized treatments</p>
+            </div>
+            
+            <div class="service-category" onclick="openModal('adoptionModal')">
+                <div class="service-icon">🏠</div>
+                <h3>Pet Adoption</h3>
+                <p>Find your perfect companion from our verified rescue centers and shelters</p>
+            </div>
+            
+            <div class="service-category" onclick="openModal('trainingModal')">
+                <div class="service-icon">🎓</div>
+                <h3>Training & Behavior</h3>
+                <p>Professional training, behavioral consultation, and obedience programs</p>
+            </div>
+            
+            <div class="service-category" onclick="openModal('groomingModal')">
+                <div class="service-icon">✨</div>
+                <h3>Grooming & Spa</h3>
+                <p>Complete grooming services, nail care, dental hygiene, and luxury spa treatments</p>
+            </div>
+            
+            <div class="service-category" onclick="openModal('boardingModal')">
+                <div class="service-icon">🛏️</div>
+                <h3>Boarding & Daycare</h3>
+                <p>Safe boarding, daycare services, and pet sitting for your peace of mind</p>
+            </div>
+            
+            <div class="service-category" onclick="openModal('nutritionModal')">
+                <div class="service-icon">🥗</div>
+                <h3>Nutrition & Diet</h3>
+                <p>Custom diet plans, nutritional counseling, and premium pet food delivery</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Pet Management -->
+    <section class="container" style="padding: 4rem 0;">
+        <h2 class="text-center" style="margin-bottom: 2rem;">Interactive Pet Management</h2>
+        
+        <div class="tab-container">
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="switchTab(this, 'petProfile')">My Pet Profile</button>
+                <button class="tab-btn" onclick="switchTab(this, 'healthTracker')">Health Tracker</button>
+                <button class="tab-btn" onclick="switchTab(this, 'appointments')">Appointments</button>
+                <button class="tab-btn" onclick="switchTab(this, 'medications')">Medications</button>
+                <button class="tab-btn" onclick="switchTab(this, 'petGallery')">Pet Gallery</button>
+            </div>
+            
+            <div id="petProfile" class="tab-content active">
+                <div class="card">
+                    <h3>Create/Edit Pet Profile</h3>
+                    <form id="petProfileForm">
+                        <div class="form-group">
+                            <label>Pet Name</label>
+                            <input type="text" class="form-control" id="petName" placeholder="Enter pet name">
+                        </div>
+                        <div class="form-group">
+                            <label>Species</label>
+                            <select class="form-control" id="petSpecies">
+                                <option value="">Select Species</option>
+                                <option value="dog">Dog</option>
+                                <option value="cat">Cat</option>
+                                <option value="bird">Bird</option>
+                                <option value="rabbit">Rabbit</option>
+                                <option value="hamster">Hamster</option>
+                                <option value="fish">Fish</option>
+                                <option value="reptile">Reptile</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Breed</label>
+                            <input type="text" class="form-control" id="petBreed" placeholder="Enter breed">
+                        </div>
+                        <div class="form-group">
+                            <label>Age</label>
+                            <input type="number" class="form-control" id="petAge" placeholder="Age in years">
+                        </div>
+                        <div class="form-group">
+                            <label>Weight (kg)</label>
+                            <input type="number" class="form-control" id="petWeight" placeholder="Weight in kg" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label>Special Needs</label>
+                            <textarea class="form-control" id="petSpecialNeeds" rows="3" placeholder="Any allergies, medical conditions, or special requirements"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Pet Profile</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div id="healthTracker" class="tab-content">
+                <div class="card">
+                    <h3>Health & Wellness Tracker</h3>
+                    <div class="card-grid">
+                        <div class="card">
+                            <h4>Vaccination Status</h4>
+                            <div id="vaccinationList">
+                                <p>No vaccinations recorded. <button class="btn btn-accent" onclick="addVaccination()">Add Vaccination</button></p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h4>Health Metrics</h4>
+                            <form id="healthMetricsForm">
+                                <div class="form-group">
+                                    <label>Current Weight (kg)</label>
+                                    <input type="number" class="form-control" id="currentWeight" step="0.1">
+                                </div>
+                                <div class="form-group">
+                                    <label>Temperature (°C)</label>
+                                    <input type="number" class="form-control" id="temperature" step="0.1">
+                                </div>
+                                <div class="form-group">
+                                    <label>Mood/Behavior</label>
+                                    <select class="form-control" id="mood">
+                                        <option value="">Select Mood</option>
+                                        <option value="happy">Happy</option>
+                                        <option value="normal">Normal</option>
+                                        <option value="tired">Tired</option>
+                                        <option value="anxious">Anxious</option>
+                                        <option value="sick">Sick</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Record Health Data</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="appointments" class="tab-content">
+                <div class="card">
+                    <h3>Appointment Scheduler</h3>
+                    <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 300px;">
+                            <h4>Book New Appointment</h4>
+                            <form id="appointmentForm">
+                                <div class="form-group">
+                                    <label>Service Type</label>
+                                    <select class="form-control" id="serviceType">
+                                        <option value="">Select Service</option>
+                                        <option value="checkup">General Checkup</option>
+                                        <option value="vaccination">Vaccination</option>
+                                        <option value="grooming">Grooming</option>
+                                        <option value="training">Training Session</option>
+                                        <option value="emergency">Emergency Care</option>
+                                        <option value="surgery">Surgery</option>
+                                        <option value="dental">Dental Care</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Preferred Date</label>
+                                    <input type="date" class="form-control" id="appointmentDate">
+                                </div>
+                                <div class="form-group">
+                                    <label>Preferred Time</label>
+                                    <input type="time" class="form-control" id="appointmentTime">
+                                </div>
+                                <div class="form-group">
+                                    <label>Veterinarian Preference</label>
+                                    <select class="form-control" id="veterinarian">
+                                        <option value="">Any Available</option>
+                                        <option value="dr-smith">Dr. Sarah Smith</option>
+                                        <option value="dr-johnson">Dr. Mike Johnson</option>
+                                        <option value="dr-davis">Dr. Emily Davis</option>
+                                        <option value="dr-wilson">Dr. Robert Wilson</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Notes</label>
+                                    <textarea class="form-control" id="appointmentNotes" rows="3" placeholder="Any special requirements or concerns"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Book Appointment</button>
+                            </form>
+                        </div>
+                        <div style="flex: 1; min-width: 300px;">
+                            <h4>Upcoming Appointments</h4>
+                            <div id="appointmentsList">
+                                <p>No appointments scheduled. Book your first appointment!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="medications" class="tab-content">
+                <div class="card">
+                    <h3>Medication Manager</h3>
+                    <div class="card-grid">
+                        <div class="card">
+                            <h4>Add New Medication</h4>
+                            <form id="medicationForm">
+                                <div class="form-group">
+                                    <label>Medication Name</label>
+                                    <input type="text" class="form-control" id="medicationName" placeholder="Enter medication name">
+                                </div>
+                                <div class="form-group">
+                                    <label>Dosage</label>
+                                    <input type="text" class="form-control" id="dosage" placeholder="e.g., 1 tablet, 5ml">
+                                </div>
+                                <div class="form-group">
+                                    <label>Frequency</label>
+                                    <select class="form-control" id="frequency">
+                                        <option value="">Select Frequency</option>
+                                        <option value="once-daily">Once Daily</option>
+                                        <option value="twice-daily">Twice Daily</option>
+                                        <option value="three-times-daily">Three Times Daily</option>
+                                        <option value="weekly">Weekly</option>
+                                        <option value="as-needed">As Needed</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Start Date</label>
+                                    <input type="date" class="form-control" id="startDate">
+                                </div>
+                                <div class="form-group">
+                                    <label>End Date</label>
+                                    <input type="date" class="form-control" id="endDate">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Add Medication</button>
+                            </form>
+                        </div>
+                        <div class="card">
+                            <h4>Current Medications</h4>
+                            <div id="medicationsList">
+                                <p>No medications recorded.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="petGallery" class="tab-content">
+                <div class="card">
+                    <h3>Pet Photo Gallery</h3>
+                    <div style="margin-bottom: 2rem;">
+                        <button class="btn btn-primary" onclick="addPhoto()">📷 Add Photo</button>
+                        <button class="btn btn-secondary" onclick="createAlbum()">📁 Create Album</button>
+                    </div>
+                    <div class="pet-gallery" id="photoGallery">
+                        <div class="pet-item">
+                            <div class="pet-image">🐕</div>
+                            <div class="pet-info">
+                                <h4>Sample Photo</h4>
+                                <p>Add your pet photos here!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Available Pets for Adoption -->
+    <section id="adoption" class="container" style="padding: 4rem 0; background: var(--bg-secondary);">
+        <h2 class="text-center" style="margin-bottom: 3rem;">Find Your Perfect Companion</h2>
+        
+        <div class="card">
+            <div style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+                <input type="text" placeholder="Search by breed, age, or name" class="form-control" style="flex: 1; min-width: 200px;">
+                <select class="form-control" style="width: 150px;">
+                    <option value="">All Species</option>
+                    <option value="dog">Dogs</option>
+                    <option value="cat">Cats</option>
+                    <option value="rabbit">Rabbits</option>
+                    <option value="bird">Birds</option>
+                </select>
+                <select class="form-control" style="width: 120px;">
+                    <option value="">All Ages</option>
+                    <option value="puppy">Puppy/Kitten</option>
+                    <option value="young">Young</option>
+                    <option value="adult">Adult</option>
+                    <option value="senior">Senior</option>
+                </select>
+                <button class="btn btn-primary">Search</button>
+            </div>
+            
+            <div class="pet-gallery">
+                <div class="pet-item" onclick="showPetDetails('pet1')">
+                    <div class="pet-image">🐕</div>
+                    <div class="pet-info">
+                        <h4>Buddy</h4>
+                        <p>Golden Retriever, 2 years old</p>
+                    </div>
+                </div>
+                <div class="pet-item" onclick="showPetDetails('pet2')">
+                    <div class="pet-image">🐱</div>
+                    <div class="pet-info">
+                        <h4>Whiskers</h4>
+                        <p>Persian Cat, 1 year old</p>
+                    </div>
+                </div>
+                <div class="pet-item" onclick="showPetDetails('pet3')">
+                    <div class="pet-image">🐰</div>
+                    <div class="pet-info">
+                        <h4>Cotton</h4>
+                        <p>Holland Lop, 6 months old</p>
+                    </div>
+                </div>
+                <div class="pet-item" onclick="showPetDetails('pet4')">
+                    <div class="pet-image">🦜</div>
+                    <div class="pet-info">
+                        <h4>Rainbow</h4>
+                        <p>Cockatiel, 3 years old</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Services -->
+    <section id="emergency" class="container" style="padding: 4rem 0;">
+        <div class="card" style="border-left: 5px solid var(--danger);">
+            <h2 style="color: var(--danger);">🚨 Emergency Pet Care</h2>
+            <p><strong>For immediate life-threatening emergencies, call 911 or your nearest emergency vet clinic.</strong></p>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Emergency Hotlines</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin: 1rem 0;"><strong>🏥 24/7 Emergency Vet:</strong> <a href="tel:1-800-PET-HELP">1-800-PET-HELP</a></li>
+                        <li style="margin: 1rem 0;"><strong>☠️ Pet Poison Control:</strong> <a href="tel:1-888-426-4435">1-888-426-4435</a></li>
+                        <li style="margin: 1rem 0;"><strong>🚑 Animal Ambulance:</strong> <a href="tel:1-800-ANIMAL-911">1-800-ANIMAL-911</a></li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Emergency Symptoms</h3>
+                    <ul>
+                        <li>Difficulty breathing</li>
+                        <li>Severe bleeding</li>
+                        <li>Loss of consciousness</li>
+                        <li>Seizures</li>
+                        <li>Suspected poisoning</li>
+                        <li>Trauma/accidents</li>
+                        <li>Severe pain</li>
+                        <li>Inability to urinate</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Quick Actions</h3>
+                    <button class="btn btn-danger" onclick="callEmergency()" style="width: 100%; margin-bottom: 1rem;">📞 Call Emergency Vet</button>
+                    <button class="btn btn-warning" onclick="findNearestClinic()" style="width: 100%; margin-bottom: 1rem;">📍 Find Nearest Clinic</button>
+                    <button class="btn btn-accent" onclick="openModal('firstAidModal')" style="width: 100%;">🏥 First Aid Guide</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Information -->
+    <section id="contact" class="container" style="padding: 4rem 0; background: var(--bg-secondary);">
+        <h2 class="text-center" style="margin-bottom: 3rem;">Get in Touch</h2>
+        
+        <div class="card-grid">
+            <div class="card">
+                <h3>Contact Information</h3>
+                <div style="margin: 1rem 0;">
+                    <strong>📍 Address:</strong><br>
+                    123 Pet Care Avenue<br>
+                    Pet City, PC 12345
+                </div>
+                <div style="margin: 1rem 0;">
+                    <strong>📞 Phone:</strong> <a href="tel:555-123-4567">555-123-4567</a>
+                </div>
+                <div style="margin: 1rem 0;">
+                    <strong>✉️ Email:</strong> <a href="mailto:info@petcareplus.com">info@petcareplus.com</a>
+                </div>
+                <div style="margin: 1rem 0;">
+                    <strong>🕐 Hours:</strong><br>
+                    Mon-Fri: 8:00 AM - 8:00 PM<br>
+                    Sat-Sun: 9:00 AM - 6:00 PM<br>
+                    <em>Emergency: 24/7</em>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Send us a Message</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <select class="form-control" required>
+                            <option value="">Select Subject</option>
+                            <option value="appointment">Appointment Inquiry</option>
+                            <option value="adoption">Adoption Question</option>
+                            <option value="emergency">Emergency Inquiry</option>
+                            <option value="general">General Question</option>
+                            <option value="complaint">Complaint</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea class="form-control" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    
+    <!-- Veterinary Modal -->
+    <div id="veterinaryModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('veterinaryModal')">&times;</span>
+            <h2>Veterinary Services</h2>
+            <div class="card-grid">
+                <div>
+                    <h3>Services Offered:</h3>
+                    <ul>
+                        <li>Routine Health Checkups</li>
+                        <li>Vaccinations & Immunizations</li>
+                        <li>Emergency Care</li>
+                        <li>Surgery & Operations</li>
+                        <li>Dental Care</li>
+                        <li>X-rays & Diagnostics</li>
+                        <li>Laboratory Services</li>
+                        <li>Microchipping</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Our Veterinarians:</h3>
+                    <ul>
+                        <li><strong>Dr. Sarah Smith</strong> - General Practice</li>
+                        <li><strong>Dr. Mike Johnson</strong> - Emergency Care</li>
+                        <li><strong>Dr. Emily Davis</strong> - Surgery Specialist</li>
+                        <li><strong>Dr. Robert Wilson</strong> - Exotic Pets</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="switchTab(document.querySelector('[onclick*=\"appointments\"]'), 'appointments'); closeModal('veterinaryModal');">Book Appointment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Adoption Modal -->
+    <div id="adoptionModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('adoptionModal')">&times;</span>
+            <h2>Pet Adoption Process</h2>
+            <div>
+                <h3>Adoption Steps:</h3>
+                <ol>
+                    <li><strong>Browse Available Pets</strong> - View our available animals online or visit in person</li>
+                    <li><strong>Meet & Greet</strong> - Spend time with potential pets to find the right match</li>
+                    <li><strong>Application</strong> - Complete our adoption application form</li>
+                    <li><strong>Home Check</strong> - We may conduct a home visit to ensure a safe environment</li>
+                    <li><strong>Adoption Fee</strong> - Pay the adoption fee (includes initial vet care)</li>
+                    <li><strong>Take Home</strong> - Welcome your new family member!</li>
+                </ol>
+                
+                <h3>Adoption Requirements:</h3>
+                <ul>
+                    <li>Must be 18+ years old</li>
+                    <li>Valid identification required</li>
+                    <li>Landlord approval (if renting)</li>
+                    <li>All current pets must be up-to-date on vaccinations</li>
+                </ul>
+                
+                <button class="btn btn-primary" onclick="closeModal('adoptionModal'); document.getElementById('adoption').scrollIntoView();">View Available Pets</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Training Modal -->
+    <div id="trainingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('trainingModal')">&times;</span>
+            <h2>Training & Behavior Services</h2>
+            <div class="card-grid">
+                <div>
+                    <h3>Training Programs:</h3>
+                    <ul>
+                        <li>Puppy Kindergarten</li>
+                        <li>Basic Obedience</li>
+                        <li>Advanced Training</li>
+                        <li>Behavioral Modification</li>
+                        <li>Aggression Management</li>
+                        <li>Therapy Animal Training</li>
+                        <li>Tricks & Fun Skills</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Training Options:</h3>
+                    <ul>
+                        <li><strong>Group Classes:</strong> $80/month (4 sessions)</li>
+                        <li><strong>Private Sessions:</strong> $100/hour</li>
+                        <li><strong>In-Home Training:</strong> $120/hour</li>
+                        <li><strong>Board & Train:</strong> $1200/week</li>
+                    </ul>
+                    <button class="btn btn-primary">Schedule Consultation</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grooming Modal -->
+    <div id="groomingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('groomingModal')">&times;</span>
+            <h2>Grooming & Spa Services</h2>
+            <div class="card-grid">
+                <div>
+                    <h3>Grooming Services:</h3>
+                    <ul>
+                        <li>Full Grooming Package</li>
+                        <li>Bath & Brush</li>
+                        <li>Nail Trimming</li>
+                        <li>Ear Cleaning</li>
+                        <li>Teeth Cleaning</li>
+                        <li>Flea Treatment</li>
+                        <li>De-shedding Treatment</li>
+                        <li>Creative Styling</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Spa Packages:</h3>
+                    <ul>
+                        <li><strong>Basic Spa:</strong> $45 (Small), $65 (Large)</li>
+                        <li><strong>Deluxe Spa:</strong> $75 (Small), $95 (Large)</li>
+                        <li><strong>Premium Spa:</strong> $105 (Small), $135 (Large)</li>
+                    </ul>
+                    <button class="btn btn-primary">Book Grooming</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Boarding Modal -->
+    <div id="boardingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('boardingModal')">&times;</span>
+            <h2>Boarding & Daycare</h2>
+            <div>
+                <h3>Boarding Services:</h3>
+                <ul>
+                    <li><strong>Standard Boarding:</strong> $35/night</li>
+                    <li><strong>Luxury Suites:</strong> $65/night</li>
+                    <li><strong>Daycare:</strong> $25/day</li>
+                    <li><strong>Extended Stay Discounts:</strong> 10% off 7+ nights</li>
+                </ul>
+                
+                <h3>Amenities:</h3>
+                <ul>
+                    <li>Climate-controlled facilities</li>
+                    <li>Individual play time</li>
+                    <li>Group socialization</li>
+                    <li>Daily exercise</li>
+                    <li>Medication administration</li>
+                    <li>24/7 supervision</li>
+                    <li>Webcam access for luxury suites</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nutrition Modal -->
+    <div id="nutritionModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('nutritionModal')">&times;</span>
+            <h2>Nutrition & Diet Services</h2>
+            <div>
+                <h3>Nutritional Services:</h3>
+                <ul>
+                    <li>Custom Diet Plans</li>
+                    <li>Weight Management Programs</li>
+                    <li>Allergy-Friendly Diets</li>
+                    <li>Senior Pet Nutrition</li>
+                    <li>Performance Nutrition (Working Dogs)</li>
+                    <li>Supplement Recommendations</li>
+                </ul>
+                
+                <h3>Food Delivery:</h3>
+                <ul>
+                    <li>Premium Brand Selection</li>
+                    <li>Monthly Subscription Options</li>
+                    <li>Free Delivery on Orders $50+</li>
+                    <li>Automatic Reorders</li>
+                </ul>
+                
+                <button class="btn btn-primary">Nutrition Consultation</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- First Aid Modal -->
+    <div id="firstAidModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('firstAidModal')">&times;</span>
+            <h2>Pet First Aid Guide</h2>
+            <div>
+                <h3>⚠️ Remember: This is NOT a substitute for professional veterinary care!</h3>
+                
+                <h4>Choking:</h4>
+                <ul>
+                    <li>Open mouth and look for visible objects</li>
+                    <li>For small dogs: Hold upside down and give 5 sharp taps between shoulder blades</li>
+                    <li>For large dogs: Lift hind legs and push firmly upward on belly</li>
+                </ul>
+                
+                <h4>Bleeding:</h4>
+                <ul>
+                    <li>Apply direct pressure with clean cloth</li>
+                    <li>Keep pressure for 3-5 minutes</li>
+                    <li>Do not remove blood-soaked cloths, add more on top</li>
+                </ul>
+                
+                <h4>Poisoning:</h4>
+                <ul>
+                    <li>Call Pet Poison Control immediately: 1-888-426-4435</li>
+                    <li>Do NOT induce vomiting unless instructed</li>
+                    <li>Bring the poison container to the vet</li>
+                </ul>
+                
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn btn-danger" onclick="callEmergency()">Call Emergency Vet Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <button class="chat-btn" onclick="toggleChat()" id="chatBtn">💬</button>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <h4>Pet Care Support</h4>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div style="background: var(--bg-secondary); padding: 0.5rem; border-radius: 8px; margin-bottom: 0.5rem;">
+                    Hi! How can I help you with your pet today?
+                </div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" class="chat-input" id="chatInput" placeholder="Type your message..." onkeypress="handleChatKeypress(event)">
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: var(--text-primary); color: white; padding: 2rem 0; text-align: center;">
+        <div class="container">
+            <p>&copy; 2024 PetCare Plus+. All rights reserved. | Emergency: 1-800-PET-HELP</p>
+            <p>🐾 Caring for pets, connecting hearts 🐾</p>
+        </div>
+    </footer>
+
+    <!-- Notification Container -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // Global Variables
+        let appointments = [];
+        let medications = [];
+        let pets = [];
+        let chatOpen = false;
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('show');
+        }
+
+        // Tab Switching
+        function switchTab(button, tabId) {
+            // Remove active class from all tab buttons and contents
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            // Add active class to clicked button and corresponding content
+            button.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Notification System
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+
+        // Emergency Functions
+        function showEmergencyBanner() {
+            document.getElementById('emergencyBanner').classList.remove('hidden');
+            showNotification('Emergency contacts displayed at top of page', 'warning');
+        }
+
+        function callEmergency() {
+            if (confirm('This will call the emergency veterinary hotline. Continue?')) {
+                window.open('tel:1-800-PET-HELP');
+            }
+        }
+
+        function findNearestClinic() {
+            showNotification('Opening map to nearest emergency vet clinic...', 'info');
+            // In a real app, this would integrate with maps API
+            window.open('https://maps.google.com/search/emergency+vet+near+me');
+        }
+
+        // Pet Profile Management
+        document.getElementById('petProfileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const petData = {
+                name: document.getElementById('petName').value,
+                species: document.getElementById('petSpecies').value,
+                breed: document.getElementById('petBreed').value,
+                age: document.getElementById('petAge').value,
+                weight: document.getElementById('petWeight').value,
+                specialNeeds: document.getElementById('petSpecialNeeds').value
+            };
+            
+            pets.push(petData);
+            showNotification(`Pet profile for ${petData.name} saved successfully!`);
+            this.reset();
+        });
+
+        // Health Metrics
+        document.getElementById('healthMetricsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const healthData = {
+                weight: document.getElementById('currentWeight').value,
+                temperature: document.getElementById('temperature').value,
+                mood: document.getElementById('mood').value,
+                date: new Date().toISOString().split('T')[0]
+            };
+            
+            showNotification('Health metrics recorded successfully!');
+            this.reset();
+        });
+
+        // Vaccination Management
+        function addVaccination() {
+            const vaccinationName = prompt('Enter vaccination name:');
+            const vaccinationDate = prompt('Enter vaccination date (YYYY-MM-DD):');
+            
+            if (vaccinationName && vaccinationDate) {
+                const vaccinationList = document.getElementById('vaccinationList');
+                const vaccinationItem = document.createElement('div');
+                vaccinationItem.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem; background: var(--bg-secondary); margin: 0.5rem 0; border-radius: 8px;">
+                        <span><strong>${vaccinationName}</strong> - ${vaccinationDate}</span>
+                        <button class="btn btn-accent" onclick="this.parentElement.parentElement.remove()">Remove</button>
+                    </div>
+                `;
+                
+                if (vaccinationList.innerHTML.includes('No vaccinations recorded')) {
+                    vaccinationList.innerHTML = '';
+                }
+                
+                vaccinationList.appendChild(vaccinationItem);
+                showNotification('Vaccination added successfully!');
+            }
+        }
+
+        // Appointment Management
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const appointmentData = {
+                id: Date.now(),
+                service: document.getElementById('serviceType').value,
+                date: document.getElementById('appointmentDate').value,
+                time: document.getElementById('appointmentTime').value,
+                vet: document.getElementById('veterinarian').value,
+                notes: document.getElementById('appointmentNotes').value
+            };
+            
+            appointments.push(appointmentData);
+            updateAppointmentsList();
+            showNotification('Appointment booked successfully!');
+            this.reset();
+        });
+
+        function updateAppointmentsList() {
+            const appointmentsList = document.getElementById('appointmentsList');
+            
+            if (appointments.length === 0) {
+                appointmentsList.innerHTML = '<p>No appointments scheduled. Book your first appointment!</p>';
+                return;
+            }
+            
+            appointmentsList.innerHTML = appointments.map(appointment => `
+                <div class="card" style="margin-bottom: 1rem;">
+                    <h4>${appointment.service}</h4>
+                    <p><strong>Date:</strong> ${appointment.date}</p>
+                    <p><strong>Time:</strong> ${appointment.time}</p>
+                    <p><strong>Veterinarian:</strong> ${appointment.vet || 'Any Available'}</p>
+                    ${appointment.notes ? `<p><strong>Notes:</strong> ${appointment.notes}</p>` : ''}
+                    <button class="btn btn-danger" onclick="cancelAppointment(${appointment.id})">Cancel</button>
+                </div>
+            `).join('');
+        }
+
+        function cancelAppointment(id) {
+            if (confirm('Are you sure you want to cancel this appointment?')) {
+                appointments = appointments.filter(apt => apt.id !== id);
+                updateAppointmentsList();
+                showNotification('Appointment cancelled', 'warning');
+            }
+        }
+
+        // Medication Management
+        document.getElementById('medicationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const medicationData = {
+                id: Date.now(),
+                name: document.getElementById('medicationName').value,
+                dosage: document.getElementById('dosage').value,
+                frequency: document.getElementById('frequency').value,
+                startDate: document.getElementById('startDate').value,
+                endDate: document.getElementById('endDate').value
+            };
+            
+            medications.push(medicationData);
+            updateMedicationsList();
+            showNotification('Medication added successfully!');
+            this.reset();
+        });
+
+        function updateMedicationsList() {
+            const medicationsList = document.getElementById('medicationsList');
+            
+            if (medications.length === 0) {
+                medicationsList.innerHTML = '<p>No medications recorded.</p>';
+                return;
+            }
+            
+            medicationsList.innerHTML = medications.map(med => `
+                <div class="card" style="margin-bottom: 1rem;">
+                    <h4>${med.name}</h4>
+                    <p><strong>Dosage:</strong> ${med.dosage}</p>
+                    <p><strong>Frequency:</strong> ${med.frequency}</p>
+                    <p><strong>Period:</strong> ${med.startDate} to ${med.endDate}</p>
+                    <button class="btn btn-danger" onclick="removeMedication(${med.id})">Remove</button>
+                </div>
+            `).join('');
+        }
+
+        function removeMedication(id) {
+            if (confirm('Are you sure you want to remove this medication?')) {
+                medications = medications.filter(med => med.id !== id);
+                updateMedicationsList();
+                showNotification('Medication removed', 'warning');
+            }
+        }
+
+        // Photo Gallery Functions
+        function addPhoto() {
+            const photoName = prompt('Enter photo name/description:');
+            if (photoName) {
+                const gallery = document.getElementById('photoGallery');
+                const photoItem = document.createElement('div');
+                photoItem.className = 'pet-item';
+                photoItem.innerHTML = `
+                    <div class="pet-image">📷</div>
+                    <div class="pet-info">
+                        <h4>${photoName}</h4>
+                        <p>Click to view full size</p>
+                    </div>
+                `;
+                gallery.appendChild(photoItem);
+                showNotification('Photo added to gallery!');
+            }
+        }
+
+        function createAlbum() {
+            const albumName = prompt('Enter album name:');
+            if (albumName) {
+                showNotification(`Album "${albumName}" created successfully!`);
+            }
+        }
+
+        // Pet Details Function
+        function showPetDetails(petId) {
+            const petDetails = {
+                pet1: {
+                    name: 'Buddy',
+                    species: 'Dog',
+                    breed: 'Golden Retriever',
+                    age: '2 years old',
+                    description: 'Buddy is a friendly and energetic Golden Retriever who loves playing fetch and swimming. He gets along well with children and other pets.',
+                    vaccination: 'Up to date',
+                    spayNeuter: 'Neutered',
+                    fee: '$250'
+                },
+                pet2: {
+                    name: 'Whiskers',
+                    species: 'Cat',
+                    breed: 'Persian',
+                    age: '1 year old',
+                    description: 'Whiskers is a gentle Persian cat who enjoys quiet companionship and window watching. She would do best in a calm household.',
+                    vaccination: 'Up to date',
+                    spayNeuter: 'Spayed',
+                    fee: '$150'
+                },
+                // Add more pet details as needed
+            };
+            
+            const pet = petDetails[petId];
+            if (pet) {
+                alert(`${pet.name} - ${pet.breed}\n\nAge: ${pet.age}\nDescription: ${pet.description}\nVaccination: ${pet.vaccination}\nSpay/Neuter: ${pet.spayNeuter}\nAdoption Fee: ${pet.fee}\n\nContact us to schedule a meet & greet!`);
+            }
+        }
+
+        // Chat Functions
+        function toggleChat() {
+            const chatWindow = document.getElementById('chatWindow');
+            const chatBtn = document.getElementById('chatBtn');
+            
+            chatOpen = !chatOpen;
+            
+            if (chatOpen) {
+                chatWindow.style.display = 'block';
+                chatBtn.textContent = '✖️';
+            } else {
+                chatWindow.style.display = 'none';
+                chatBtn.textContent = '💬';
+            }
+        }
+
+        function handleChatKeypress(event) {
+            if (event.key === 'Enter') {
+                sendChatMessage();
+            }
+        }
+
+        function sendChatMessage() {
+            const chatInput = document.getElementById('chatInput');
+            const chatMessages = document.getElementById('chatMessages');
+            const message = chatInput.value.trim();
+            
+            if (message) {
+                // Add user message
+                const userMessage = document.createElement('div');
+                userMessage.style.cssText = 'text-align: right; margin-bottom: 0.5rem;';
+                userMessage.innerHTML = `<div style="background: var(--primary); color: white; padding: 0.5rem; border-radius: 8px; display: inline-block;">${message}</div>`;
+                chatMessages.appendChild(userMessage);
+                
+                // Add bot response
+                setTimeout(() => {
+                    const botMessage = document.createElement('div');
+                    botMessage.style.cssText = 'background: var(--bg-secondary); padding: 0.5rem; border-radius: 8px; margin-bottom: 0.5rem;';
+                    botMessage.textContent = getBotResponse(message);
+                    chatMessages.appendChild(botMessage);
+                    
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1000);
+                
+                chatInput.value = '';
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+        }
+
+        function getBotResponse(message) {
+            const responses = {
+                'hello': 'Hello! How can I help you with your pet today?',
+                'appointment': 'I can help you book an appointment. Please use the Appointments tab in the Pet Management section.',
+                'emergency': 'For emergencies, please call our 24/7 hotline at 1-800-PET-HELP or visit the Emergency section.',
+                'adoption': 'Interested in adoption? Check out our available pets in the Adoption section!',
+                'hours': 'We are open Mon-Fri: 8 AM-8 PM, Sat-Sun: 9 AM-6 PM. Emergency services are available 24/7.',
+                'default': 'Thank you for your message. For immediate assistance, please call us at 555-123-4567 or visit our Contact section.'
+            };
+            
+            const lowerMessage = message.toLowerCase();
+            
+            for (const key in responses) {
+                if (lowerMessage.includes(key) && key !== 'default') {
+                    return responses[key];
+                }
+            }
+            
+            return responses.default;
+        }
+
+        // Contact Form
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showNotification('Message sent successfully! We will get back to you within 24 hours.');
+            this.reset();
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set minimum date for appointments to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('appointmentDate').setAttribute('min', today);
+            document.getElementById('startDate').setAttribute('min', today);
+            document.getElementById('endDate').setAttribute('min', today);
+            
+            // Welcome notification
+            setTimeout(() => {
+                showNotification('Welcome to PetCare Plus+! Explore our comprehensive pet services.', 'info');
+            }, 1000);
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

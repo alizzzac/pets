@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Success Stories - Paws & Claws Adoption</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/MotionPathPlugin.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow-x: hidden;
+            color: #2a6b5f;
+            background: linear-gradient(to bottom, #9AF4EF 0%, #36B294 100%);
+            min-height: 100vh;
+        }
+        
+        /* Background container */
+        #landscape-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.7;
+        }
+        
+        /* Header styles */
+        header {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2a6b5f;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin-left: 25px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #2a6b5f;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #36B294;
+        }
+        
+        /* Main content */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            color: #2a6b5f;
+            background: linear-gradient(45deg, #2a6b5f, #36B294);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            min-width: 150px;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2a6b5f;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        /* Success Stories Section */
+        .stories-section {
+            margin: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 32px;
+            color: #2a6b5f;
+        }
+        
+        .story-filters {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .filter-btn {
+            background: #e0f2ef;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .filter-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #2a6b5f;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: #2a6b5f;
+            color: white;
+        }
+        
+        .filter-btn.active::after, .filter-btn:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .story-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        
+        .story-card.hidden {
+            opacity: 0;
+            transform: translateY(20px) scale(0.95);
+            position: absolute;
+            pointer-events: none;
+        }
+        
+        .story-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .story-header {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .before-after-container {
+            display: flex;
+            height: 100%;
+        }
+        
+        .before-image, .after-image {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .before-image img, .after-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .story-card:hover .before-image img,
+        .story-card:hover .after-image img {
+            transform: scale(1.1);
+        }
+        
+        .image-label {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .before-label {
+            background: #e74c3c;
+        }
+        
+        .after-label {
+            background: #27ae60;
+        }
+        
+        .featured-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(45deg, #f39c12, #e67e22);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 2;
+        }
+        
+        .story-content {
+            padding: 25px;
+        }
+        
+        .pet-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2a6b5f;
+            margin-bottom: 5px;
+        }
+        
+        .pet-breed {
+            color: #36B294;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .story-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .story-preview {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .story-full {
+            color: #444;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .story-full.expanded {
+            display: block;
+        }
+        
+        .owner-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #36B294;
+        }
+        
+        .owner-name {
+            font-weight: bold;
+            color: #2a6b5f;
+            margin-bottom: 5px;
+        }
+        
+        .adoption-date {
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .story-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .read-more-btn {
+            background: none;
+            border: none;
+            color: #36B294;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 8px 0;
+            transition: color 0.3s;
+        }
+        
+        .read-more-btn:hover {
+            color: #2a6b5f;
+        }
+        
+        .rating {
+            display: flex;
+            gap: 2px;
+        }
+        
+        .star {
+            color: #ffd700;
+            font-size: 16px;
+        }
+        
+        .star.empty {
+            color: #ddd;
+        }
+        
+        .no-stories-message {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #e0f2ef, #f0f9f7);
+            border-radius: 15px;
+            font-size: 18px;
+            color: #2a6b5f;
+            display: none;
+        }
+        
+        .no-stories-message.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        /* Call to Action */
+        .cta-section {
+            background: linear-gradient(135deg, #2a6b5f, #36B294);
+            color: white;
+            padding: 50px 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 60px 0;
+        }
+        
+        .cta-section h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+        
+        .cta-section p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #2a6b5f;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .cta-button.secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .cta-button.secondary:hover {
+            background: white;
+            color: #2a6b5f;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            margin: 0 15px;
+            color: #2a6b5f;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Loading animation for filters */
+        .filter-loading {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .filter-loading::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: loading 1s infinite;
+        }
+        
+        @keyframes loading {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            nav li {
+                margin: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .stories-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-container {
+                gap: 20px;
+            }
+            
+            .stat-item {
+                min-width: 120px;
+                padding: 15px;
+            }
+            
+            .story-filters {
+                gap: 5px;
+            }
+            
+            .filter-btn {
+                padding: 8px 12px;
+                font-size: 14px;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated background -->
+    <div id="landscape-background">
+        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+            <!-- Background elements -->
+            <circle style="fill:#9AF4EF;" cx="256" cy="256" r="256"/>
+            
+            <g style="opacity:0.3;">
+                <path style="fill:#FFFFF4;" d="M407.376,49.583C294.06,79.836,210.577,183.148,210.577,306c0,80.664,36.031,152.869,92.82,201.548    C422.126,485.311,512,381.182,512,256C512,171.264,470.804,96.177,407.376,49.583z"/>
+            </g>
+            
+            <!-- Hills -->
+            <path style="fill:#36B294;" d="M215,214.034c-11.248-9.305-27.5-1.034-36.25-8.534c-11.695-10.024-14.351-12.646-25.031-15.384    c-9.75-2.5-18.578,3.156-27.969-9.366c-6.75-9-13.117-8.089-21.263-6.089s-10.649-0.214-21.612-9.286    c-7.25-6-13.875-8.125-28.875-7.625c-12.651,0.422-22.601-2.382-31.849-5.894c-8.893,19.938-15.340,41.198-18.894,63.438    c36.23,3.803,47.12,2.150,61.243,6.706c15.5,5,166.167,35.5,168.834,34c2.667-1.5,4.436-25.304,4.436-25.304    C222.639,227.962,222.433,220.183,215,214.034z"/>
+            
+            <!-- Trees -->
+            <g class="tree">
+                <g>
+                    <path style="fill:#43AB5F;" d="M454.336,212.935c0,17.581-14.252,31.833-31.833,31.833c-17.581,0-31.833-14.252-31.833-31.833      s14.252-71.625,31.833-71.625C440.084,141.311,454.336,195.354,454.336,212.935z"/>
+                </g>
+                <g>
+                    <path style="fill:#71BE63;" d="M422.503,141.31c-4.413,0-8.616,3.411-12.437,8.791h0.001c16.091,0,29.135,49.464,29.135,65.555      c0,13.997-9.878,25.667-23.038,28.473c2.049,0.414,4.167,0.639,6.338,0.639c17.581,0,31.833-14.252,31.833-31.833      C454.336,195.354,440.083,141.31,422.503,141.31z"/>
+                </g>
+            </g>
+            
+            <!-- Clouds -->
+            <g style="opacity:0.6;" class="cloud">
+                <path style="fill:#FFFFFF;" d="M166.646,141.623c0-10.575,8.573-19.149,19.149-19.149c1.596,0,3.122,0.252,4.604,0.62    c4.997-5.396,12.081-8.827,20.015-8.827c15.108,0,27.355,12.247,27.355,27.355H166.646z"/>
+            </g>
+            <g style="opacity:0.6;" class="cloud">
+                <path style="fill:#FFFFFF;" d="M164.295,65c0-9.442,7.654-17.096,17.096-17.096c1.425,0,2.788,0.225,4.111,0.554    c4.461-4.818,10.786-7.881,17.870-7.881c13.488,0,24.423,10.935,24.423,24.423H164.295z"/>
+            </g>
+            <g style="opacity:0.6;" class="cloud">
+                <path style="fill:#FFFFFF;" d="M400,84.615c0-7.583-6.148-13.731-13.731-13.731c-1.145,0-2.239,0.181-3.302,0.445    c-3.583-3.869-8.663-6.330-14.352-6.330C357.782,65,349,73.782,349,84.615H400z"/>
+            </g>
+            
+            <!-- Hearts floating -->
+            <g class="floating-heart" style="opacity:0.4;">
+                <path style="fill:#e74c3c;" d="M100,150c-5.5,0-10-4.5-10-10s4.5-10,10-10c2.8,0,5.3,1.1,7.1,2.9c1.8-1.8,4.3-2.9,7.1-2.9c5.5,0,10,4.5,10,10s-4.5,10-10,10l-7.1,7.1L100,150z"/>
+            </g>
+            <g class="floating-heart" style="opacity:0.4;">
+                <path style="fill:#e74c3c;" d="M350,100c-4,0-7.3-3.3-7.3-7.3s3.3-7.3,7.3-7.3c2,0,3.8,0.8,5.1,2.1c1.3-1.3,3.1-2.1,5.1-2.1c4,0,7.3,3.3,7.3,7.3s-3.3,7.3-7.3,7.3l-5.1,5.1L350,100z"/>
+            </g>
+            
+            <!-- Dots -->
+            <g class="dot-blk">
+                <circle style="fill:#B0EB81;" cx="195.541" cy="448.667" r="6.667"/>
+                <circle style="fill:#94D75B;" cx="226.667" cy="370.266" r="6.667"/>
+                <circle style="fill:#94D75B;" cx="407.066" cy="282.71" r="6.667"/>
+                <circle style="fill:#71BE63;" cx="295.765" cy="459.333" r="6.667"/>
+                <circle style="fill:#B0EB81;" cx="331.691" cy="418" r="6.667"/>
+                <circle style="fill:#71BE63;" cx="256" cy="427.482" r="6.667"/>
+                <circle style="fill:#71BE63;" cx="144" cy="455.333" r="6.667"/>
+                <circle style="fill:#B0EB81;" cx="150.667" cy="399.047" r="6.667"/>
+                <circle style="fill:#B0EB81;" cx="262.667" cy="345.333" r="6.667"/>
+                <circle style="fill:#94D75B;" cx="95.980" cy="395.713" r="6.667"/>
+                <circle style="fill:#B0EB81;" cx="378.457" cy="389.047" r="6.667"/>
+                <circle style="fill:#B0EB81;" cx="443.002" cy="370.266" r="6.667"/>
+                <circle style="fill:#71BE63;" cx="319.543" cy="382.38" r="6.667"/>
+                <circle style="fill:#71BE63;" cx="378.457" cy="433.548" r="6.667"/>
+                <circle style="fill:#71BE63;" cx="398.667" cy="352" r="6.667"/>
+                <circle style="fill:#71BE63;" cx="443.002" cy="313.281" r="6.667"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- Page content -->
+    <header>
+        <div class="header-content">
+            <div class="logo">Paws &amp; Claws Adoption</div>
+            <nav>
+                <ul>
+                      <li><a href="shelter.html">adoption</a></li>
+                    <li><a href="gallrey.htm">Gallery</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="story.html">stories</a></li>
+                    <li><a href="adoptcontact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="hero">
+                <h1>Success Stories That Warm the Heart</h1>
+                <p>Discover the incredible journeys of rescued pets who found their forever families. Each story is a testament to the power of love, patience, and second chances.</p>
+                
+                <div class="stats-container">
+                    <div class="stat-item pulse">
+                        <span class="stat-number">1,247</span>
+                        <div class="stat-label">Happy Adoptions</div>
+                    </div>
+                    <div class="stat-item pulse">
+                        <span class="stat-number">5</span>
+                        <div class="stat-label">Years of Service</div>
+                    </div>
+                    <div class="stat-item pulse">
+                        <span class="stat-number">98%</span>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                    <div class="stat-item pulse">
+                        <span class="stat-number">24</span>
+                        <div class="stat-label">Featured Stories</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="stories-section" id="success-stories">
+                <h2 class="section-title">Heartwarming Success Stories</h2>
+                
+                <div class="story-filters">
+                    <button class="filter-btn active" data-filter="all">All Stories (24)</button>
+                    <button class="filter-btn" data-filter="dog">Dogs (8)</button>
+                    <button class="filter-btn" data-filter="puppy">Puppies (4)</button>
+                    <button class="filter-btn" data-filter="cat">Cats (6)</button>
+                    <button class="filter-btn" data-filter="kitten">Kittens (3)</button>
+                    <button class="filter-btn" data-filter="small">Small Animals (2)</button>
+                    <button class="filter-btn" data-filter="bird">Birds (1)</button>
+                    <button class="filter-btn" data-filter="featured">Featured (6)</button>
+                </div>
+                
+                <div class="stories-grid">
+                    <!-- Story 1 - Featured Dog -->
+                    <div class="story-card" data-story-type="dog" data-featured="true">
+                        <div class="story-header">
+                            <div class="featured-badge">⭐ Featured</div>
+                            <div class="before-after-container">
+                                <div class="before-image">
+                                    <img src="https://images.pexels.com/photos/1108099/pexels-photo-1108099.jpeg?auto=compress&cs=tinysrgb&w=300&h=250&fit=crop" alt="Buddy before adoption">
+                                    <div class="image-label before-label">Before</div>
+                                </div>
+                                <div class="after-image">
+                                    <img src="https://images.pexels.com/photos/1254140/pexels-photo-1254140.jpeg?auto=compress&cs=tinysrgb&w=300&h=250&fit=crop" alt="Buddy after adoption">
+                                    <div class="image-label after-label">After</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="story-content">
+                            <div class="pet-name">Buddy</div>
+                            <div class="pet-breed">Golden Retriever</div>
+                            <div class="story-meta">
+                                <div class="meta-item">📅 Adopted: Jan 15, 2024</div>
+                                <div class="meta-item">📍 Portland, OR</div>
+                                <div class="meta-item">⚧ Male, 2 years</div>
+                            </div>
+                            <div class="story-preview">
+                                "From a scared, abandoned pup to our family's adventure companion..."
+                            </div>
+                            <div class="story-full">
+                                When we first met Buddy at the shelter, he was cowering in the corner of his kennel, afraid of every sound and movement. He had been found wandering the streets, malnourished and scared. The shelter staff told us he had been there for three months with no interest from potential adopters. But something about his gentle eyes spoke to us. We decided to give him a chance, and it was the best decision we ever made. With patience, love, and lots of treats, Buddy slowly came out of his shell. Now, six months later, he's the most confident and joyful dog you could imagine. He loves hiking with us every weekend, has learned to surf at the beach, and even helps comfort other rescue dogs at the local shelter. Buddy didn't just find a home with us - he found his purpose.
+                            </div>
+                            <div class="owner-info">
+                                <div class="owner-name">Sarah & Mike Johnson</div>
+                                <div class="adoption-date">Forever family since January 2024</div>
+                            </div>
+                            <div class="story-actions">
+                                <button class="read-more-btn">Read Full Story</button>
+                                <div class="rating">
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Story 2 - Cat -->
+                    <div class="story-card" data-story-type="cat">
+                        <div class="story-header">
+                            <div class="before-after-container">
+                                <div class="before-image">
+                                    <img src="https://images.pexels.com/photos/2071882/pexels-photo-2071882.jpeg?auto=compress&cs=tinysrgb&w=300&h=250&fit=crop" alt="Luna before adoption">
+                                    <div class="image-label before-label">Before</div>
+                                </div>
+                                <div class="after-image">
+                                    <img src="https://images.pexels.com/photos/1170986/pexels-photo-1170986.jpeg?auto=compress&cs=tinysrgb&w=300&h=250&fit=crop" alt="Luna after adoption">
+                                    <div class="image-label after-label">After</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="story-content">
+                            <div class="pet-name">Luna</div>
+                            <div class="pet-breed">Siamese Mix</div>
+                            <div class="story-meta">
+                                <div class="meta-item">📅 Adopted: Feb 20, 2024</div>
+                                <div class="meta-item">📍 Seattle, WA</div>
+                                <div class="meta-item">⚧ Female, 7 years</div>
+                            </div>
+                            <div class="story-preview">
+                                "A senior cat who had been returned multiple times finally found her throne..."
+                            </div>
+                            <div class="story-full">
+                                Luna came to us as a seven-year-old cat who had been returned to the shelter three times. Previous families said she was "too independent" or "not affectionate enough." But we saw something special in this dignified senior lady. Luna needed time to trust, and we were willing to give her all the time she needed. It took two months before she would even sit in the same room as us, and another month before she allowed pets. But now? She's the undisputed queen of our home. She has her favorite sunny spot by the window, her own heated bed, and she greets us at the door every evening. Luna has taught us that senior pets aren't "damaged goods" - they're experienced souls who know exactly what they want: a quiet, loving home where they can be themselves.
+                            </div>
+                            <div class="owner-info">
+                                <div class="owner-name">Emma Chen</div>
+                                <div class="adoption-date">Forever family since February 2024</div>
+                            </div>
+                            <div class="story-actions">
+                                <button class="read-more-btn">Read Full Story</button>
+                                <div class="rating">
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Story 3 - Featured Puppy -->
+                    <div class="story-card" data-story-type="puppy" data-featured="true">
+                        <div class="story-header">
+                            <div class="featured-badge">⭐ Featured</div>
+                            <div class="before-after-container">
+                                <div class="before-image">
+                                    <img src="https://images.pexels.com/photos/1851164/pexels-photo-1851164.jpeg?auto=compress&cs=tinysrgb&w=300&h=250&fit=crop" alt="Max before adoption">
+                                    <div class="image-label before-label">Before</div>
+                                </div>
+                                <div class="after-image">
+                                    <img src="https://images.pexels.com/photos/1805164/pexels-photo-1805164.jpeg?auto=compress&cs=tinysrgb&w=300&h=250&fit=crop" alt="Max after adoption">
+                                    <div class="image-label after-label">After</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="story-content">
+                            <div class="pet-name">Max</div>
+                            <div class="pet-breed">Labrador Mix</div>
+                            <div class="story-meta">
+                                <div class="meta-item">📅 Adopted: Dec 10, 2023</div>
+                                <div class="meta-item">📍 Denver, CO</div>
+                                <div class="meta-item">⚧ Male, 8 months</div>
+                            </div>
+                            <div class="story-preview">
+                                "The smallest puppy in his litter became our family's biggest blessing..."
+                            </div>
+                            <div class="story-full">
+                                Max was the runt of his litter, barely half the size of his siblings when they arrived at the shelter. He needed round-the-clock care, bottle feeding, and constant monitoring. Many families passed him by, wanting a "healthier" puppy. But our kids, ages 8 and 10, fell in love with this tiny fighter immediately. We brought Max home when he was just 12 weeks old and weighing only 3 pounds. The first few weeks were challenging - sleepless nights, vet visits, and careful monitoring of his growth. But Max was determined to thrive. Our children learned so much about responsibility, compassion, and perseverance through caring for him. Now, at 8 months old, Max has grown into a beautiful, healthy 45-pound dog who's the perfect playmate for our kids. He's taught our family that the smallest packages often contain the biggest hearts.
+                            </div>
+                            <div class="owner-info">
+                                <div class="owner-name">The Rodriguez Family</div>
+                                <div class="adoption-date">Forever family since December 2023</div>
+                            </div>
+                            <div class="story-actions">
+                                <button class="read-more-btn">Read Full Story</button>
+                                <div class="rating">
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Story 4 - Kitten -->
+                    <div class="story-card" data-story-type="kitten">
+                        <div class="story-header">
+                            <div class="before-after-container">
+                                <div class="before-image">
+                                    <img src="https://images.pexels.com/photos/1183434/pexels-photo-1183434.jpeg?auto=compress&cs=tinysrgb&w=300&h=250&fit=crop" alt="Whiskers before adoption">
+                                    <div class="image-label before-label">Before</div>
+                                </div>
+                                <div class="after-image">
+                                    <img src="https://images.pexels.com/photos/1741205/pexels-photo-1741205.jpeg?auto=compress&cs=tinysrgb&w=300&h=250&fit=crop" alt="Whiskers after adoption">
+                                    <div class="image-label after-label">After</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="story-content">
+                            <div class="pet-name">Whiskers</div>
+                            <div class="pet-breed">Tabby</div>
+                            <div class="story-meta">
+                                <div class="meta-item">📅 Adopted: Mar 5, 2024</div>
+                                <div class="meta-item">📍 San Francisco, CA</div>
+                                <div class="meta-item">⚧ Male, 6 months</div>
+                            </div>
+                            <div class="story-preview">
+                                "From feral kitten to the perfect work-from-home companion..."
+                            </div>
+                            <div class="story-full">
+                                Whiskers was part of a feral colony that was trapped for spay/neuter services. At just 8 weeks old, he was the only kitten young enough to potentially be socialized. Even so, he spent his first month at the shelter hiding and hissing at anyone who approached. The shelter staff warned me that he might never become a lap cat, but I was determined to give him a chance. Working from home gave me the perfect opportunity to slowly gain his trust. I started by simply sitting near his hiding spots, reading aloud during my work calls so he could get used to my voice. After weeks of patience, he finally approached me for food. Then came the first tentative head bump, the first purr, and eventually, the first time he curled up on my lap during a video conference. Now, Whiskers is my constant office companion, always ready to "help" with my keyboard and provide purr therapy during stressful workdays.
+                            </div>
+                            <div class="owner-info">
+                                <div class="owner-name">David Park</div>
+                                <div class="adoption-date">Forever family since March 2024</div>
+                            </div>
+                            <div class="story-actions">
+                                <button class="read-more-btn">Read Full Story</button>
+                                <div class="rating">
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Story 5 - Featured Bird -->
+                    <div class="story-card" data-story-type="bird" data-featured="true">
+                        <div class="story-header">
+                            <div class="featured-badge">⭐ Featured</div>
+                            <div class="before-after-container">
+                                <div class="before-image">
+                                    <img src="https://images.pexels.com/photos/349758/pexels-photo-349758.jpeg?auto=compress&cs=tinysrgb&w=300&h=250&fit=crop" alt="Sky before adoption">
+                                    <div class="image-label before-label">Before</div>
+                                </div>
+                                <div class="after-image">
+                                    <img src="https://images.pexels.com/photos/1661179/pexels-photo-1661179.jpeg?auto=compress&cs=tinysrgb&w=300&h=250&fit=crop" alt="Sky after adoption">
+                                    <div class="image-label after-label">After</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="story-content">
+                            <div class="pet-name">Sky</div>
+                            <div class="pet-breed">Parakeet</div>
+                            <div class="story-meta">
+                                <div class="meta-item">📅 Adopted: Nov 28, 2023</div>
+                                <div class="meta-item">📍 Austin, TX</div>
+                                <div class="meta-item">⚧ Female, 3 years</div>
+                            </div>
+                            <div class="story-preview">
+                                "Bringing song and joy back to a quiet home after loss..."
+                            </div>
+                            <div class="story-full">
+                                After losing my husband of 40 years, my home became unbearably quiet. Friends suggested getting a pet, but I wasn't sure I was ready for the responsibility of a dog or cat. Then I met Sky at the shelter's small animal section. She had been surrendered when her elderly owner moved to assisted living. Sky was quiet and seemed as lonely as I felt. The shelter staff said she used to be very vocal and social, but had become withdrawn since arriving. I decided we could heal together. It took several weeks, but slowly Sky began to sing again. First just little chirps, then full songs. Now she greets me every morning with "Good morning, beautiful!" - a phrase I taught her that my husband used to say to me. Sky has brought music and joy back into my life. She's proof that sometimes the smallest companions can make the biggest difference in healing a broken heart.
+                            </div>
+                            <div class="owner-info">
+                                <div class="owner-name">Margaret Thompson</div>
+                                <div class="adoption-date">Forever family since November 2023</div>
+                            </div>
+                            <div class="story-actions">
+                                <button class="read-more-btn">Read Full Story</button>
+                                <div class="rating">
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Story 6 - Small Animal -->
+                    <div class="story-card" data-story-type="small">
+                        <div class="story-header">
+                            <div class="before-after-container">
+                                <div class="before-image">
+                                    <img src="https://images.pexels.com/photos/326012/pexels-photo-326012.jpeg?auto=compress&cs=tinysrgb&w=300&h=250&fit=crop" alt="Cotton before adoption">
+                                    <div class="image-label before-label">Before</div>
+                                </div>
+                                <div class="after-image">
+                                    <img src="https://images.pexels.com/photos/372166/pexels-photo-372166.jpeg?auto=compress&cs=tinysrgb&w=300&h=250&fit=crop" alt="Cotton after adoption">
+                                    <div class="image-label after-label">After</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="story-content">
+                            <div class="pet-name">Cotton</div>
+                            <div class="pet-breed">Holland Lop Rabbit</div>
+                            <div class="story-meta">
+                                <div class="meta-item">📅 Adopted: Jan 30, 2024</div>
+                                <div class="meta-item">📍 Phoenix, AZ</div>
+                                <div class="meta-item">⚧ Male, 1 year</div>
+                            </div>
+                            <div class="story-preview">
+                                "Our daughter's first pet taught the whole family about gentle care..."
+                            </div>
+                            <div class="story-full">
+                                Cotton was our 8-year-old daughter's first pet, and we weren't sure what to expect. We had researched rabbit care extensively, but nothing quite prepares you for the reality of a house rabbit! Cotton came to us from a family who could no longer care for him, and he was quite shy at first. Our daughter, Emma, was so patient with him. She would sit quietly by his pen, reading to him and offering him treats. Slowly, Cotton began to trust her, then the whole family. Now he's completely litter trained, has free run of our living room, and loves to play hide and seek with the kids. He's even learned some tricks - he can sit, spin, and come when called! Cotton has taught our family so much about gentle care, responsibility, and the joy that comes from earning an animal's trust. He even has his own Instagram account with over 500 followers who love seeing his daily adventures!
+                            </div>
+                            <div class="owner-info">
+                                <div class="owner-name">The Wilson Family</div>
+                                <div class="adoption-date">Forever family since January 2024</div>
+                            </div>
+                            <div class="story-actions">
+                                <button class="read-more-btn">Read Full Story</button>
+                                <div class="rating">
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional stories for filtering demo -->
+                    <!-- Story 7 - Dog -->
+                    <div class="story-card" data-story-type="dog">
+                        <div class="story-header">
+                            <div class="before-after-container">
+                                <div class="before-image">
+                                    <img src="https://images.pexels.com/photos/1390361/pexels-photo-1390361.jpeg?auto=compress&cs=tinysrgb&w=300&h=250&fit=crop" alt="Rex before adoption">
+                                    <div class="image-label before-label">Before</div>
+                                </div>
+                                <div class="after-image">
+                                    <img src="https://images.pexels.com/photos/1629781/pexels-photo-1629781.jpeg?auto=compress&cs=tinysrgb&w=300&h=250&fit=crop" alt="Rex after adoption">
+                                    <div class="image-label after-label">After</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="story-content">
+                            <div class="pet-name">Rex</div>
+                            <div class="pet-breed">German Shepherd</div>
+                            <div class="story-meta">
+                                <div class="meta-item">📅 Adopted: Apr 12, 2024</div>
+                                <div class="meta-item">📍 Chicago, IL</div>
+                                <div class="meta-item">⚧ Male, 4 years</div>
+                            </div>
+                            <div class="story-preview">
+                                "A loyal guardian who found his purpose protecting our family..."
+                            </div>
+                            <div class="story-full">
+                                Rex came to us as a 4-year-old German Shepherd who had been surrendered due to his family's housing situation. He was well-trained but clearly missed having a job to do. As an active family with two teenagers, we thought Rex might be perfect for us. From day one, Rex appointed himself as our family's protector. He walks the perimeter of our yard each morning, escorts the kids to the bus stop, and has an uncanny ability to sense when someone in the family needs comfort. Rex has brought such a sense of security and love to our home. He's not just our pet - he's our guardian angel with four paws.
+                            </div>
+                            <div class="owner-info">
+                                <div class="owner-name">The Martinez Family</div>
+                                <div class="adoption-date">Forever family since April 2024</div>
+                            </div>
+                            <div class="story-actions">
+                                <button class="read-more-btn">Read Full Story</button>
+                                <div class="rating">
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Story 8 - Featured Cat -->
+                    <div class="story-card" data-story-type="cat" data-featured="true">
+                        <div class="story-header">
+                            <div class="featured-badge">⭐ Featured</div>
+                            <div class="before-after-container">
+                                <div class="before-image">
+                                    <img src="https://images.pexels.com/photos/1276553/pexels-photo-1276553.jpeg?auto=compress&cs=tinysrgb&w=300&h=250&fit=crop" alt="Mittens before adoption">
+                                    <div class="image-label before-label">Before</div>
+                                </div>
+                                <div class="after-image">
+                                    <img src="https://images.pexels.com/photos/1543793/pexels-photo-1543793.jpeg?auto=compress&cs=tinysrgb&w=300&h=250&fit=crop" alt="Mittens after adoption">
+                                    <div class="image-label after-label">After</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="story-content">
+                            <div class="pet-name">Mittens</div>
+                            <div class="pet-breed">Maine Coon Mix</div>
+                            <div class="story-meta">
+                                <div class="meta-item">📅 Adopted: May 8, 2024</div>
+                                <div class="meta-item">📍 Boston, MA</div>
+                                <div class="meta-item">⚧ Female, 3 years</div>
+                            </div>
+                            <div class="story-preview">
+                                "A gentle giant who became our therapy cat..."
+                            </div>
+                            <div class="story-full">
+                                Mittens is a beautiful Maine Coon mix who came to the shelter when her elderly owner passed away. At 15 pounds, she's a gentle giant with the softest fur and the most patient temperament. We adopted her to be a companion for our son who has autism. Mittens seemed to understand her special role immediately. She has an incredible ability to sense when our son is feeling overwhelmed and will quietly appear by his side, offering her calming presence. She sits patiently during his homework time, purrs softly when he's upset, and has even learned to fetch his comfort items when he's having a difficult day. Mittens isn't just our pet - she's our family's therapy cat and our son's best friend.
+                            </div>
+                            <div class="owner-info">
+                                <div class="owner-name">The Anderson Family</div>
+                                <div class="adoption-date">Forever family since May 2024</div>
+                            </div>
+                            <div class="story-actions">
+                                <button class="read-more-btn">Read Full Story</button>
+                                <div class="rating">
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="no-stories-message">
+                    <h3>No Stories Found</h3>
+                    <p>We couldn't find any success stories matching your selected filter. Please try another category to discover more heartwarming tales!</p>
+                </div>
+            </section>
+
+            <section class="cta-section">
+                <h2>Ready to Create Your Own Success Story?</h2>
+                <p>Browse our available pets and find your perfect companion. Every adoption creates a lifetime of love and happiness.</p>
+                <div class="cta-buttons">
+                    <a href="shelter.html" class="cta-button">View Available Pets</a>
+                    <a href="adoptcontact.html" class="cta-button secondary">Share Your Story</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>© 2024 Paws &amp; Claws Adoption Center. All rights reserved. Made with ❤️ for animals in need.</p>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="#">Adoption Process</a>
+                <a href="#">Volunteer</a>
+                <a href="#">Donate</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Wait for DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Background animations
+            gsap.utils.toArray('.cloud').forEach(cloud => {
+                gsap.set(cloud, {x: -100});
+                gsap.to(cloud, {
+                    x: 600,
+                    duration: 25 + (Math.random() * 15),
+                    repeat: -1,
+                    ease: "none"
+                });
+            });
+            
+            gsap.utils.toArray('.tree').forEach(tree => {
+                gsap.to(tree, {
+                    rotation: 3,
+                    duration: 3 + (Math.random() * 2),
+                    transformOrigin: "center bottom",
+                    yoyo: true,
+                    repeat: -1,
+                    ease: "sine.inOut"
+                });
+            });
+            
+            gsap.utils.toArray('.floating-heart').forEach(heart => {
+                gsap.to(heart, {
+                    y: -20,
+                    x: 10,
+                    rotation: 10,
+                    duration: 2 + (Math.random() * 2),
+                    yoyo: true,
+                    repeat: -1,
+                    ease: "sine.inOut"
+                });
+            });
+            
+            gsap.utils.toArray('.dot-blk circle').forEach(dot => {
+                gsap.to(dot, {
+                    opacity: 0.3,
+                    scale: 1.2,
+                    duration: 1.5 + (Math.random() * 2),
+                    yoyo: true,
+                    repeat: -1,
+                    ease: "sine.inOut"
+                });
+            });
+            
+            // Animate story cards on page load
+            const storyCards = document.querySelectorAll('.story-card');
+            gsap.set(storyCards, { opacity: 0, y: 50, scale: 0.9 });
+            
+            gsap.to(storyCards, {
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                duration: 0.8,
+                stagger: 0.1,
+                ease: "back.out(1.7)",
+                delay: 0.3
+            });
+            
+            // Animate stats
+            gsap.utils.toArray('.stat-number').forEach(stat => {
+                const finalValue = stat.textContent;
+                const isPercentage = finalValue.includes('%');
+                const numericValue = parseInt(finalValue.replace(/[^\d]/g, ''));
+                
+                gsap.set(stat, { textContent: '0' });
+                gsap.to(stat, {
+                    textContent: numericValue,
+                    duration: 2,
+                    ease: "power2.out",
+                    snap: { textContent: 1 },
+                    onUpdate: function() {
+                        const currentValue = Math.round(this.targets()[0].textContent);
+                        if (isPercentage) {
+                            stat.textContent = currentValue + '%';
+                        } else if (numericValue > 1000) {
+                            stat.textContent = currentValue.toLocaleString();
+                        } else {
+                            stat.textContent = currentValue;
+                        }
+                    },
+                    delay: 0.5
+                });
+            });
+            
+            // Filter functionality
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const noStoriesMessage = document.querySelector('.no-stories-message');
+            let isFiltering = false;
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    if (isFiltering) return;
+                    
+                    const filter = button.getAttribute('data-filter');
+                    
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    // Add loading effect
+                    button.classList.add('filter-loading');
+                    isFiltering = true;
+                    
+                    // Filter stories
+                    filterStories(filter).then(() => {
+                        button.classList.remove('filter-loading');
+                        isFiltering = false;
+                    });
+                });
+            });
+            
+            async function filterStories(filter) {
+                // Animate out
+                gsap.to(storyCards, {
+                    opacity: 0,
+                    y: 20,
+                    scale: 0.95,
+                    duration: 0.4,
+                    stagger: 0.03,
+                    onComplete: function() {
+                        // Filter logic
+                        let hasVisibleStories = false;
+                        
+                        storyCards.forEach(card => {
+                            const storyType = card.getAttribute('data-story-type');
+                            const isFeatured = card.getAttribute('data-featured') === 'true';
+                            
+                            let shouldShow = false;
+                            
+                            if (filter === 'all') {
+                                shouldShow = true;
+                            } else if (filter === 'featured') {
+                                shouldShow = isFeatured;
+                            } else {
+                                shouldShow = storyType === filter;
+                            }
+                            
+                            if (shouldShow) {
+                                card.classList.remove('hidden');
+                                hasVisibleStories = true;
+                            } else {
+                                card.classList.add('hidden');
+                            }
+                        });
+                        
+                        // Show/hide no stories message
+                        if (hasVisibleStories) {
+                            noStoriesMessage.classList.remove('show');
+                        } else {
+                            noStoriesMessage.classList.add('show');
+                        }
+                        
+                        // Animate in visible cards
+                        const visibleCards = document.querySelectorAll('.story-card:not(.hidden)');
+                        gsap.fromTo(visibleCards, 
+                            { opacity: 0, y: 30, scale: 0.9 },
+                            {
+                                opacity: 1,
+                                y: 0,
+                                scale: 1,
+                                duration: 0.6,
+                                stagger: 0.08,
+                                ease: "back.out(1.7)"
+                            }
+                        );
+                    }
+                });
+                
+                return new Promise(resolve => {
+                    setTimeout(resolve, 800);
+                });
+            }
+            
+            // Read more functionality
+            const readMoreButtons = document.querySelectorAll('.read-more-btn');
+            readMoreButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const storyCard = button.closest('.story-card');
+                    const storyPreview = storyCard.querySelector('.story-preview');
+                    const storyFull = storyCard.querySelector('.story-full');
+                    
+                    if (storyFull.classList.contains('expanded')) {
+                        // Collapse
+                        gsap.to(storyFull, {
+                            height: 0,
+                            opacity: 0,
+                            duration: 0.3,
+                            onComplete: () => {
+                                storyFull.classList.remove('expanded');
+                                storyPreview.style.display = 'block';
+                                button.textContent = 'Read Full Story';
+                            }
+                        });
+                    } else {
+                        // Expand
+                        storyPreview.style.display = 'none';
+                        storyFull.classList.add('expanded');
+                        
+                        gsap.fromTo(storyFull, 
+                            { height: 0, opacity: 0 },
+                            { 
+                                height: 'auto', 
+                                opacity: 1, 
+                                duration: 0.5,
+                                ease: "power2.out"
+                            }
+                        );
+                        
+                        button.textContent = 'Show Less';
+                    }
+                });
+            });
+            
+            // Card hover animations
+            storyCards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    if (!card.classList.contains('hidden')) {
+                        gsap.to(card, {
+                            y: -15,
+                            scale: 1.02,
+                            duration: 0.3,
+                            ease: "power2.out"
+                        });
+                    }
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    if (!card.classList.contains('hidden')) {
+                        gsap.to(card, {
+                            y: 0,
+                            scale: 1,
+                            duration: 0.3,
+                            ease: "power2.out"
+                        });
+                    }
+                });
+            });
+            
+            // Smooth scroll for CTA button
+            const ctaButtons = document.querySelectorAll('a[href^="#"]');
+            ctaButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = button.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        gsap.to(window, {
+                            duration: 1,
+                            scrollTo: targetElement,
+                            ease: "power2.inOut"
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

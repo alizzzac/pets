@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Shelter Contact</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/MotionPathPlugin.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow-x: hidden;
+            color: #2a6b5f;
+            background: linear-gradient(to bottom, #9AF4EF 0%, #36B294 100%);
+            min-height: 100vh;
+        }
+        
+        /* Background container */
+        #landscape-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.7;
+        }
+        
+        /* Header styles */
+        header {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2a6b5f;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin-left: 25px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #2a6b5f;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #36B294;
+        }
+        
+        /* Main content */
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 20px 0 40px;
+        }
+        
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            color: #2a6b5f;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+        
+        /* Contact form styles */
+        .contact-form {
+            margin: 40px 0;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2a6b5f;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0f2ef;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #2a6b5f;
+            outline: none;
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background: #2a6b5f;
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: block;
+            margin: 40px auto 20px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .submit-btn:hover {
+            background: #36B294;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Contact info */
+        .contact-info {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #e0f2ef;
+        }
+        
+        .contact-info h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #2a6b5f;
+        }
+        
+        .contact-details {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .contact-item i {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #2a6b5f;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            margin: 0 15px;
+            color: #2a6b5f;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Success message */
+        .success-message {
+            text-align: center;
+            padding: 30px;
+            background: #e8f5e9;
+            border-radius: 12px;
+            margin-top: 20px;
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .success-message h3 {
+            color: #2a6b5f;
+            margin-bottom: 15px;
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            nav li {
+                margin: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .container {
+                padding: 20px;
+                margin: 20px auto;
+            }
+            
+            .contact-details {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated background -->
+    <div id="landscape-background">
+        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+            <!-- Background elements -->
+            <circle style="fill:#9AF4EF;" cx="256" cy="256" r="256"/>
+            
+            <g style="opacity:0.3;">
+                <path style="fill:#FFFFF4;" d="M407.376,49.583C294.06,79.836,210.577,183.148,210.577,306c0,80.664,36.031,152.869,92.82,201.548    C422.126,485.311,512,381.182,512,256C512,171.264,470.804,96.177,407.376,49.583z"/>
+            </g>
+            
+            <!-- Hills -->
+            <path style="fill:#36B294;" d="M215,214.034c-11.248-9.305-27.5-1.034-36.25-8.534c-11.695-10.024-14.351-12.646-25.031-15.384    c-9.75-2.5-18.578,3.156-27.969-9.366c-6.75-9-13.117-8.089-21.263-6.089s-10.649-0.214-21.612-9.286    c-7.25-6-13.875-8.125-28.875-7.625c-12.651,0.422-22.601-2.382-31.849-5.894c-8.893,19.938-15.340,41.198-18.894,63.438    c36.23,3.803,47.12,2.150,61.243,6.706c15.5,5,166.167,35.5,168.834,34c2.667-1.5,4.436-25.304,4.436-25.304    C222.639,227.962,222.433,220.183,215,214.034z"/>
+            
+            <g style="opacity:0.4;">
+                <path style="fill:#FFFFF4;" d="M358.667,306c0,56.513,39.963,103.67,93.165,114.815C489.354,376.277,512,318.795,512,256    c0-22.041-2.789-43.43-8.027-63.837c-8.98-2.201-18.314-3.496-27.973-3.496C411.199,188.667,358.667,241.198,358.667,306z"/>
+            </g>
+            
+            <!-- Trees -->
+            <g class="tree">
+                <g>
+                    <path style="fill:#43AB5F;" d="M454.336,212.935c0,17.581-14.252,31.833-31.833,31.833c-17.581,0-31.833-14.252-31.833-31.833      s14.252-71.625,31.833-71.625C440.084,141.311,454.336,195.354,454.336,212.935z"/>
+                </g>
+                <g>
+                    <path style="fill:#71BE63;" d="M422.503,141.31c-4.413,0-8.616,3.411-12.437,8.791h0.001c16.091,0,29.135,49.464,29.135,65.555      c0,13.997-9.878,25.667-23.038,28.473c2.049,0.414,4.167,0.639,6.338,0.639c17.581,0,31.833-14.252,31.833-31.833      C454.336,195.354,440.083,141.31,422.503,141.31z"/>
+                </g>
+            </g>
+            
+            <!-- Clouds -->
+            <g style="opacity:0.6;" class="cloud">
+                <path style="fill:#FFFFFF;" d="M166.646,141.623c0-10.575,8.573-19.149-19.149-19.149c1.596,0,3.122,0.252,4.604,0.62    c4.997-5.396,12.081-8.827,20.015-8.827c15.108,0,27.355,12.247,27.355,27.355H166.646z"/>
+            </g>
+            <g style="opacity:0.6;" class="cloud">
+                <path style="fill:#FFFFFF;" d="M164.295,65c0-9.442,7.654-17.096-17.096-17.096c1.425,0,2.788,0.225,4.111,0.554    c4.461-4.818,10.786-7.881,17.870-7.881c13.488,0,24.423,10.935,24.423,24.423H164.295z"/>
+            </g>
+            <g style="opacity:0.6;" class="cloud">
+                <path style="fill:#FFFFFF;" d="M400,84.615c0-7.583-6.148-13.731-13.731-13.731c-1.145,0-2.239,0.181-3.302,0.445    c-3.583-3.869-8.663-6.330-14.352-6.330C357.782,65,349,73.782,349,84.615H400z"/>
+            </g>
+            
+            <!-- Ground -->
+            <path style="fill:#00A07D;" d="M263.878,248c-6.73,0-7.852-6.655-8.512-8c-7.366-15-16.283-8-30.913-8    c-11.438,0-13.776-16.667-20.160-16c-6.384,0.667-16.669,11.333-25.536,8c-12.724-4.784-13.123-12-25.537-16    c-10.954-3.530-20.216-1-25.537-8c-10.359-13.630-17.822,1.25-34.049-8c-16.503-9.408-21.635,8-34.048,8    c-13.041,0-8.513-16-25.537-16c-9.644,0-15.328,11.760-27.526,15.085C2.303,217.397,0,236.428,0,256    c0,10.092,0.658,20.027,1.810,29.813c3.915,3.633,8.148,6.828,12.393,8.651C29.422,301,349,306.615,349,306.615V280    c-23.409,0-23.409-16-42.561-16C280.636,264,283.030,248,263.878,248z"/>
+            
+            <!-- Grass -->
+            <path style="fill:#94D75B;" d="M107,433.548l237-126.934l-6-12.948c-57.385,0-156.966-58.334-338-37.667    c0,63.767,23.368,122.040,61.938,166.856C86.164,428.642,107,433.548,107,433.548z"/>
+            <path style="fill:#B0EB81;" d="M338,293.667c-52.623,0-140.781-49.009-294.643-41.213    c136.795,0.118,220.685,61.353,263.643,61.353l12-4.476l19.357-14.892L338,293.667z"/>
+            
+            <!-- More Clouds -->
+            <g class="cloud">
+                <path style="fill:#FFFFFF;" d="M180.261,119.675c-2.303,0-4.479,0.453-6.565,1.111c-6.607-9.498-17.568-15.743-30.014-15.743    s-23.407,6.245-30.014,15.743c-2.086-0.658-4.262-1.111-6.565-1.111c-12.121,0-21.948,9.826-21.948,21.948h117.054    C202.208,129.502,192.382,119.675,180.261,119.675z"/>
+            </g>
+            <g class="cloud">
+                <path style="fill:#FFFFFF;" d="M352,99.333c-2.518,0-4.898,0.496-7.179,1.215c-7.225-10.386-19.210-17.215-32.821-17.215    s-25.596,6.829-32.821,17.215c-2.281-0.719-4.661-1.215-7.179-1.215c-13.255,0-24,10.745-24,24h128    C376,110.078,365.255,99.333,352,99.333z"/>
+            </g>
+            <g class="cloud">
+                <path style="fill:#FFFFFF;" d="M184.705,83.333c0-14.175,11.491-25.667-25.667-25.667c2.139,0-4.185,0.338-6.172,0.832    c6.697-7.233,16.193-11.832,26.828-11.832c20.250,0,36.667,16.416,36.667,36.667H184.705z"/>
+            </g>
+            
+            <!-- Background Hill -->
+            <path style="fill:#71BE63;" d="M22.667,361.284C62.823,450.136,152.158,512,256,512c141.385,0,256-114.615,256-256    c0-2.672-0.120-5.314-0.201-7.966C353.492,248.760,281.706,360,22.667,360V361.284z"/>
+            
+            <!-- Dots -->
+            <g class="dot-blk">
+                <circle style="fill:#B0EB81;" cx="195.541" cy="448.667" r="6.667"/>
+                <circle style="fill:#94D75B;" cx="226.667" cy="370.266" r="6.667"/>
+                <circle style="fill:#94D75B;" cx="407.066" cy="282.71" r="6.667"/>
+                <circle style="fill:#71BE63;" cx="295.765" cy="459.333" r="6.667"/>
+                <circle style="fill:#B0EB81;" cx="331.691" cy="418" r="6.667"/>
+                <circle style="fill:#71BE63;" cx="256" cy="427.482" r="6.667"/>
+                <circle style="fill:#71BE63;" cx="144" cy="455.333" r="6.667"/>
+                <circle style="fill:#B0EB81;" cx="150.667" cy="399.047" r="6.667"/>
+                <circle style="fill:#B0EB81;" cx="262.667" cy="345.333" r="6.667"/>
+                <circle style="fill:#94D75B;" cx="95.980" cy="395.713" r="6.667"/>
+                <circle style="fill:#B0EB81;" cx="378.457" cy="389.047" r="6.667"/>
+                <circle style="fill:#B0EB81;" cx="443.002" cy="370.266" r="6.667"/>
+                <circle style="fill:#71BE63;" cx="319.543" cy="382.38" r="6.667"/>
+                <circle style="fill:#71BE63;" cx="378.457" cy="433.548" r="6.667"/>
+                <circle style="fill:#71BE63;" cx="398.667" cy="352" r="6.667"/>
+                <circle style="fill:#71BE63;" cx="443.002" cy="313.281" r="6.667"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- Page content -->
+    <header>
+        <div class="header-content">
+            <div class="logo">Paws &amp; Claws Shelter</div>
+            <nav>
+                <ul>
+                   <li><a href="shelter.html">adoption</a></li>
+                    <li><a href="gallrey.htm">Gallery</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="story.html">stories</a></li>
+                    <li><a href="adoptcontact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="hero">
+                <h1>Contact Our Animal Shelter</h1>
+                <p>We're here to help! Whether you're interested in adoption, volunteering, or have questions about our services, reach out to us using the form below.</p>
+            </section>
+
+            <section class="contact-form" id="contact-form">
+                <form id="shelter-contact-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Select a subject</option>
+                            <option value="adoption">Adoption Inquiry</option>
+                            <option value="volunteer">Volunteering</option>
+                            <option value="donation">Donation</option>
+                            <option value="surrender">Animal Surrender</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+                
+                <div class="success-message" id="success-message">
+                    <h3>Thank You for Contacting Us!</h3>
+                    <p>Your message has been received. We'll get back to you as soon as possible.</p>
+                </div>
+                
+                <div class="contact-info">
+                    <h3>Other Ways to Reach Us</h3>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i>📧</i>
+                            <span>Email</span>
+                            <strong>contact@pawsclaws.org</strong>
+                        </div>
+                        <div class="contact-item">
+                            <i>📞</i>
+                            <span>Phone</span>
+                            <strong>(555) 123-4567</strong>
+                        </div>
+                        <div class="contact-item">
+                            <i>📍</i>
+                            <span>Address</span>
+                            <strong>123 Pet Lane, Animal City</strong>
+                        </div>
+                    </div>
+                    <p>Our shelter hours are Monday-Saturday, 9am-5pm. We're closed on Sundays.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>© 2023 Paws &amp; Claws Animal Shelter. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="#">Our Services</a>
+                <a href="#">Volunteer</a>
+                <a href="#">Donate</a>
+                <a href="#contact-form">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Wait for DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cloud animation
+            gsap.utils.toArray('.cloud').forEach(cloud => {
+                gsap.set(cloud, {x: -100});
+                gsap.to(cloud, {
+                    x: 600,
+                    duration: 30 + (Math.random() * 20),
+                    repeat: -1,
+                    ease: "none"
+                });
+            });
+            
+            // Tree animation
+            gsap.utils.toArray('.tree').forEach(tree => {
+                gsap.to(tree, {
+                    rotation: 2,
+                    duration: 2 + (Math.random() * 2),
+                    transformOrigin: "center bottom",
+                    yoyo: true,
+                    repeat: -1,
+                    ease: "sine.inOut"
+                });
+            });
+            
+            // Dot animation
+            gsap.utils.toArray('.dot-blk circle').forEach(dot => {
+                gsap.to(dot, {
+                    opacity: 0,
+                    duration: 1 + (Math.random() * 2),
+                    yoyo: true,
+                    repeat: -1,
+                    ease: "sine.inOut"
+                });
+            });
+            
+            // Animate form elements on page load
+            const formElements = document.querySelectorAll('.form-group, .submit-btn');
+            gsap.to(formElements, {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                stagger: 0.15,
+                ease: "back.out(1.7)",
+                delay: 0.5
+            });
+            
+            // Form submission handling
+            const contactForm = document.getElementById('shelter-contact-form');
+            const successMessage = document.getElementById('success-message');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Simple form validation
+                let isValid = true;
+                const requiredFields = contactForm.querySelectorAll('[required]');
+                
+                requiredFields.forEach(field => {
+                    if (!field.value.trim()) {
+                        isValid = false;
+                        gsap.to(field, {
+                            borderColor: "#ff6b6b",
+                            duration: 0.3,
+                            yoyo: true,
+                            repeat: 1
+                        });
+                    }
+                });
+                
+                if (isValid) {
+                    // Animate form submission
+                    gsap.to(contactForm, {
+                        opacity: 0,
+                        y: -20,
+                        duration: 0.5,
+                        onComplete: function() {
+                            contactForm.style.display = 'none';
+                            successMessage.style.display = 'block';
+                            
+                            // Animate success message
+                            gsap.to(successMessage, {
+                                opacity: 1,
+                                y: 0,
+                                duration: 0.8,
+                                ease: "back.out(1.7)"
+                            });
+                        }
+                    });
+                }
+            });
+            
+            // Add hover animations for form elements
+            const formInputs = document.querySelectorAll('input, select, textarea');
+            formInputs.forEach(input => {
+                input.addEventListener('focus', () => {
+                    gsap.to(input, {
+                        borderColor: "#2a6b5f",
+                        duration: 0.3,
+                        boxShadow: "0 0 0 3px rgba(42, 107, 95, 0.2)"
+                    });
+                });
+                
+                input.addEventListener('blur', () => {
+                    gsap.to(input, {
+                        borderColor: "#e0f2ef",
+                        duration: 0.3,
+                        boxShadow: "none"
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
